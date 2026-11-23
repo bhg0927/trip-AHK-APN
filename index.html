@@ -97,6 +97,20 @@ h2{font-size:17px;font-weight:800;margin:16px 0 10px;letter-spacing:-.01em}
 .links{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
 .lk{font-size:12.5px;text-decoration:none;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600}
 
+/* photos */
+.ph{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:linear-gradient(135deg,#c4562f33,#1f2a4433)}
+.ph::-webkit-scrollbar{display:none}
+.ph figure{flex:0 0 100%;position:relative;scroll-snap-align:start;aspect-ratio:16/9;max-height:240px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figure.err img{display:none}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;font-size:12.5px;font-weight:700;color:#fff;
+  background:linear-gradient(transparent,#000a);text-shadow:0 1px 2px #0008}
+.ph .cnt{position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;color:#fff;background:#0007;border-radius:999px;padding:2px 8px}
+.credits{font-size:11px;color:var(--sub);line-height:1.6;margin-top:8px}
+.credits a{color:var(--sub)}
+details.cr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:14px 0}
+details.cr summary{font-size:13px;font-weight:700;cursor:pointer}
+
 /* booking cards */
 .bk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
 .bk .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
@@ -214,70 +228,70 @@ nav button.on .ic{filter:none;opacity:1}
 const TRIP = { start:"2027-01-23", end:"2027-02-08" };
 
 const DAYS = [
- {d:1,date:"2027-01-23",c:"fr",title:"파리 입국 & 에펠탑 야경 첫 만남",
+ {d:1,ph:"eiffel",date:"2027-01-23",c:"fr",title:"파리 입국 & 에펠탑 야경 첫 만남",
   items:[["16:50","샤를드골(CDG) T1 도착 · 입국 수속"],["18:30","RER B → 14구 숙소 체크인"],["20:00","메트로 6호선 → 비르하켐 다리 & 샤요 궁 에펠탑 야경, 저녁 식사"]],
   stay:{n:"캉파닐 프라임 파리 14 메인 몽파르나스",s:"ok"},
   maps:["Campanile Prime Paris 14 Maine Montparnasse","Pont de Bir-Hakeim"]},
- {d:2,date:"2027-01-24",c:"fr",title:"방브 벼룩시장 & 시테섬·생제르맹",
+ {d:2,ph:"notre",date:"2027-01-24",c:"fr",title:"방브 벼룩시장 & 시테섬·생제르맹",
   items:[["08:30–11:00","방브 벼룩시장 (숙소에서 13호선 10분)"],["11:30–14:30","시테섬 · 노트르담 대성당 외관 · 퐁네프 산책 & 점심"],["15:00–18:00","뤽상부르 공원 · 생제르맹데프레 테라스 카페"]],
   stay:{n:"캉파닐 프라임 파리 14 메인 몽파르나스",s:"ok"},
   maps:["Marché aux Puces de Vanves","Jardin du Luxembourg"]},
- {d:3,date:"2027-01-25",c:"fr",title:"베르사유 정원 & 대운하 산책",
+ {d:3,ph:"versailles",date:"2027-01-25",c:"fr",title:"베르사유 정원 & 대운하 산책",
   items:[["09:30–14:00","몽파르나스역 Transilien N선 → Versailles Chantiers (20분). 정원·대운하 산책 (궁전 내부 제외)"],["15:00~","파리 복귀, 몽파르나스 로컬 거리 & 휴식"]],
   stay:{n:"캉파닐 프라임 파리 14 메인 몽파르나스",s:"ok"},
   maps:["Grand Canal Versailles"]},
- {d:4,date:"2027-01-26",c:"fr",title:"팔레 루아얄 → 샹젤리제 & 리옹역 이동",
+ {d:4,ph:"louvre",date:"2027-01-26",c:"fr",title:"팔레 루아얄 → 샹젤리제 & 리옹역 이동",
   items:[["10:00–12:00","팔레 루아얄 정원 → 루브르 나폴레옹 광장(유리 피라미드) 사진"],["12:00–14:00","튈르리 정원 휴식 & 점심"],["14:00–17:00","콩코드 광장 → 샹젤리제 → 개선문 야경"],["18:00","14구 숙소 짐 찾기 → 리옹역 앞 호텔로 이동·체크인"]],
   stay:{n:"호텔 르 209 파리 베르시 (209 rue de Charenton)",s:"ok"},
   maps:["Hotel Le 209 Paris Bercy","Palais Royal Garden"]},
- {d:5,date:"2027-01-27",c:"es",title:"TGV로 바르셀로나 · 보케리아 & 고딕 지구",
+ {d:5,ph:"gothic",date:"2027-01-27",c:"es",title:"TGV로 바르셀로나 · 보케리아 & 고딕 지구",
   items:[["06:25","파리 리옹역 도착 · 탑승 준비"],["06:56–13:49","TGV INOUI 9711 직통 → 바르셀로나 산츠역"],["14:00","호스탈 산스 체크인 · 짐 보관"],["15:00–19:30","타파스 & 클라라 늦은 점심 → 보케리아 시장 → 고딕·엘 본 골목"]],
   stay:{n:"호스탈 산스 (Antoni de Capmany, 82)",s:"ok"},
   maps:["Hostal Sans Barcelona","Mercat de la Boqueria"]},
- {d:6,date:"2027-01-28",c:"car",title:"사그라다 파밀리아 → 렌터카 수령 → 사라고사",km:"305km · 약 3시간",
+ {d:6,ph:"sagrada,pilar",date:"2027-01-28",c:"car",title:"사그라다 파밀리아 → 렌터카 수령 → 사라고사",km:"305km · 약 3시간",
   items:[["09:30–11:30","사그라다 파밀리아 내부 관람 (사전 예매) · 가우디 광장 연못 반영 포토존"],["11:30–14:00","산책 & 점심 · 숙소 짐 찾기"],["14:30–15:00","산츠역 R2 Nord → 공항 (19분)"],["16:00","Record go 렌터카 수령 (BCN T1/T2 Just Go Box)"],["16:30–19:30","사라고사로 운전"],["19:30~","필라르 대성당 야경 · 엘 투보 골목 타파스"]],
   stay:{n:"사라고사 시외",s:"flex"},
   warn:"일정이 빠듯함: 첫 운전이 해 진 뒤 고속도로 구간이 됩니다. 수령 지연까지 생각하면 여유가 거의 없습니다.",
   maps:["Sagrada Familia","Basílica del Pilar Zaragoza"]},
- {d:7,date:"2027-01-29",c:"car",title:"사라고사 → 중세 수도 톨레도",km:"380km · 약 3시간 40분",
+ {d:7,ph:"toledo",date:"2027-01-29",c:"car",title:"사라고사 → 중세 수도 톨레도",km:"380km · 약 3시간 40분",
   items:[["10:00–14:00","톨레도로 운전"],["14:30–18:00","알카사르 · 중세 골목 산책"],["18:30~","파라도르 전망대에서 일몰·야경"]],
   stay:{n:"톨레도 외곽 (강 건너편, 무료 주차 가능)",s:"flex"},
   maps:["Mirador del Parador Toledo","Alcázar de Toledo"]},
- {d:8,date:"2027-01-30",c:"car",title:"콘수에그라 풍차 → 세비야",km:"65km + 415km",
+ {d:8,ph:"consuegra,plaza",date:"2027-01-30",c:"car",title:"콘수에그라 풍차 → 세비야",km:"65km + 415km",
   items:[["10:00–11:30","콘수에그라로 이동 (45분)"],["11:30–13:00","하얀 풍차 언덕 · 라만차 평원 전망"],["13:00–17:00","세비야로 운전 (약 3시간 50분)"],["17:30~","스페인 광장 노을 · 타파스 저녁"]],
   stay:{n:"세비야 시외 / 주차 쉬운 숙소 (1박째)",s:"flex"},
   maps:["Molinos de Consuegra","Plaza de España Sevilla"]},
- {d:9,date:"2027-01-31",c:"car",title:"세비야 골목 & 플라멩코",
+ {d:9,ph:"sevcath",date:"2027-01-31",c:"car",title:"세비야 골목 & 플라멩코",
   items:[["10:00–17:00","산타크루즈 지구 · 대성당 외관 · 과달키비르 강변"],["18:00~","플라멩코 공연 · 안달루시아 음식"]],
   stay:{n:"세비야 (2박째)",s:"flex"},
   maps:["Barrio Santa Cruz Sevilla","Catedral de Sevilla"]},
- {d:10,date:"2027-02-01",c:"car",title:"바위 마을 세테닐 → 절벽 도시 론다",km:"115km + 20km",
+ {d:10,ph:"setenil,ronda",date:"2027-02-01",c:"car",title:"바위 마을 세테닐 → 절벽 도시 론다",km:"115km + 20km",
   items:[["10:00–12:00","세테닐 데 라스 보데가스로 이동 (1.5시간)"],["12:00–14:00","암벽 아래 마을 골목 & 점심"],["14:30–15:00","론다로 이동 (25분)"],["15:30~","구시가지 · 누에보 다리 절벽 전망대 · 야경"]],
   stay:{n:"론다",s:"flex"},
   maps:["Setenil de las Bodegas","Puente Nuevo Ronda"]},
- {d:11,date:"2027-02-02",c:"car",title:"프리힐리아나·네르하 → 그라나다",km:"140km + 95km",
+ {d:11,ph:"frigiliana,nerja",date:"2027-02-02",c:"car",title:"프리힐리아나·네르하 → 그라나다",km:"140km + 95km",
   items:[["09:30–12:00","프리힐리아나 & 네르하로 이동 (2시간)"],["12:00–15:00","하얀 마을 골목 · '유럽의 발코니' 바다 전망"],["15:00–16:30","그라나다로 이동"],["17:30~","알바이신 → 산 니콜라스 전망대 알함브라 노을 · 무료 타파스"]],
   stay:{n:"그라나다 외곽 / ZBE 밖, 주차 가능",s:"pre"},
   maps:["Frigiliana","Balcón de Europa Nerja","Mirador de San Nicolás"]},
- {d:12,date:"2027-02-03",c:"car",title:"알함브라 궁전 → 절벽 마을 쿠엔카",km:"430km · 약 4시간 15분",
+ {d:12,ph:"alhambra,cuenca",date:"2027-02-03",c:"car",title:"알함브라 궁전 → 절벽 마을 쿠엔카",km:"430km · 약 4시간 15분",
   items:[["09:00–12:00","알함브라 (나스르 궁전·알카사바·헤네랄리페, 사전 예매)"],["12:30–13:30","그라나다 점심"],["14:00–18:15","쿠엔카로 운전"],["18:30~","매달린 집 · 산 파블로 다리 야경"]],
   stay:{n:"쿠엔카",s:"flex"},
   warn:"'17:30 전 숙소 도착' 원칙과 충돌: 도착 예정 18:15. 2월 초 쿠엔카 일몰은 18시 20분 전후(추정)라 고지대 진입이 해 질 무렵이 됩니다.",
   maps:["Alhambra Granada","Casas Colgadas Cuenca"]},
- {d:13,date:"2027-02-04",c:"car",title:"분홍빛 중세 마을 알바라신",km:"110km · 약 1시간 50분",
+ {d:13,ph:"albarracin",date:"2027-02-04",c:"car",title:"분홍빛 중세 마을 알바라신",km:"110km · 약 1시간 50분",
   items:[["10:00–12:00","쿠엔카 → 알바라신 산길 운전"],["12:00–17:00","해발 1,180m 붉은 성벽 마을 · 골목 · 과달라비아르 강변"],["~17:30","결빙 대비 일찍 체크인"]],
   stay:{n:"알바라신",s:"pre"},
   maps:["Albarracín"]},
- {d:14,date:"2027-02-05",c:"car",title:"모레야(또는 페니스코라) → 카탈루냐",km:"md 기준 160+250km",
+ {d:14,ph:"morella",date:"2027-02-05",c:"car",title:"모레야(또는 페니스코라) → 카탈루냐",km:"md 기준 160+250km",
   items:[["10:00–13:00","모레야 성채 마을 또는 페니스코라 경유"],["14:00–17:30","카탈루냐(지로나 인근 소도시)로 이동"]],
   stay:{n:"카탈루냐 / 지로나 주변 (카니발 시즌)",s:"pre"},
   warn:"거리를 적게 잡았을 가능성: 알바라신→모레야 약 180~190km, 모레야→지로나 쪽 약 390km로 합계 약 570km, 6.5~7시간 (추정). 지도로 다시 확인해 보세요.",
   maps:["Morella","Peñíscola"]},
- {d:15,date:"2027-02-06",c:"car",title:"카탈루냐 중세 돌마을 & 칼솟타다",
+ {d:15,ph:"castellfollit,rupit",date:"2027-02-06",c:"car",title:"카탈루냐 중세 돌마을 & 칼솟타다",
   items:[["10:00–13:00","주상절리 절벽 마을 카스텔폴리트 데 라 로카 & 루핏 드라이브"],["13:00–15:00","마시아(시골 농가 식당)에서 칼솟타다 점심"]],
   stay:{n:"카탈루냐 근교",s:"pre"},
   maps:["Castellfollit de la Roca","Rupit"]},
- {d:16,date:"2027-02-07",c:"car",title:"몬세라트 수도원 & 출국 준비",
+ {d:16,ph:"montserrat",date:"2027-02-07",c:"car",title:"몬세라트 수도원 & 출국 준비",
   items:[["10:00–15:00","몬세라트 드라이브 · 산책 · 전망"],["16:00~","바르셀로나 공항 가까운 시외 숙소로 이동 · 짐 정리"]],
   stay:{n:"바르셀로나 공항 근처 시외",s:"pre"},
   maps:["Montserrat Monastery"]},
@@ -286,6 +300,33 @@ const DAYS = [
   stay:{n:"기내",s:"none"},
   maps:["Barcelona Airport Terminal 2"]}
 ];
+
+/* 사진: Wikimedia Commons (자유 라이선스) — [이미지 URL, 장소명, 작가, 라이선스, 원본 페이지] */
+const W="https://thumb.wikimedia.org/wikipedia/commons/thumb/", U="https://upload.wikimedia.org/wikipedia/commons/", C="https://commons.wikimedia.org/wiki/Special:Redirect/page/";
+const PHOTOS = {
+ eiffel:[W+"8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/960px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg","에펠탑","Benh LIEU SONG","Public domain",C+"48220385"],
+ notre:[W+"f/f7/Notre-Dame_de_Paris%2C_4_October_2017.jpg/960px-Notre-Dame_de_Paris%2C_4_October_2017.jpg","노트르담 대성당","Ali Sabbagh","CC0",C+"84033306"],
+ versailles:[W+"5/5c/Vue_a%C3%A9rienne_du_domaine_de_Versailles_le_20_ao%C3%BBt_2014_par_ToucanWings_-_Creative_Commons_By_Sa_3.0_-_22.jpg/960px-Vue_a%C3%A9rienne_du_domaine_de_Versailles_le_20_ao%C3%BBt_2014_par_ToucanWings_-_Creative_Commons_By_Sa_3.0_-_22.jpg","베르사유 정원 & 대운하","ToucanWings","CC BY-SA 3.0",C+"36855446"],
+ louvre:[W+"6/67/Cour_Napol%C3%A9on_%26_Louvre_Pyramid_at_Sunset.jpg/960px-Cour_Napol%C3%A9on_%26_Louvre_Pyramid_at_Sunset.jpg","루브르 나폴레옹 광장","Babyaimeesmom","CC BY-SA 4.0",C+"72871653"],
+ gothic:[U+"6/6d/Barcelona_-_Carrer_del_Bisbe.jpg","고딕 지구 비스베 거리","Llull","CC BY-SA 2.0",C+"4025194"],
+ sagrada:[W+"e/ef/SF_maig_2_cropped.jpg/960px-SF_maig_2_cropped.jpg","사그라다 파밀리아","Canaan","CC BY-SA 4.0",C+"192310072"],
+ pilar:[W+"b/b6/WLM_-_2020_-_Catedral-bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_del_Pilar_-_02.jpg/960px-WLM_-_2020_-_Catedral-bas%C3%ADlica_de_Nuestra_Se%C3%B1ora_del_Pilar_-_02.jpg","사라고사 필라르 대성당","Moahim","CC BY-SA 4.0",C+"94336357"],
+ toledo:[W+"6/65/Toledo_%2837737041515%29.jpg/960px-Toledo_%2837737041515%29.jpg","톨레도","Dmitry Dzhus","CC BY 2.0",C+"68164390"],
+ consuegra:[W+"6/64/Consuegra_%2849081705347%29_%28cropped%29.jpg/960px-Consuegra_%2849081705347%29_%28cropped%29.jpg","콘수에그라 풍차","manuel m. v.","CC BY 2.0",C+"87686567"],
+ plaza:[W+"b/b6/Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg/960px-Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg","세비야 스페인 광장","Carlos Delgado","CC BY-SA 4.0",C+"43494048"],
+ sevcath:[W+"2/2b/Sevilla_Cathedral_-_Southeast.jpg/960px-Sevilla_Cathedral_-_Southeast.jpg","세비야 대성당","Ingo Mehling","CC BY-SA 4.0",C+"37545223"],
+ setenil:[W+"6/6d/Setenil_de_las_Bodegas_-_Wallpaper.jpg/960px-Setenil_de_las_Bodegas_-_Wallpaper.jpg","세테닐 데 라스 보데가스","Wiki2Fred","CC BY-SA 4.0",C+"154855617"],
+ ronda:[W+"a/a4/Punte_Nuevo_Bridge%2C_Ronda_-_Spain.jpg/960px-Punte_Nuevo_Bridge%2C_Ronda_-_Spain.jpg","론다 누에보 다리","Mark Gilbert","CC BY 3.0",C+"23301326"],
+ frigiliana:[W+"2/25/Frigiliana%2C_Spain.jpg/960px-Frigiliana%2C_Spain.jpg","프리힐리아나","Quintin Soloviev","CC BY 4.0",C+"200549127"],
+ nerja:[W+"9/96/Nerja.jpg/960px-Nerja.jpg","네르하","kallerna","CC BY-SA 4.0",C+"107118431"],
+ alhambra:[W+"d/de/Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg/960px-Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg","알함브라 궁전","Jebulon","CC0",C+"52005558"],
+ cuenca:[W+"4/41/Casas_Colgadas.jpg/960px-Casas_Colgadas.jpg","쿠엔카 매달린 집","Fernando","CC BY-SA 4.0",C+"155675494"],
+ albarracin:[W+"4/4f/Albarrac%C3%ADn%2C_Teruel%2C_Espa%C3%B1a%2C_2014-01-10%2C_DD_120.JPG/960px-Albarrac%C3%ADn%2C_Teruel%2C_Espa%C3%B1a%2C_2014-01-10%2C_DD_120.JPG","알바라신","Diego Delso","CC BY-SA 3.0",C+"30677736"],
+ morella:[W+"5/58/Morella_Panorama.jpg/960px-Morella_Panorama.jpg","모레야","Kriegerkalle","Public domain",C+"7354246"],
+ castellfollit:[W+"4/4b/View_of_Castellfollit_de_la_Roca_2012.jpg/960px-View_of_Castellfollit_de_la_Roca_2012.jpg","카스텔폴리트 데 라 로카","JopkeB","CC BY-SA 4.0",C+"149667508"],
+ rupit:[U+"1/1c/Rupit.jpg","루핏","raul2010","CC BY-SA 2.0",C+"2748944"],
+ montserrat:[W+"c/cd/Montserrat_des_de_Manresa.JPG/960px-Montserrat_des_de_Manresa.JPG","몬세라트","Josep Renalias","CC BY-SA 3.0",C+"3907420"]
+};
 
 const ROUTE = [
  ["파리",4,"fr"],["바르셀로나",1],["사라고사",1],["톨레도",1],["콘수에그라",0],["세비야",2],["세테닐",0],["론다",1],
@@ -374,7 +415,10 @@ function renderDays(){
     const [bc,bl]=BADGE[x.stay.s];const isToday=x.date===t;
     const country=x.c==="fr"?"fr":"es";
     const lbl={fr:"🇫🇷",es:"🇪🇸",car:"🚗",fly:"✈️"}[x.c];
+    const ph=(x.ph||"").split(",").filter(Boolean).map(k=>PHOTOS[k]).filter(Boolean);
+    const gallery=ph.length?`<div class="ph ${ph.length>1?'multi':''}">${ph.map(p=>`<figure><img src="${p[0]}" alt="${p[1]}" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('err')"><figcaption>${p[1]}</figcaption></figure>`).join("")}${ph.length>1?`<span class="cnt">1 / ${ph.length}</span>`:''}</div>`:'';
     return `<article class="day ${isToday?'today open':''}" data-c="${country}" id="day${x.d}">
+      ${gallery}
       <div class="dh">
         <div class="dnum ${x.c}"><small>DAY</small>${x.d}</div>
         <div class="dmeta">
@@ -428,6 +472,14 @@ renderTodos();
 
 // rules
 $("#rules").innerHTML=RULES.map(r=>`<div class="rule"><h3>${r.t}</h3>${r.p?`<p>${r.p}</p>`:''}${r.list?`<ul>${r.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}${r.fix?`<div class="fix">👉 ${r.fix}</div>`:''}</div>`).join("");
+
+// photo counter
+document.querySelectorAll(".ph.multi").forEach(g=>g.addEventListener("scroll",()=>{
+  const i=Math.round(g.scrollLeft/g.clientWidth)+1;g.querySelector(".cnt").textContent=`${i} / ${g.querySelectorAll("figure").length}`;},{passive:true}));
+
+// photo credits
+$("#rules").insertAdjacentHTML("beforeend",`<details class="cr"><summary>📷 사진 출처 (Wikimedia Commons)</summary><div class="credits">${
+  Object.values(PHOTOS).map(p=>`${p[1]} — ${p[2]}, <a href="${p[4]}" target="_blank" rel="noopener">${p[3]}</a>`).join("<br>")}</div></details>`);
 
 // nav
 function showSec(s){document.querySelectorAll(".sec").forEach(x=>x.classList.toggle("on",x.id==="s-"+s));
