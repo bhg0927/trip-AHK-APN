@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f2a44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="프랑스·스페인 2027">
+<title>프랑스 & 스페인 2027 · 16박 17일</title>
+<style>
+:root{
+  --bg:#f6f1e8; --card:#fffdf9; --ink:#1f2a44; --sub:#6b6457; --line:#e6ddcc;
+  --terra:#c4562f; --navy:#1f2a44; --olive:#5f7a3a; --gold:#c89b2e; --sky:#3b6ea5;
+  --ok:#3f7d4e; --okbg:#e5f1e6; --pre:#b4471f; --prebg:#fbe6dc; --flex:#8a6d1f; --flexbg:#f6edd2;
+  --warnbg:#fff3d6; --warnline:#e7c46a;
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14171f;--card:#1d212c;--ink:#ece6da;--sub:#a59d8e;--line:#2d3240;
+  --okbg:#1f3326;--prebg:#3a2219;--flexbg:#332b16;--warnbg:#332b16;--warnline:#7a6328;--navy:#0f1420}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 14px}
+
+/* hero */
+.hero{background:var(--navy);color:#f6f1e8;padding:calc(18px + env(safe-area-inset-top)) 0 22px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,#c4562f 0 40%,transparent 41%),radial-gradient(circle,#c89b2e55 0 60%,transparent 61%);opacity:.9}
+.flags{font-size:13px;letter-spacing:.08em;opacity:.75}
+.hero h1{font-size:23px;font-weight:800;margin:4px 0 2px;letter-spacing:-.02em;position:relative;z-index:1}
+.hero .dates{font-size:14px;opacity:.85;position:relative;z-index:1}
+.count{margin-top:14px;display:flex;align-items:baseline;gap:8px;position:relative;z-index:1}
+.count b{font-size:40px;font-weight:800;color:#f2c46a;letter-spacing:-.03em;line-height:1}
+.count span{font-size:14px;opacity:.85}
+.concept{margin-top:10px;font-size:12.5px;opacity:.7;position:relative;z-index:1}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:-14px 0 14px;position:relative;z-index:2}
+.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;box-shadow:0 2px 8px #0000000d}
+.m b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.m small{font-size:11px;color:var(--sub)}
+.m.ok b{color:var(--ok)} .m.pre b{color:var(--pre)}
+
+/* route strip */
+.route{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.route::-webkit-scrollbar{display:none}
+.stop{flex:0 0 auto;font-size:12px;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap;cursor:pointer}
+.stop.fr{border-color:#3b6ea555}
+.stop .n{font-weight:700;color:var(--terra);margin-left:3px}
+.stop.pass{opacity:.65;font-style:italic}
+.arrow{flex:0 0 auto;color:var(--sub);font-size:11px;align-self:center}
+
+/* sections */
+.sec{display:none}.sec.on{display:block}
+h2{font-size:17px;font-weight:800;margin:16px 0 10px;letter-spacing:-.01em}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.b-ok{background:var(--okbg);color:var(--ok)}
+.b-pre{background:var(--prebg);color:var(--pre)}
+.b-flex{background:var(--flexbg);color:var(--flex)}
+.b-none{background:var(--line);color:var(--sub)}
+
+/* filter */
+.filter{display:flex;gap:6px;margin-bottom:10px}
+.filter button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 0;font-size:13px;font-weight:600;font-family:inherit}
+.filter button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* day card */
+.day{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden;scroll-margin-top:12px}
+.day.today{border:2px solid var(--terra);box-shadow:0 4px 16px #c4562f22}
+.dh{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.dnum{flex:0 0 46px;height:46px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;line-height:1.05}
+.dnum small{font-size:9.5px;font-weight:600;opacity:.85}
+.dnum.fr{background:var(--sky)} .dnum.es{background:var(--terra)} .dnum.car{background:var(--olive)} .dnum.fly{background:var(--navy)}
+.dmeta{flex:1;min-width:0}
+.ddate{font-size:12px;color:var(--sub)}
+.dtitle{font-size:14.5px;font-weight:700;line-height:1.35;margin-top:1px}
+.dtags{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.km{font-size:11px;color:var(--sub)}
+.chev{flex:0 0 auto;color:var(--sub);transition:transform .2s;font-size:13px}
+.day.open .chev{transform:rotate(180deg)}
+.db{display:none;padding:0 14px 14px;border-top:1px dashed var(--line)}
+.day.open .db{display:block}
+.tl{list-style:none;margin-top:10px}
+.tl li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tl li:last-child{border-bottom:none}
+.tl .t{flex:0 0 78px;font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--terra);font-weight:700;padding-top:1px}
+.stay{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:13.5px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.stay b{font-weight:700}
+.warn{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--warnbg);border:1px solid var(--warnline);font-size:13px}
+.warn b{display:block;margin-bottom:2px}
+.links{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.lk{font-size:12.5px;text-decoration:none;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600}
+
+/* booking cards */
+.bk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.bk .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.bk h3{font-size:15px;font-weight:800}
+.kv{display:grid;grid-template-columns:70px 1fr;gap:4px 10px;font-size:13.5px;margin-top:6px}
+.kv dt{color:var(--sub)}
+.kv dd{font-weight:500}
+.big{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:4px 0}
+.big small{font-size:12px;color:var(--sub);font-weight:500;margin-left:4px}
+
+/* checklist */
+.prog{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:4px 0 6px}
+.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.progt{font-size:12.5px;color:var(--sub);margin-bottom:10px}
+.cl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+.cl h4{font-size:13px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line);color:var(--sub)}
+.ci{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ci:last-child{border-bottom:none}
+.ci input{width:22px;height:22px;flex:0 0 22px;accent-color:var(--ok);margin-top:1px}
+.ci .tx{font-size:14px}
+.ci .tx small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+.ci.done .tx{text-decoration:line-through;opacity:.55}
+.note{font-size:11.5px;color:var(--sub);margin:4px 2px 14px}
+
+/* rules */
+.rule{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.rule h3{font-size:14.5px;font-weight:800;margin-bottom:4px}
+.rule p,.rule li{font-size:13.5px}
+.rule ul{padding-left:18px;margin-top:4px}
+.rule .fix{margin-top:6px;font-size:13px;background:var(--bg);border-radius:8px;padding:8px 10px}
+
+/* bottom nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;
+  padding-bottom:env(safe-area-inset-bottom);z-index:10;box-shadow:0 -4px 14px #0000000f}
+nav button{flex:1;background:none;border:none;color:var(--sub);font-family:inherit;padding:8px 0 9px;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button .ic{font-size:20px;line-height:1.1;filter:grayscale(1);opacity:.7}
+nav button.on{color:var(--terra)}
+nav button.on .ic{filter:none;opacity:1}
+.foot{font-size:11px;color:var(--sub);text-align:center;margin:20px 0 8px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="flags">🇫🇷 FRANCE · 🇪🇸 SPAIN · 2027</div>
+    <h1>파리 & 스페인 로드트립</h1>
+    <div class="dates">1월 23일(토) – 2월 8일(월) · 16박 17일</div>
+    <div class="count" id="count"></div>
+    <div class="concept">소도시 · 자연 절경 · 식도락 · 렌터카 자유여행</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="metrics">
+    <div class="m"><b>16박</b><small>전체</small></div>
+    <div class="m ok"><b id="mConf">5박</b><small>숙소 확정</small></div>
+    <div class="m pre"><b id="mOpen">11박</b><small>숙소 미정</small></div>
+    <div class="m"><b>~3,000</b><small>운전 km</small></div>
+  </div>
+
+  <div class="route" id="route"></div>
+
+  <!-- 일정 -->
+  <section class="sec on" id="s-plan">
+    <div class="filter" id="filter">
+      <button data-f="all" class="on">전체</button>
+      <button data-f="fr">🇫🇷 파리</button>
+      <button data-f="es">🇪🇸 스페인</button>
+    </div>
+    <div class="legend">
+      <span class="badge b-ok">숙소 확정</span>
+      <span class="badge b-pre">사전 예약 필요</span>
+      <span class="badge b-flex">당일·전날 예약</span>
+    </div>
+    <div id="days"></div>
+  </section>
+
+  <!-- 예약 -->
+  <section class="sec" id="s-book">
+    <h2>확정 예약</h2>
+    <div id="books"></div>
+  </section>
+
+  <!-- 할 일 -->
+  <section class="sec" id="s-todo">
+    <h2>출발 전 할 일</h2>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="progt" id="progT"></div>
+    <div id="todos"></div>
+    <p class="note">※ 체크 표시는 이 기기의 브라우저에만 저장됩니다. 두 분이 각자 폰에서 따로 체크하게 됩니다.</p>
+  </section>
+
+  <!-- 수칙 -->
+  <section class="sec" id="s-rule">
+    <h2>운전 & 현지 유의사항</h2>
+    <div id="rules"></div>
+  </section>
+
+  <div class="foot">v1 · 원본: travel_dashboard_data.md · 거리·시간은 계획 당시 추정치</div>
+</main>
+
+<nav id="nav">
+  <button data-s="plan" class="on"><span class="ic">🗓️</span>일정</button>
+  <button data-s="book"><span class="ic">🎫</span>예약</button>
+  <button data-s="todo"><span class="ic">✅</span>할 일</button>
+  <button data-s="rule"><span class="ic">🚘</span>유의사항</button>
+</nav>
+
+<script>
+/* =========================================================
+   데이터 영역 — 일정이 바뀌면 이 부분만 수정하면 됩니다
+   stay.s: ok(확정) / pre(사전 예약 필요) / flex(당일·전날) / none
+   ========================================================= */
+const TRIP = { start:"2027-01-23", end:"2027-02-08" };
+
+const DAYS = [
+ {d:1,date:"2027-01-23",c:"fr",title:"파리 입국 & 에펠탑 야경 첫 만남",
+  items:[["16:50","샤를드골(CDG) T1 도착 · 입국 수속"],["18:30","RER B → 14구 숙소 체크인"],["20:00","메트로 6호선 → 비르하켐 다리 & 샤요 궁 에펠탑 야경, 저녁 식사"]],
+  stay:{n:"캉파닐 프라임 파리 14 메인 몽파르나스",s:"ok"},
+  maps:["Campanile Prime Paris 14 Maine Montparnasse","Pont de Bir-Hakeim"]},
+ {d:2,date:"2027-01-24",c:"fr",title:"방브 벼룩시장 & 시테섬·생제르맹",
+  items:[["08:30–11:00","방브 벼룩시장 (숙소에서 13호선 10분)"],["11:30–14:30","시테섬 · 노트르담 대성당 외관 · 퐁네프 산책 & 점심"],["15:00–18:00","뤽상부르 공원 · 생제르맹데프레 테라스 카페"]],
+  stay:{n:"캉파닐 프라임 파리 14 메인 몽파르나스",s:"ok"},
+  maps:["Marché aux Puces de Vanves","Jardin du Luxembourg"]},
+ {d:3,date:"2027-01-25",c:"fr",title:"베르사유 정원 & 대운하 산책",
+  items:[["09:30–14:00","몽파르나스역 Transilien N선 → Versailles Chantiers (20분). 정원·대운하 산책 (궁전 내부 제외)"],["15:00~","파리 복귀, 몽파르나스 로컬 거리 & 휴식"]],
+  stay:{n:"캉파닐 프라임 파리 14 메인 몽파르나스",s:"ok"},
+  maps:["Grand Canal Versailles"]},
+ {d:4,date:"2027-01-26",c:"fr",title:"팔레 루아얄 → 샹젤리제 & 리옹역 이동",
+  items:[["10:00–12:00","팔레 루아얄 정원 → 루브르 나폴레옹 광장(유리 피라미드) 사진"],["12:00–14:00","튈르리 정원 휴식 & 점심"],["14:00–17:00","콩코드 광장 → 샹젤리제 → 개선문 야경"],["18:00","14구 숙소 짐 찾기 → 리옹역 앞 호텔로 이동·체크인"]],
+  stay:{n:"호텔 르 209 파리 베르시 (209 rue de Charenton)",s:"ok"},
+  maps:["Hotel Le 209 Paris Bercy","Palais Royal Garden"]},
+ {d:5,date:"2027-01-27",c:"es",title:"TGV로 바르셀로나 · 보케리아 & 고딕 지구",
+  items:[["06:25","파리 리옹역 도착 · 탑승 준비"],["06:56–13:49","TGV INOUI 9711 직통 → 바르셀로나 산츠역"],["14:00","호스탈 산스 체크인 · 짐 보관"],["15:00–19:30","타파스 & 클라라 늦은 점심 → 보케리아 시장 → 고딕·엘 본 골목"]],
+  stay:{n:"호스탈 산스 (Antoni de Capmany, 82)",s:"ok"},
+  maps:["Hostal Sans Barcelona","Mercat de la Boqueria"]},
+ {d:6,date:"2027-01-28",c:"car",title:"사그라다 파밀리아 → 렌터카 수령 → 사라고사",km:"305km · 약 3시간",
+  items:[["09:30–11:30","사그라다 파밀리아 내부 관람 (사전 예매) · 가우디 광장 연못 반영 포토존"],["11:30–14:00","산책 & 점심 · 숙소 짐 찾기"],["14:30–15:00","산츠역 R2 Nord → 공항 (19분)"],["16:00","Record go 렌터카 수령 (BCN T1/T2 Just Go Box)"],["16:30–19:30","사라고사로 운전"],["19:30~","필라르 대성당 야경 · 엘 투보 골목 타파스"]],
+  stay:{n:"사라고사 시외",s:"flex"},
+  warn:"일정이 빠듯함: 첫 운전이 해 진 뒤 고속도로 구간이 됩니다. 수령 지연까지 생각하면 여유가 거의 없습니다.",
+  maps:["Sagrada Familia","Basílica del Pilar Zaragoza"]},
+ {d:7,date:"2027-01-29",c:"car",title:"사라고사 → 중세 수도 톨레도",km:"380km · 약 3시간 40분",
+  items:[["10:00–14:00","톨레도로 운전"],["14:30–18:00","알카사르 · 중세 골목 산책"],["18:30~","파라도르 전망대에서 일몰·야경"]],
+  stay:{n:"톨레도 외곽 (강 건너편, 무료 주차 가능)",s:"flex"},
+  maps:["Mirador del Parador Toledo","Alcázar de Toledo"]},
+ {d:8,date:"2027-01-30",c:"car",title:"콘수에그라 풍차 → 세비야",km:"65km + 415km",
+  items:[["10:00–11:30","콘수에그라로 이동 (45분)"],["11:30–13:00","하얀 풍차 언덕 · 라만차 평원 전망"],["13:00–17:00","세비야로 운전 (약 3시간 50분)"],["17:30~","스페인 광장 노을 · 타파스 저녁"]],
+  stay:{n:"세비야 시외 / 주차 쉬운 숙소 (1박째)",s:"flex"},
+  maps:["Molinos de Consuegra","Plaza de España Sevilla"]},
+ {d:9,date:"2027-01-31",c:"car",title:"세비야 골목 & 플라멩코",
+  items:[["10:00–17:00","산타크루즈 지구 · 대성당 외관 · 과달키비르 강변"],["18:00~","플라멩코 공연 · 안달루시아 음식"]],
+  stay:{n:"세비야 (2박째)",s:"flex"},
+  maps:["Barrio Santa Cruz Sevilla","Catedral de Sevilla"]},
+ {d:10,date:"2027-02-01",c:"car",title:"바위 마을 세테닐 → 절벽 도시 론다",km:"115km + 20km",
+  items:[["10:00–12:00","세테닐 데 라스 보데가스로 이동 (1.5시간)"],["12:00–14:00","암벽 아래 마을 골목 & 점심"],["14:30–15:00","론다로 이동 (25분)"],["15:30~","구시가지 · 누에보 다리 절벽 전망대 · 야경"]],
+  stay:{n:"론다",s:"flex"},
+  maps:["Setenil de las Bodegas","Puente Nuevo Ronda"]},
+ {d:11,date:"2027-02-02",c:"car",title:"프리힐리아나·네르하 → 그라나다",km:"140km + 95km",
+  items:[["09:30–12:00","프리힐리아나 & 네르하로 이동 (2시간)"],["12:00–15:00","하얀 마을 골목 · '유럽의 발코니' 바다 전망"],["15:00–16:30","그라나다로 이동"],["17:30~","알바이신 → 산 니콜라스 전망대 알함브라 노을 · 무료 타파스"]],
+  stay:{n:"그라나다 외곽 / ZBE 밖, 주차 가능",s:"pre"},
+  maps:["Frigiliana","Balcón de Europa Nerja","Mirador de San Nicolás"]},
+ {d:12,date:"2027-02-03",c:"car",title:"알함브라 궁전 → 절벽 마을 쿠엔카",km:"430km · 약 4시간 15분",
+  items:[["09:00–12:00","알함브라 (나스르 궁전·알카사바·헤네랄리페, 사전 예매)"],["12:30–13:30","그라나다 점심"],["14:00–18:15","쿠엔카로 운전"],["18:30~","매달린 집 · 산 파블로 다리 야경"]],
+  stay:{n:"쿠엔카",s:"flex"},
+  warn:"'17:30 전 숙소 도착' 원칙과 충돌: 도착 예정 18:15. 2월 초 쿠엔카 일몰은 18시 20분 전후(추정)라 고지대 진입이 해 질 무렵이 됩니다.",
+  maps:["Alhambra Granada","Casas Colgadas Cuenca"]},
+ {d:13,date:"2027-02-04",c:"car",title:"분홍빛 중세 마을 알바라신",km:"110km · 약 1시간 50분",
+  items:[["10:00–12:00","쿠엔카 → 알바라신 산길 운전"],["12:00–17:00","해발 1,180m 붉은 성벽 마을 · 골목 · 과달라비아르 강변"],["~17:30","결빙 대비 일찍 체크인"]],
+  stay:{n:"알바라신",s:"pre"},
+  maps:["Albarracín"]},
+ {d:14,date:"2027-02-05",c:"car",title:"모레야(또는 페니스코라) → 카탈루냐",km:"md 기준 160+250km",
+  items:[["10:00–13:00","모레야 성채 마을 또는 페니스코라 경유"],["14:00–17:30","카탈루냐(지로나 인근 소도시)로 이동"]],
+  stay:{n:"카탈루냐 / 지로나 주변 (카니발 시즌)",s:"pre"},
+  warn:"거리를 적게 잡았을 가능성: 알바라신→모레야 약 180~190km, 모레야→지로나 쪽 약 390km로 합계 약 570km, 6.5~7시간 (추정). 지도로 다시 확인해 보세요.",
+  maps:["Morella","Peñíscola"]},
+ {d:15,date:"2027-02-06",c:"car",title:"카탈루냐 중세 돌마을 & 칼솟타다",
+  items:[["10:00–13:00","주상절리 절벽 마을 카스텔폴리트 데 라 로카 & 루핏 드라이브"],["13:00–15:00","마시아(시골 농가 식당)에서 칼솟타다 점심"]],
+  stay:{n:"카탈루냐 근교",s:"pre"},
+  maps:["Castellfollit de la Roca","Rupit"]},
+ {d:16,date:"2027-02-07",c:"car",title:"몬세라트 수도원 & 출국 준비",
+  items:[["10:00–15:00","몬세라트 드라이브 · 산책 · 전망"],["16:00~","바르셀로나 공항 가까운 시외 숙소로 이동 · 짐 정리"]],
+  stay:{n:"바르셀로나 공항 근처 시외",s:"pre"},
+  maps:["Montserrat Monastery"]},
+ {d:17,date:"2027-02-08",c:"fly",title:"주유 → 렌터카 반납 → 귀국",
+  items:[["10:00–14:30","여유 있는 아침 · 산책"],["14:30–15:30","공항 10km 이내 주유소에서 가득 주유 (종이 영수증 꼭 챙기기!)"],["16:00","BCN T1/T2 주차장 Record go 반납"],["17:00–20:30","T2 출국 수속 · 면세점"],["20:30","바르셀로나 출발 ✈️ → 2/9(화) 16:50 인천 도착"]],
+  stay:{n:"기내",s:"none"},
+  maps:["Barcelona Airport Terminal 2"]}
+];
+
+const ROUTE = [
+ ["파리",4,"fr"],["바르셀로나",1],["사라고사",1],["톨레도",1],["콘수에그라",0],["세비야",2],["세테닐",0],["론다",1],
+ ["네르하",0],["그라나다",1],["쿠엔카",1],["알바라신",1],["모레야",0],["카탈루냐",3],["BCN ✈️",0]
+];
+
+const BOOKINGS = [
+ {t:"✈️ 왕복 항공",b:"ok",big:"2,709,800원",sub:"마이리얼트립 · 발권 완료",
+  kv:[["가는 편","1/23(토) 09:50 인천 T1 → 16:50 파리 CDG T1"],["오는 편","2/8(월) 20:30 바르셀로나 T2 → 2/9(화) 16:50 인천 T1"]]},
+ {t:"🏨 파리 1차 · 3박",b:"ok",big:"캉파닐 프라임 몽파르나스",
+  kv:[["일정","1/23(토) – 1/26(화)"],["위치","파리 14구 · 메트로 6/13호선"]],map:"Campanile Prime Paris 14 Maine Montparnasse"},
+ {t:"🏨 파리 2차 · 1박",b:"ok",big:"호텔 르 209 파리 베르시",
+  kv:[["일정","1/26(화) – 1/27(수)"],["주소","209 rue de Charenton, 75012"],["메모","리옹역 도보권 · 06:56 TGV용"]],map:"Hotel Le 209 Paris Bercy"},
+ {t:"🚆 TGV 파리 → 바르셀로나",b:"ok",big:"TGV INOUI 9711 <small>직통</small>",
+  kv:[["일시","1/27(수) 06:56 → 13:49"],["구간","파리 리옹역 → 바르셀로나 산츠역"],["상태","결제 완료 · PDF 승차권"]]},
+ {t:"🏨 바르셀로나 · 1박",b:"ok",big:"호스탈 산스",
+  kv:[["일정","1/27(수) – 1/28(목)"],["주소","Antoni de Capmany, 82, 08014"],["메모","산츠역 도보권"]],map:"Hostal Sans Barcelona"},
+ {t:"🚗 렌터카 · Record go",b:"ok",big:"Toyota C-HR 급 <small>오토 하이브리드 SUV</small>",
+  kv:[["수령","1/28(목) 16:00 · BCN T1/T2 Just Go Box"],["반납","2/8(월) 16:00 · BCN T1/T2 주차장"],["보험","Total Comfort Cover (완전면책)"],["조건","무제한 마일리지 · Full-to-Full"],["예약번호","바우처 참고 (공개 페이지라 표시하지 않음)"]]}
+];
+
+const TODOS = [
+ {g:"🎟️ 입장권 예매",items:[
+  ["tk-sagrada","사그라다 파밀리아 · 1/28(목) 09:30~10:00","오전 빛이 가장 좋은 시간대"],
+  ["tk-alhambra","알함브라 'General' · 2/3(수) 09:00~10:00","나스르 궁전 입장 포함 시간 지정권"]]},
+ {g:"🏨 사전 예약 숙소 (무료 취소 조건)",items:[
+  ["h-granada","그라나다 2/2 1박","ZBE 밖 · 주차 가능 · 알함브라 접근"],
+  ["h-albarracin","알바라신 2/4 1박","공급 적음 · 겨울 휴업 대비"],
+  ["h-catalonia","카탈루냐 근교 2/5~2/7","카니발 시즌 & 주말 인파"],
+  ["h-airport","바르셀로나 공항 근처 2/7 1박","다음 날 반납·출국용"]]},
+ {g:"🖨️ 종이로 출력해 갈 것",items:[
+  ["p-flight","항공권 E-티켓 확인서",""],
+  ["p-tgv","TGV INOUI 9711 승차권 (PDF)",""],
+  ["p-car","Record go 바우처 & QR코드",""],
+  ["p-docs","운전자 여권 + 한국 면허증 + 국제운전면허증 + 운전자 명의 신용카드",""]]},
+ {g:"⚠️ 동선 다시 보기 (v1에서 확인된 점)",items:[
+  ["r-d14","Day 14 알바라신→카탈루냐 실제 거리 확인","약 570km 추정 · 모레야 1박 고려"],
+  ["r-d12","Day 12 쿠엔카 도착 시간 조정","17:30 원칙과 충돌"]]}
+];
+
+const RULES = [
+ {t:"그라나다 저공해구역(ZBE) · 단속 카메라",p:"구시가지(알바이신 등)에 차를 몰고 들어가면 카메라 단속으로 벌금이 나올 수 있습니다.",
+  fix:"차는 Parking Alhambra나 외곽 무료 주차 숙소에 두고 걷거나 미니버스 이용"},
+ {t:"고지대(쿠엔카·알바라신) 겨울 운전",p:"해발 1,000m 이상 · 아침과 밤에 블랙아이스 위험.",
+  fix:"<b>17:30 전 숙소 도착</b> 원칙 · 시골 민박(Casa Rural)은 WhatsApp으로 도착 시간 미리 알리기"},
+ {t:"렌터카 반납 (Record go)",p:"Full-to-Full 규정 · 계기판이 가득이어도 영수증이 없으면 벌금이 붙을 수 있습니다.",
+  fix:"<b>공항 10km 이내 주유소</b>에서 주유 → 종이 영수증 보관"},
+ {t:"구시가지 주차 (ZTL)",p:"소도시 구시가지는 차량 통제 구역이 많습니다.",
+  fix:"구시가지 바깥 5~10분 거리, <b>무료 전용 주차장</b>이 있는 숙소 고르기"},
+ {t:"출국 전 출력물",p:"",list:["항공권 E-티켓","TGV 9711 승차권","Record go 바우처·QR","여권 원본 + 한국 면허증 + 국제운전면허증 + 운전자 명의 신용카드"]}
+];
+
+/* ========================= 렌더링 ========================= */
+const $=s=>document.querySelector(s);
+const gm=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const DOW=["일","월","화","수","목","금","토"];
+const BADGE={ok:["b-ok","확정"],pre:["b-pre","사전 예약"],flex:["b-flex","당일 예약"],none:["b-none","숙박 없음"]};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+function todayISO(){const n=new Date();const k=new Date(n.getTime()-n.getTimezoneOffset()*6e4);return k.toISOString().slice(0,10)}
+function dayDiff(a,b){return Math.round((new Date(a+"T00:00:00")-new Date(b+"T00:00:00"))/864e5)}
+
+// countdown
+(function(){
+  const t=todayISO(),el=$("#count");
+  const toStart=dayDiff(TRIP.start,t),sinceStart=dayDiff(t,TRIP.start),toEnd=dayDiff(TRIP.end,t);
+  if(toStart>0) el.innerHTML=`<b>D-${toStart}</b><span>출발까지</span>`;
+  else if(toEnd>=0) el.innerHTML=`<b>DAY ${sinceStart+1}</b><span>/ 17 · 여행 중</span>`;
+  else el.innerHTML=`<b>✓</b><span>다녀온 여행</span>`;
+})();
+
+// metrics (data-driven)
+(function(){
+  let ok=0,open=0;DAYS.forEach(x=>{if(x.stay.s==="ok")ok++;else if(x.stay.s!=="none")open++});
+  $("#mConf").textContent=ok+"박";$("#mOpen").textContent=open+"박";
+})();
+
+// route strip
+$("#route").innerHTML=ROUTE.map((r,i)=>`${i?'<span class="arrow">›</span>':''}<span class="stop ${r[2]||''} ${r[1]?'':'pass'}">${r[0]}${r[1]?`<span class="n">${r[1]}</span>`:''}</span>`).join("");
+
+// days
+function renderDays(){
+  const t=todayISO();
+  $("#days").innerHTML=DAYS.map(x=>{
+    const dt=new Date(x.date+"T00:00:00");const md=`${dt.getMonth()+1}/${dt.getDate()} (${DOW[dt.getDay()]})`;
+    const [bc,bl]=BADGE[x.stay.s];const isToday=x.date===t;
+    const country=x.c==="fr"?"fr":"es";
+    const lbl={fr:"🇫🇷",es:"🇪🇸",car:"🚗",fly:"✈️"}[x.c];
+    return `<article class="day ${isToday?'today open':''}" data-c="${country}" id="day${x.d}">
+      <div class="dh">
+        <div class="dnum ${x.c}"><small>DAY</small>${x.d}</div>
+        <div class="dmeta">
+          <div class="ddate">${md} ${lbl}${isToday?' · <b style="color:var(--terra)">오늘</b>':''}</div>
+          <div class="dtitle">${x.title}</div>
+          <div class="dtags"><span class="badge ${bc}">${bl}</span>${x.km?`<span class="km">🚗 ${x.km}</span>`:''}${x.warn?'<span class="badge" style="background:var(--warnbg);color:var(--flex)">⚠ 검토</span>':''}</div>
+        </div>
+        <div class="chev">▼</div>
+      </div>
+      <div class="db">
+        <ul class="tl">${x.items.map(i=>`<li><span class="t">${i[0]}</span><span>${i[1]}</span></li>`).join("")}</ul>
+        <div class="stay">🛏️ <b>${x.stay.n}</b> <span class="badge ${bc}">${bl}</span></div>
+        ${x.warn?`<div class="warn"><b>⚠ 검토 필요</b>${x.warn}</div>`:''}
+        ${x.maps?`<div class="links">${x.maps.map(m=>`<a class="lk" href="${gm(m)}" target="_blank" rel="noopener">📍 ${m}</a>`).join("")}</div>`:''}
+      </div></article>`;
+  }).join("");
+  document.querySelectorAll(".dh").forEach(h=>h.onclick=()=>h.parentElement.classList.toggle("open"));
+  const td=document.querySelector(".day.today");
+  if(td) setTimeout(()=>td.scrollIntoView({behavior:"smooth",block:"start"}),300);
+  else if(dayDiff(TRIP.start,t)>0) document.getElementById("day1").classList.add("open");
+}
+renderDays();
+
+// filter
+$("#filter").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("#filter button").forEach(x=>x.classList.toggle("on",x===b));
+  const f=b.dataset.f;document.querySelectorAll(".day").forEach(d=>d.style.display=(f==="all"||d.dataset.c===f)?"":"none");};
+
+// route chip → jump
+document.querySelectorAll(".stop").forEach((s,i)=>s.onclick=()=>{
+  const name=ROUTE[i][0].replace(" ✈️","");const hit=DAYS.find(x=>x.title.includes(name)||x.stay.n.includes(name));
+  if(hit){showSec("plan");const el=document.getElementById("day"+hit.d);el.classList.add("open");el.scrollIntoView({behavior:"smooth",block:"start"})}
+});
+
+// bookings
+$("#books").innerHTML=BOOKINGS.map(b=>`<div class="bk"><div class="top"><h3>${b.t}</h3><span class="badge b-ok">확정</span></div>
+  <div class="big">${b.big}</div>${b.sub?`<div style="font-size:12.5px;color:var(--sub)">${b.sub}</div>`:''}
+  <dl class="kv">${b.kv.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join("")}</dl>
+  ${b.map?`<div class="links"><a class="lk" href="${gm(b.map)}" target="_blank" rel="noopener">📍 지도에서 보기</a></div>`:''}</div>`).join("");
+
+// todos
+const KEY="trip2027-todo";let done=store.get(KEY)||{};
+function renderTodos(){
+  let all=0,ck=0;
+  $("#todos").innerHTML=TODOS.map(g=>`<div class="cl"><h4>${g.g}</h4>${g.items.map(i=>{all++;if(done[i[0]])ck++;
+    return `<label class="ci ${done[i[0]]?'done':''}"><input type="checkbox" data-k="${i[0]}" ${done[i[0]]?'checked':''}><span class="tx">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</span></label>`}).join("")}</div>`).join("");
+  $("#progBar").style.width=(all?ck/all*100:0)+"%";$("#progT").textContent=`${ck} / ${all} 완료`;
+  document.querySelectorAll("#todos input").forEach(c=>c.onchange=()=>{done[c.dataset.k]=c.checked;store.set(KEY,done);renderTodos()});
+}
+renderTodos();
+
+// rules
+$("#rules").innerHTML=RULES.map(r=>`<div class="rule"><h3>${r.t}</h3>${r.p?`<p>${r.p}</p>`:''}${r.list?`<ul>${r.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}${r.fix?`<div class="fix">👉 ${r.fix}</div>`:''}</div>`).join("");
+
+// nav
+function showSec(s){document.querySelectorAll(".sec").forEach(x=>x.classList.toggle("on",x.id==="s-"+s));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));window.scrollTo({top:0,behavior:"smooth"})}
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b)showSec(b.dataset.s)};
+</script>
+</body>
+</html>
