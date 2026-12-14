@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#1f2a44">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="프랑스·스페인 2027">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <title>프랑스 & 스페인 2027 · 16박 17일</title>
 <style>
 :root{
@@ -143,6 +144,30 @@ details.cr summary{font-size:13px;font-weight:700;cursor:pointer}
 .rule ul{padding-left:18px;margin-top:4px}
 .rule .fix{margin-top:6px;font-size:13px;background:var(--bg);border-radius:8px;padding:8px 10px}
 
+/* map */
+#map{height:calc(100vh - 200px);height:calc(100dvh - 200px);min-height:340px;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;z-index:1}
+.mapbar{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.mapbar button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;font-family:inherit}
+.mapbar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mleg{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);margin:8px 2px}
+.mleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.mleg i.ln{width:18px;height:0;border-radius:0;border-top:3px solid;vertical-align:3px}
+.mleg i.dash{border-top-style:dashed}
+.pin{display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:800;font-size:11px;border:2px solid #fff;box-shadow:0 1px 4px #0006;font-family:inherit}
+.pin.sight{background:var(--sky)} .pin.move{background:var(--navy)}
+.pin.ok{background:var(--ok)} .pin.pre{background:var(--pre)} .pin.flex{background:var(--flex)}
+.leaflet-popup-content{margin:12px 14px;font-family:inherit;font-size:13px;line-height:1.45;color:#1f2a44}
+.pp b{font-size:14px} .pp .s{color:#6b6457;font-size:12px;margin:2px 0 6px}
+.pp .bt{display:flex;gap:6px;flex-wrap:wrap}
+.pp .bt a{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;background:#f6f1e8;border:1px solid #e6ddcc;text-decoration:none;color:#1f2a44;cursor:pointer}
+.pp .bt a.main{background:#c4562f;color:#fff;border-color:#c4562f}
+.slist{margin-top:10px}
+.slist .it{display:flex;gap:10px;align-items:center;padding:9px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;cursor:pointer;font-size:13.5px}
+.slist .it small{color:var(--sub);font-size:12px}
+.slist .it .pin{width:24px;height:24px;flex:0 0 24px}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 4px var(--terra)}}
+.flash{animation:flash 1.6s ease 2}
+
 /* bottom nav */
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;
   padding-bottom:env(safe-area-inset-bottom);z-index:10;box-shadow:0 -4px 14px #0000000f}
@@ -191,6 +216,23 @@ nav button.on .ic{filter:none;opacity:1}
     <div id="days"></div>
   </section>
 
+  <!-- 지도 -->
+  <section class="sec" id="s-map">
+    <div class="mapbar" id="mapbar">
+      <button data-v="all" class="on">전체</button>
+      <button data-v="fr">🇫🇷 파리</button>
+      <button data-v="es">🇪🇸 스페인</button>
+      <button data-v="me">📍 내 위치</button>
+    </div>
+    <div id="map"></div>
+    <div class="mleg">
+      <span><i style="background:var(--ok)"></i>숙소 확정</span><span><i style="background:var(--pre)"></i>사전 예약</span><span><i style="background:var(--flex)"></i>당일·전날</span><span><i style="background:var(--sky)"></i>명소·예약 입장</span><span><i style="background:var(--navy)"></i>공항·역</span>
+      <span><i class="ln" style="border-color:var(--terra)"></i>차량</span><span><i class="ln dash" style="border-color:#7a4bb3"></i>TGV</span><span><i class="ln dash" style="border-color:var(--sky)"></i>기차·RER</span>
+    </div>
+    <p class="note" style="margin-bottom:4px">※ 경로선은 도시 사이를 직선으로 이은 것이라 실제 도로와 다릅니다. 핀을 누르면 예약 카드·일정·구글맵 길찾기로 이동합니다. 숙소 위치는 주소 기준 대략적인 지점입니다.</p>
+    <div class="slist" id="slist"></div>
+  </section>
+
   <!-- 예약 -->
   <section class="sec" id="s-book">
     <h2>확정 예약</h2>
@@ -215,16 +257,18 @@ nav button.on .ic{filter:none;opacity:1}
     <div id="rules"></div>
   </section>
 
-  <div class="foot">v2.1 (2026-12-14 · 코마루가 숙소 확정 반영) · 거리·시간은 계획 당시 추정치</div>
+  <div class="foot">v2.2 (2026-12-14 · 지도 탭 추가) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
 </main>
 
 <nav id="nav">
   <button data-s="plan" class="on"><span class="ic">🗓️</span>일정</button>
+  <button data-s="map"><span class="ic">🗺️</span>지도</button>
   <button data-s="book"><span class="ic">🎫</span>예약</button>
   <button data-s="todo"><span class="ic">✅</span>할 일</button>
   <button data-s="rule"><span class="ic">🚘</span>유의사항</button>
 </nav>
 
+<script src="vendor/leaflet/leaflet.js"></script>
 <script>
 /* =========================================================
    데이터 영역 — 일정이 바뀌면 이 부분만 수정하면 됩니다
@@ -337,33 +381,33 @@ const ROUTE = [
 ];
 
 const BOOKINGS = [
- {t:"✈️ 왕복 항공",b:"ok",big:"2,709,800원",sub:"마이리얼트립 · 발권 완료",
+ {id:"flight",t:"✈️ 왕복 항공",b:"ok",big:"2,709,800원",sub:"마이리얼트립 · 발권 완료",
   kv:[["가는 편","1/23(토) 09:50 인천 T1 → 16:50 파리 CDG T1"],["오는 편","2/8(월) 20:30 바르셀로나 T2 → 2/9(화) 16:50 인천 T1"]]},
- {t:"🏨 파리 1차 · 3박",b:"ok",big:"캉파닐 프라임 몽파르나스",
+ {id:"paris1",t:"🏨 파리 1차 · 3박",b:"ok",big:"캉파닐 프라임 몽파르나스",
   kv:[["일정","1/23(토) – 1/26(화)"],["위치","파리 14구 · 메트로 6/13호선"]],map:"Campanile Prime Paris 14 Maine Montparnasse"},
- {t:"🏨 파리 2차 · 1박",b:"ok",big:"호텔 르 209 파리 베르시",
+ {id:"paris2",t:"🏨 파리 2차 · 1박",b:"ok",big:"호텔 르 209 파리 베르시",
   kv:[["일정","1/26(화) – 1/27(수)"],["주소","209 rue de Charenton, 75012"],["메모","리옹역 도보권 · 06:56 TGV용"]],map:"Hotel Le 209 Paris Bercy"},
- {t:"🚆 TGV 파리 → 바르셀로나",b:"ok",big:"TGV INOUI 9711 <small>직통</small>",
+ {id:"tgv",t:"🚆 TGV 파리 → 바르셀로나",b:"ok",big:"TGV INOUI 9711 <small>직통</small>",
   kv:[["일시","1/27(수) 06:56 → 13:49"],["구간","파리 리옹역 → 바르셀로나 산츠역"],["상태","결제 완료 · PDF 승차권"]]},
- {t:"🏨 바르셀로나 · 1박",b:"ok",big:"호스탈 산스",
+ {id:"bcn",t:"🏨 바르셀로나 · 1박",b:"ok",big:"호스탈 산스",
   kv:[["일정","1/27(수) – 1/28(목)"],["주소","Antoni de Capmany, 82, 08014"],["메모","산츠역 도보권"]],map:"Hostal Sans Barcelona"},
- {t:"⛪ 사그라다 파밀리아",b:"ok",big:"1/28(목) 09:30 입장",sub:"General 2매 · €52 · 공식 홈페이지 결제 완료",
+ {id:"sagrada",t:"⛪ 사그라다 파밀리아",b:"ok",big:"1/28(목) 09:30 입장",sub:"General 2매 · €52 · 공식 홈페이지 결제 완료",
   kv:[["입구","C/ Marina (마리나 거리 쪽)"],["티켓","PDF 실명 티켓 1인 1매 · 오디오가이드는 공식 앱에서 받기"],["준비물","여권 원본 (실명 티켓 · 양도 불가)"],["예약번호","확인 메일 참고 (공개 페이지라 표시하지 않음)"]],map:"Sagrada Familia"},
- {t:"🏰 알함브라 궁전",b:"ok",big:"2/3(수) 나스르 궁전 10:00",sub:"General 주간권(ALH General Diurna) 2매 · €42 + 수수료 €2.16 = €44.16 · 공식 판매처 결제 완료",
+ {id:"alhambra",t:"🏰 알함브라 궁전",b:"ok",big:"2/3(수) 나스르 궁전 10:00",sub:"General 주간권(ALH General Diurna) 2매 · €42 + 수수료 €2.16 = €44.16 · 공식 판매처 결제 완료",
   kv:[["나스르 궁전","10:00 입장 (시간 엄수 · 변경 불가)"],["나머지 구역","알카사바 · 파르탈 · 헤네랄리페: 08:30부터 폐장까지"],["운영 시간","10/15–3/31: 08:30–18:00"],["티켓","1인 1매 실명권 · 애플 Wallet(passbook) 또는 PDF"],["준비물","여권 원본 (티켓 등록 여권과 동일해야 함)"],["주의","40×40cm 넘는 배낭 반입 불가 · 나스르 궁전 셀카봉·삼각대·플래시 금지 · 구역별 1회만 입장"],["예약번호","확인 메일 참고 (공개 페이지라 표시하지 않음)"]],map:"Alhambra Granada"},
- {t:"🏨 코마루가 · 1박",b:"ok",big:"Hotel Comarruga Platja",sub:"아고다 · 스탠다드룸 1실 · 성인 2명 · USD 58.95 (결제 예정) · 무료 Wi-Fi",
+ {id:"comaruga",t:"🏨 코마루가 · 1박",b:"ok",big:"Hotel Comarruga Platja",sub:"아고다 · 스탠다드룸 1실 · 성인 2명 · USD 58.95 (결제 예정) · 무료 Wi-Fi",
   kv:[["일정","2/7(일) 14:00 체크인 – 2/8(월) 12:00 체크아웃"],["위치","Av. Palfuriana 115, Coma-ruga (El Vendrell) · 해변 앞"],["취소","2027-02-03 전까지 무료 취소 · 이후 취소·노쇼 시 전액 부과"],["주차","호텔 주차 유료 (예약 사이트 기준 1박 €15 · 추정)"],["예약번호","아고다 앱·알림톡 참고 (공개 페이지라 표시하지 않음)"]],map:"Hotel Comarruga Platja"},
- {t:"🚗 렌터카 · Record go",b:"ok",big:"Toyota C-HR 급 <small>오토 하이브리드 SUV</small>",
+ {id:"car",t:"🚗 렌터카 · Record go",b:"ok",big:"Toyota C-HR 급 <small>오토 하이브리드 SUV</small>",
   kv:[["수령","1/28(목) 16:00 · BCN T1/T2 Just Go Box"],["반납","2/8(월) 16:00 · BCN T1/T2 주차장"],["보험","Total Comfort Cover (완전면책)"],["조건","무제한 마일리지 · Full-to-Full"],["예약번호","바우처 참고 (공개 페이지라 표시하지 않음)"]]}
 ];
 
 /* 스페인 로드트립 숙소 11박 — s: pre(사전 예약·무료 취소) / flex(당일·전날) */
 const STAYS = [
- {t:"🏨 그라나다 · 2박",s:"pre",st:"예약 필요",big:"그라나다 외곽 (ZBE 밖)",
+ {id:"granada",t:"🏨 그라나다 · 2박",s:"pre",st:"예약 필요",big:"그라나다 외곽 (ZBE 밖)",
   kv:[["일정","2/2(화) – 2/4(목) · 같은 숙소 연박"],["조건","무료 취소 · 무료/전용 주차 · 알함브라 접근"],["메모","2/3 알함브라 10:00 · 이미 1박 예약했다면 2/3 1박 연장"]]},
- {t:"🏨 알바라신 · 1박",s:"pre",st:"예약 필요",big:"알바라신",
+ {id:"albarracin",t:"🏨 알바라신 · 1박",s:"pre",st:"예약 필요",big:"알바라신",
   kv:[["일정","2/5(금) – 2/6(토)"],["조건","무료 취소 · 공급 적음 · 겨울 휴업 확인"],["메모","결빙 대비 17:30 전 도착 · WhatsApp으로 도착 시간 알리기"]]},
- {t:"🛏️ 당일·전날 자율 예약 · 7박",s:"flex",st:"당일·전날",big:"6곳 · 7박",
+ {id:"flex",t:"🛏️ 당일·전날 자율 예약 · 7박",s:"flex",st:"당일·전날",big:"6곳 · 7박",
   kv:[["1/28(목)","사라고사"],["1/29(금)","톨레도 (강 건너 외곽)"],["1/30–2/1","세비야 2박"],["2/1(월)","론다"],["2/4(목)","쿠엔카"],["2/6(토)","페니스코라"]]}
 ];
 
@@ -408,6 +452,50 @@ const RULES = [
  {t:"마드리드 저공해구역(ZBE)",p:"렌터카(하이브리드)는 보통 ECO 라벨이 붙어 있어 공영 지하주차장 이용 가능 (추정).",
   fix:"수령 시 앞유리 DGT 환경 라벨 확인 · 스페인 광장 지하주차장에 바로 주차"},
  {t:"출국 전 출력물",p:"",list:["항공권 E-티켓","TGV 9711 승차권","Record go 바우처·QR","여권 원본 + 한국 면허증 + 국제운전면허증 + 운전자 명의 신용카드"]}
+];
+
+/* 지도 위치 — t: ok/pre/flex(숙소) · sight(명소) · move(공항·역)
+   go: 누르면 이동할 카드 (bk-…: 예약 탭 카드 / day…: 일정 카드) · ll은 대략 좌표 */
+const PLACES = [
+ {n:"샤를드골 공항 T1",ll:[49.0153,2.5410],t:"move",c:"fr",sub:"1/23(토) 16:50 도착",go:"bk-flight"},
+ {n:"캉파닐 프라임 몽파르나스",ll:[48.8278,2.3260],t:"ok",c:"fr",lb:"3",sub:"1/23–1/26 · 3박 · 확정",go:"bk-paris1"},
+ {n:"방브 벼룩시장",ll:[48.8253,2.3090],t:"sight",c:"fr",sub:"1/24(일) 오전",go:"day2"},
+ {n:"노트르담 대성당 · 시테섬",ll:[48.8530,2.3499],t:"sight",c:"fr",sub:"1/24(일)",go:"day2"},
+ {n:"베르사유 정원",ll:[48.8049,2.1204],t:"sight",c:"fr",sub:"1/25(월)",go:"day3"},
+ {n:"루브르 · 샹젤리제 · 개선문",ll:[48.8738,2.2950],t:"sight",c:"fr",sub:"1/26(화)",go:"day4"},
+ {n:"에펠탑 (비르하켐 다리)",ll:[48.8556,2.2878],t:"sight",c:"fr",sub:"1/23(토) 야경",go:"day1"},
+ {n:"호텔 르 209 파리 베르시",ll:[48.8424,2.3891],t:"ok",c:"fr",lb:"1",sub:"1/26–1/27 · 1박 · 확정",go:"bk-paris2"},
+ {n:"파리 리옹역",ll:[48.8443,2.3743],t:"move",c:"fr",sub:"1/27(수) 06:56 TGV 9711",go:"bk-tgv"},
+ {n:"바르셀로나 산츠역",ll:[41.3790,2.1400],t:"move",c:"es",sub:"1/27(수) 13:49 도착",go:"bk-tgv"},
+ {n:"호스탈 산스",ll:[41.3770,2.1340],t:"ok",c:"es",lb:"1",sub:"1/27–1/28 · 1박 · 확정",go:"bk-bcn"},
+ {n:"사그라다 파밀리아",ll:[41.4036,2.1744],t:"sight",c:"es",sub:"1/28(목) 09:30 입장 · 예매 완료",go:"bk-sagrada"},
+ {n:"바르셀로나 공항 (렌터카)",ll:[41.2974,2.0833],t:"move",c:"es",sub:"1/28 16:00 수령 · 2/8 16:00 반납 · 2/8 20:30 출국",go:"bk-car"},
+ {n:"사라고사",ll:[41.6563,-0.8773],t:"flex",c:"es",lb:"1",sub:"1/28(목) · 1박 · 당일·전날 예약",go:"day6"},
+ {n:"마드리드 (3시간 경유)",ll:[40.4233,-3.7120],t:"sight",c:"es",sub:"1/29(금) 스페인 광장 지하주차",go:"day7"},
+ {n:"톨레도",ll:[39.8560,-4.0220],t:"flex",c:"es",lb:"1",sub:"1/29(금) · 1박 · 강 건너 외곽",go:"day7"},
+ {n:"콘수에그라 풍차",ll:[39.4535,-3.6087],t:"sight",c:"es",sub:"1/30(토) 경유",go:"day8"},
+ {n:"세비야",ll:[37.3772,-5.9869],t:"flex",c:"es",lb:"2",sub:"1/30–2/1 · 2박 · 당일·전날 예약",go:"day8"},
+ {n:"세테닐 데 라스 보데가스",ll:[36.8625,-5.1810],t:"sight",c:"es",sub:"2/1(월) 경유",go:"day10"},
+ {n:"론다",ll:[36.7413,-5.1659],t:"flex",c:"es",lb:"1",sub:"2/1(월) · 1박 · 당일·전날 예약",go:"day10"},
+ {n:"프리힐리아나 · 네르하",ll:[36.7700,-3.8850],t:"sight",c:"es",sub:"2/2(화) 경유",go:"day11"},
+ {n:"그라나다",ll:[37.1773,-3.5986],t:"pre",c:"es",lb:"2",sub:"2/2–2/4 · 2박 · 사전 예약 필요",go:"bk-granada"},
+ {n:"알함브라 궁전",ll:[37.1761,-3.5881],t:"sight",c:"es",sub:"2/3(수) 나스르 궁전 10:00 · 예매 완료",go:"bk-alhambra"},
+ {n:"쿠엔카",ll:[40.0780,-2.1290],t:"flex",c:"es",lb:"1",sub:"2/4(목) · 1박 · 당일·전날 예약",go:"day13"},
+ {n:"알바라신",ll:[40.4080,-1.4430],t:"pre",c:"es",lb:"1",sub:"2/5(금) · 1박 · 사전 예약 필요",go:"bk-albarracin"},
+ {n:"모레야",ll:[40.6190,-0.1010],t:"sight",c:"es",sub:"2/6(토) 경유",go:"day15"},
+ {n:"페니스코라",ll:[40.3590,0.4070],t:"flex",c:"es",lb:"1",sub:"2/6(토) · 1박 · 당일·전날 예약",go:"day15"},
+ {n:"칼솟타다 마시아 (발스 주변 · 예정)",ll:[41.2860,1.2500],t:"sight",c:"es",sub:"2/7(일) 점심 · 사전 예약 필수",go:"day16"},
+ {n:"Hotel Comarruga Platja",ll:[41.1825,1.5213],t:"ok",c:"es",lb:"1",sub:"2/7–2/8 · 1박 · 확정 (아고다)",go:"bk-comaruga"},
+ {n:"Sant Vicenç de Calders역",ll:[41.1890,1.5370],t:"move",c:"es",sub:"2/7 R2 Sud 탑승 (사전 예약 불필요)",go:"day16"},
+ {n:"시체스 카니발 (Cap de la Vila)",ll:[41.2368,1.8110],t:"sight",c:"es",sub:"2/7(일) 19:30 퍼레이드 (추정)",go:"day16"}
+];
+const ROUTES = [
+ {k:"rail",c:"fr",pts:[[49.0153,2.5410],[48.8278,2.3260]]},
+ {k:"rail",c:"fr",pts:[[48.8278,2.3260],[48.8049,2.1204]]},
+ {k:"tgv",c:"all",pts:[[48.8443,2.3743],[41.3790,2.1400]]},
+ {k:"rail",c:"es",pts:[[41.3790,2.1400],[41.2974,2.0833]]},
+ {k:"car",c:"es",pts:[[41.2974,2.0833],[41.6563,-0.8773],[40.4233,-3.7120],[39.8560,-4.0220],[39.4535,-3.6087],[37.3772,-5.9869],[36.8625,-5.1810],[36.7413,-5.1659],[36.7700,-3.8850],[37.1773,-3.5986],[40.0780,-2.1290],[40.4080,-1.4430],[40.6190,-0.1010],[40.3590,0.4070],[41.2860,1.2500],[41.1825,1.5213],[41.2974,2.0833]]},
+ {k:"rail",c:"es",pts:[[41.1890,1.5370],[41.2368,1.8110]]}
 ];
 
 /* ========================= 렌더링 ========================= */
@@ -491,14 +579,14 @@ document.querySelectorAll(".stop").forEach((s,i)=>s.onclick=()=>{
 });
 
 // bookings
-$("#books").innerHTML=BOOKINGS.map(b=>`<div class="bk"><div class="top"><h3>${b.t}</h3><span class="badge b-ok">확정</span></div>
+$("#books").innerHTML=BOOKINGS.map(b=>`<div class="bk" id="bk-${b.id}"><div class="top"><h3>${b.t}</h3><span class="badge b-ok">확정</span></div>
   <div class="big">${b.big}</div>${b.sub?`<div style="font-size:12.5px;color:var(--sub)">${b.sub}</div>`:''}
   <dl class="kv">${b.kv.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join("")}</dl>
   ${b.map?`<div class="links"><a class="lk" href="${gm(b.map)}" target="_blank" rel="noopener">📍 지도에서 보기</a></div>`:''}</div>`).join("");
 
 // stays
 const SB={pre:"b-pre",flex:"b-flex",ok:"b-ok"};
-$("#stays").innerHTML=STAYS.map(b=>`<div class="bk"><div class="top"><h3>${b.t}</h3><span class="badge ${SB[b.s]}">${b.st}</span></div>
+$("#stays").innerHTML=STAYS.map(b=>`<div class="bk" id="bk-${b.id}"><div class="top"><h3>${b.t}</h3><span class="badge ${SB[b.s]}">${b.st}</span></div>
   <div class="big">${b.big}</div>
   <dl class="kv">${b.kv.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join("")}</dl>
   ${b.map?`<div class="links"><a class="lk" href="${gm(b.map)}" target="_blank" rel="noopener">📍 지도에서 보기</a></div>`:''}</div>`).join("");
@@ -526,8 +614,52 @@ $("#rules").insertAdjacentHTML("beforeend",`<details class="cr"><summary>📷 �
   Object.values(PHOTOS).map(p=>`${p[1]} — ${p[2]}, <a href="${p[4]}" target="_blank" rel="noopener">${p[3]}</a>`).join("<br>")}</div></details>`);
 
 // nav
-function showSec(s){document.querySelectorAll(".sec").forEach(x=>x.classList.toggle("on",x.id==="s-"+s));
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));window.scrollTo({top:0,behavior:"smooth"})}
+function showSec(s,noTop){document.querySelectorAll(".sec").forEach(x=>x.classList.toggle("on",x.id==="s-"+s));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));
+  if(s==="map"){initMap();if(!noTop){window.scrollTo({top:$("#s-map").getBoundingClientRect().top+window.scrollY-8,behavior:"smooth"});return}}
+  if(!noTop)window.scrollTo({top:0,behavior:"smooth"})}
+
+// 카드로 이동 (bk-… 예약 탭 / day… 일정 탭)
+function goCard(id){
+  const isDay=id.startsWith("day");showSec(isDay?"plan":"book",true);
+  if(isDay){document.querySelectorAll("#filter button").forEach(x=>x.classList.toggle("on",x.dataset.f==="all"));document.querySelectorAll(".day").forEach(d=>d.style.display="")}
+  const el=document.getElementById(id);if(!el)return;if(isDay)el.classList.add("open");
+  setTimeout(()=>{el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")},60);
+}
+
+// map (Leaflet + OpenStreetMap)
+let MAP=null,LAYERS={fr:null,es:null},ALLB=null;
+function initMap(){
+  if(MAP){setTimeout(()=>MAP.invalidateSize(),50);return}
+  if(!window.L){$("#map").innerHTML='<p style="padding:20px;font-size:13px">지도를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.</p>';return}
+  MAP=L.map("map",{zoomControl:true,attributionControl:true});
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,subdomains:"abc",
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(MAP);
+  const ST={car:{color:"#c4562f",weight:3.5,opacity:.85},tgv:{color:"#7a4bb3",weight:3,dashArray:"8 7",opacity:.85},rail:{color:"#3b6ea5",weight:3,dashArray:"5 6",opacity:.9}};
+  ROUTES.forEach(r=>L.polyline(r.pts,ST[r.k]).addTo(MAP));
+  const order=PLACES.filter(p=>["ok","pre","flex"].includes(p.t));
+  PLACES.forEach(p=>{
+    const stay=["ok","pre","flex"].includes(p.t),sz=stay?26:16;
+    const icon=L.divIcon({className:"",html:`<div class="pin ${p.t}" style="width:${sz}px;height:${sz}px">${stay?p.lb:""}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],popupAnchor:[0,-sz/2]});
+    const isBk=p.go.startsWith("bk-");
+    const html=`<div class="pp"><b>${p.n}</b><div class="s">${p.sub}</div><div class="bt">
+      <a class="main" data-go="${p.go}">${isBk?"🎫 예약 카드":"🗓️ 일정 보기"}</a>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=${p.ll.join(",")}" target="_blank" rel="noopener">🧭 길찾기</a></div></div>`;
+    p.m=L.marker(p.ll,{icon,title:p.n,zIndexOffset:stay?500:0}).bindPopup(html).addTo(MAP);
+  });
+  ALLB=L.latLngBounds(PLACES.map(p=>p.ll));
+  MAP.fitBounds(ALLB,{padding:[20,20]});
+  MAP.on("popupopen",e=>e.popup.getElement().querySelectorAll("[data-go]").forEach(a=>a.onclick=ev=>{ev.preventDefault();MAP.closePopup();goCard(a.dataset.go)}));
+  // 숙소 목록
+  $("#slist").innerHTML=order.map((p,i)=>`<div class="it" data-i="${PLACES.indexOf(p)}"><span class="pin ${p.t}">${p.lb}</span><span><b>${p.n}</b><br><small>${p.sub}</small></span></div>`).join("");
+  $("#slist").onclick=e=>{const it=e.target.closest(".it");if(!it)return;const p=PLACES[+it.dataset.i];
+    window.scrollTo({top:$("#s-map").getBoundingClientRect().top+window.scrollY-8,behavior:"smooth"});MAP.setView(p.ll,13);p.m.openPopup()};
+}
+$("#mapbar").onclick=e=>{const b=e.target.closest("button");if(!b||!MAP)return;const v=b.dataset.v;
+  if(v==="me"){MAP.locate({setView:true,maxZoom:14});MAP.once("locationfound",ev=>L.circleMarker(ev.latlng,{radius:8,color:"#fff",weight:2,fillColor:"#2a7de1",fillOpacity:1}).addTo(MAP).bindPopup("현재 위치").openPopup());
+    MAP.once("locationerror",()=>alert("위치 권한이 없거나 위치를 찾을 수 없습니다."));return}
+  document.querySelectorAll("#mapbar button").forEach(x=>x.classList.toggle("on",x===b));
+  const pts=v==="all"?PLACES:PLACES.filter(p=>p.c===v);MAP.fitBounds(L.latLngBounds(pts.map(p=>p.ll)),{padding:[20,20]})};
 $("#nav").onclick=e=>{const b=e.target.closest("button");if(b)showSec(b.dataset.s)};
 </script>
 </body>
