@@ -168,6 +168,22 @@ details.cr summary{font-size:13px;font-weight:700;cursor:pointer}
 @keyframes flash{0%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 4px var(--terra)}}
 .flash{animation:flash 1.6s ease 2}
 
+/* transit */
+.trbox{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--sky);font-size:13px}
+.trbox small{color:var(--sub);font-size:11.5px}
+.trbox .links{margin-top:6px}
+.trc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:12px;padding:12px 14px;margin-bottom:10px;scroll-margin-top:12px}
+.trc h3{font-size:14.5px;font-weight:800;margin-bottom:4px}
+.trc .tip{font-size:13px;background:var(--bg);border-radius:8px;padding:8px 10px;margin:6px 0 4px}
+.trc h4{font-size:12.5px;color:var(--sub);margin:10px 0 4px}
+.trl a{display:block;text-decoration:none;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700}
+.trl a:last-child{border-bottom:none}
+.trl a small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+.pb{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.pb td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:top}
+.pb td:first-child{white-space:nowrap;font-weight:700;color:var(--terra)}
+.pb td:nth-child(2){color:var(--sub);width:30%}
+
 /* bottom nav */
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;
   padding-bottom:env(safe-area-inset-bottom);z-index:10;box-shadow:0 -4px 14px #0000000f}
@@ -257,7 +273,7 @@ nav button.on .ic{filter:none;opacity:1}
     <div id="rules"></div>
   </section>
 
-  <div class="foot">v2.2 (2026-12-14 · 지도 탭 추가) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
+  <div class="foot">v2.3 (2026-12-14 · 파리 교통·파업 정보 추가) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
 </main>
 
 <nav id="nav">
@@ -277,23 +293,23 @@ nav button.on .ic{filter:none;opacity:1}
 const TRIP = { start:"2027-01-23", end:"2027-02-08" };
 
 const DAYS = [
- {d:1,ph:"eiffel",date:"2027-01-23",c:"fr",title:"파리 입국 & 에펠탑 야경 첫 만남",
+ {tr:["cdg","rerb","strike"],d:1,ph:"eiffel",date:"2027-01-23",c:"fr",title:"파리 입국 & 에펠탑 야경 첫 만남",
   items:[["16:50","샤를드골(CDG) T1 도착 · 입국 수속"],["18:30","RER B → 14구 숙소 체크인"],["20:00","메트로 6호선 → 비르하켐 다리 & 샤요 궁 에펠탑 야경, 저녁 식사"]],
   stay:{n:"캉파닐 프라임 파리 14 메인 몽파르나스",s:"ok"},
   maps:["Campanile Prime Paris 14 Maine Montparnasse","Pont de Bir-Hakeim"]},
- {d:2,ph:"notre",date:"2027-01-24",c:"fr",title:"방브 벼룩시장 & 시테섬·생제르맹",
+ {tr:["ratp","idfm"],d:2,ph:"notre",date:"2027-01-24",c:"fr",title:"방브 벼룩시장 & 시테섬·생제르맹",
   items:[["08:30–11:00","방브 벼룩시장 (숙소에서 13호선 10분)"],["11:30–14:30","시테섬 · 노트르담 대성당 외관 · 퐁네프 산책 & 점심"],["15:00–18:00","뤽상부르 공원 · 생제르맹데프레 테라스 카페"]],
   stay:{n:"캉파닐 프라임 파리 14 메인 몽파르나스",s:"ok"},
   maps:["Marché aux Puces de Vanves","Jardin du Luxembourg"]},
- {d:3,ph:"versailles",date:"2027-01-25",c:"fr",title:"베르사유 정원 & 대운하 산책",
+ {tr:["transilien","idfm","versailles"],d:3,ph:"versailles",date:"2027-01-25",c:"fr",title:"베르사유 정원 & 대운하 산책",
   items:[["09:30–14:00","몽파르나스역 Transilien N선 → Versailles Chantiers (20분). 정원·대운하 산책 (궁전 내부 제외)"],["15:00~","파리 복귀, 몽파르나스 로컬 거리 & 휴식"]],
   stay:{n:"캉파닐 프라임 파리 14 메인 몽파르나스",s:"ok"},
   maps:["Grand Canal Versailles"]},
- {d:4,ph:"louvre",date:"2027-01-26",c:"fr",title:"팔레 루아얄 → 샹젤리제 & 리옹역 이동",
+ {tr:["ratp","idfm"],d:4,ph:"louvre",date:"2027-01-26",c:"fr",title:"팔레 루아얄 → 샹젤리제 & 리옹역 이동",
   items:[["10:00–12:00","팔레 루아얄 정원 → 루브르 나폴레옹 광장(유리 피라미드) 사진"],["12:00–14:00","튈르리 정원 휴식 & 점심"],["14:00–17:00","콩코드 광장 → 샹젤리제 → 개선문 야경"],["18:00","14구 숙소 짐 찾기 → 리옹역 앞 호텔로 이동·체크인"]],
   stay:{n:"호텔 르 209 파리 베르시 (209 rue de Charenton)",s:"ok"},
   maps:["Hotel Le 209 Paris Bercy","Palais Royal Garden"]},
- {d:5,ph:"gothic",date:"2027-01-27",c:"es",title:"TGV로 바르셀로나 · 보케리아 & 고딕 지구",
+ {tr:["tgv","ratp"],d:5,ph:"gothic",date:"2027-01-27",c:"es",title:"TGV로 바르셀로나 · 보케리아 & 고딕 지구",
   items:[["06:25","파리 리옹역 도착 · 탑승 준비"],["06:56–13:49","TGV INOUI 9711 직통 → 바르셀로나 산츠역"],["14:00","호스탈 산스 체크인 · 짐 보관"],["15:00–19:30","타파스 & 클라라 늦은 점심 → 보케리아 시장 → 고딕·엘 본 골목"]],
   stay:{n:"호스탈 산스 (Antoni de Capmany, 82)",s:"ok"},
   maps:["Hostal Sans Barcelona","Mercat de la Boqueria"]},
@@ -388,7 +404,7 @@ const BOOKINGS = [
  {id:"paris2",t:"🏨 파리 2차 · 1박",b:"ok",big:"호텔 르 209 파리 베르시",
   kv:[["일정","1/26(화) – 1/27(수)"],["주소","209 rue de Charenton, 75012"],["메모","리옹역 도보권 · 06:56 TGV용"]],map:"Hotel Le 209 Paris Bercy"},
  {id:"tgv",t:"🚆 TGV 파리 → 바르셀로나",b:"ok",big:"TGV INOUI 9711 <small>직통</small>",
-  kv:[["일시","1/27(수) 06:56 → 13:49"],["구간","파리 리옹역 → 바르셀로나 산츠역"],["상태","결제 완료 · PDF 승차권"]]},
+  kv:[["일시","1/27(수) 06:56 → 13:49"],["구간","파리 리옹역 → 바르셀로나 산츠역"],["상태","결제 완료 · PDF 승차권"],["운행 확인","<a href=\"https://www.sncf-connect.com/\" target=\"_blank\" rel=\"noopener\">SNCF Connect ↗</a> · 전날 저녁 지연·취소 확인"]]},
  {id:"bcn",t:"🏨 바르셀로나 · 1박",b:"ok",big:"호스탈 산스",
   kv:[["일정","1/27(수) – 1/28(목)"],["주소","Antoni de Capmany, 82, 08014"],["메모","산츠역 도보권"]],map:"Hostal Sans Barcelona"},
  {id:"sagrada",t:"⛪ 사그라다 파밀리아",b:"ok",big:"1/28(목) 09:30 입장",sub:"General 2매 · €52 · 공식 홈페이지 결제 완료",
@@ -423,6 +439,10 @@ const TODOS = [
   ["f-calcotada","칼솟타다 마시아(Masia) 점심 사전 예약","필수 · 일요일 점심 만석 잦음 · 발스(Valls) 주변 추천(추정)"],
   ["f-sitges-check","시체스 카니발 2027 공식 프로그램 확인","Rua de la Disbauxa 19:30 시작은 2026년 기준 추정"],
   ["f-r2sud","R2 Sud 왕복 시간표 · 귀가 막차 확인","Sant Vicenç de Calders ↔ Sitges · 기차 사전 예약 불필요"]]},
+ {g:"🚦 파리 교통·파업 대비",items:[
+  ["t-apps","앱 설치: Bonjour RATP · IDF Mobilités · SNCF Connect","SNCF Connect에 TGV 9711 예약 불러오기 · 알림 켜기"],
+  ["t-strike-2w","출발 1~2주 전 프랑스 파업 예고 확인","유의사항 탭 → 파리 교통·파업 정보"],
+  ["t-strike-2d","출발 2~3일 전 파업 예고 다시 확인","1/23 RER B · 1/25 N선 · 1/27 TGV"]]},
  {g:"🖨️ 종이로 출력해 갈 것",items:[
   ["p-flight","항공권 E-티켓 확인서",""],
   ["p-tgv","TGV INOUI 9711 승차권 (PDF)",""],
@@ -452,6 +472,35 @@ const RULES = [
  {t:"마드리드 저공해구역(ZBE)",p:"렌터카(하이브리드)는 보통 ECO 라벨이 붙어 있어 공영 지하주차장 이용 가능 (추정).",
   fix:"수령 시 앞유리 DGT 환경 라벨 확인 · 스페인 광장 지하주차장에 바로 주차"},
  {t:"출국 전 출력물",p:"",list:["항공권 E-티켓","TGV 9711 승차권","Record go 바우처·QR","여권 원본 + 한국 면허증 + 국제운전면허증 + 운전자 명의 신용카드"]}
+];
+
+/* 파리 교통·파업 정보 링크 — key: [이름, 설명, URL] */
+const TR = {
+ ratp:["RATP (Bonjour RATP)","메트로·RER 운행 정보 · 앱 Bonjour RATP","https://www.bonjour-ratp.fr/"],
+ idfm:["IDF Mobilités","파리권 모든 노선 통합 · 대체 경로 검색 · 앱 IDF Mobilités","https://www.iledefrance-mobilites.fr/"],
+ rerb:["RER B (CDG ↔ 파리)","공항 노선 · RATP와 SNCF 공동 운행","https://www.bonjour-ratp.fr/"],
+ transilien:["SNCF Transilien","N선(몽파르나스→베르사유) · RER C","https://www.transilien.com/"],
+ tgv:["SNCF Connect","TGV 9711 지연·취소 · 변경·환불 · 앱 SNCF Connect","https://www.sncf-connect.com/"],
+ cdg:["파리 공항공사 (CDG)","항공편 도착·관제 파업 영향","https://www.parisaeroport.fr/"],
+ strike:["C'est la grève","프랑스 파업 예정 날짜 모아보기 (비공식)","https://www.cestlagreve.fr/"],
+ news:["franceinfo · 교통 파업 뉴스","프랑스 공영방송 교통 파업 기사","https://www.franceinfo.fr/economie/greve/greve-des-transports/"],
+ versailles:["베르사유 궁전 공식","파업 시 휴관·정원 운영 공지","https://www.chateauversailles.fr/"],
+ safe:["외교부 해외안전여행","프랑스 안전 공지 · 영사콜센터","https://www.0404.go.kr/"],
+ embassy:["주프랑스 대한민국 대사관","시위·안전 공지 (한국어)","https://overseas.mofa.go.kr/fr-ko/index.do"],
+ police:["파리 경찰청","시위 일정·통제 구역 (프랑스어)","https://www.prefecturedepolice.interieur.gouv.fr/"]
+};
+const TRGROUPS = [
+ ["🚇 파리 대중교통 실시간",["ratp","idfm","transilien"]],
+ ["🚄 TGV · 공항",["tgv","cdg"]],
+ ["📅 파업 예고 확인",["strike","news"]],
+ ["🛡️ 시위·안전",["safe","embassy","police"]]
+];
+const PLANB = [
+ ["1/23 (토)","CDG → RER B → 14구","택시 정액 €65 (공항 ↔ 센강 남쪽 14구 · 2026년 기준) · 공식 택시 승차장만 이용"],
+ ["1/24 (일)","메트로 13호선 (방브)","방브 벼룩시장은 숙소에서 도보 약 20~25분 (추정)"],
+ ["1/25 (월)","몽파르나스 → Transilien N → 베르사유","RER C(→Versailles Château RG) · 메트로 9호선 Pont de Sèvres → 171번 버스 · 다 멈추면 일정 바꿔 파리 시내 도보 관광"],
+ ["1/26 (화)","몽파르나스 → 리옹역 (짐 이동)","택시·우버 (약 15~20분 · 추정)"],
+ ["1/27 (수)","06:56 TGV 9711","숙소가 리옹역 도보권이라 메트로 파업 영향 적음 · 열차 취소 시 SNCF Connect에서 대체 열차 변경·환불 → 대안: TGV 리옹행 + Renfe 리옹→바르셀로나(운행 여부 확인 필요) → 최후: 파리→바르셀로나 항공"]
 ];
 
 /* 지도 위치 — t: ok/pre/flex(숙소) · sight(명소) · move(공항·역)
@@ -557,10 +606,12 @@ function renderDays(){
         <ul class="tl">${x.items.map(i=>`<li><span class="t">${i[0]}</span><span>${i[1]}</span></li>`).join("")}</ul>
         <div class="stay">🛏️ <b>${x.stay.n}</b> <span class="badge ${bc}">${bl}</span></div>
         ${x.warn?`<div class="warn"><b>⚠ 검토 필요</b>${x.warn}</div>`:''}
+        ${x.tr?`<div class="trbox"><b>🚦 오늘 교통 확인</b> <small>(파업·운행 정보 · 전날 저녁 확인)</small><div class="links">${x.tr.map(k=>`<a class="lk" href="${TR[k][2]}" target="_blank" rel="noopener">${TR[k][0]}</a>`).join("")}<a class="lk" href="#" data-trgo="1">📋 파업 대안 보기</a></div></div>`:''}
         ${x.maps?`<div class="links">${x.maps.map(m=>`<a class="lk" href="${gm(m)}" target="_blank" rel="noopener">📍 ${m}</a>`).join("")}</div>`:''}
       </div></article>`;
   }).join("");
   document.querySelectorAll(".dh").forEach(h=>h.onclick=()=>h.parentElement.classList.toggle("open"));
+  document.querySelectorAll("[data-trgo]").forEach(a=>a.onclick=e=>{e.preventDefault();showSec("rule",true);const el=document.getElementById("tr-box");setTimeout(()=>{el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")},60)});
   const td=document.querySelector(".day.today");
   if(td) setTimeout(()=>td.scrollIntoView({behavior:"smooth",block:"start"}),300);
   else if(dayDiff(TRIP.start,t)>0) document.getElementById("day1").classList.add("open");
@@ -603,7 +654,14 @@ function renderTodos(){
 renderTodos();
 
 // rules
-$("#rules").innerHTML=RULES.map(r=>`<div class="rule"><h3>${r.t}</h3>${r.p?`<p>${r.p}</p>`:''}${r.list?`<ul>${r.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}${r.fix?`<div class="fix">👉 ${r.fix}</div>`:''}</div>`).join("");
+$("#rules").innerHTML=`<div class="trc" id="tr-box"><h3>🇫🇷 파리 교통·파업 정보</h3>
+  <p style="font-size:13.5px">파리 구간(1/23~1/27)은 렌터카 없이 대중교통으로 다닙니다. 파업은 보통 미리 예고되고, RATP·SNCF는 보통 <b>전날 오후 5시쯤</b> 다음 날 운행 계획을 발표합니다(추정).</p>
+  <div class="tip">👉 <b>출발 1~2주 전</b> 파업 예고 확인 · 파리에서는 <b>매일 전날 저녁</b> 다음 날 노선 확인 · 시위 현장은 피해서 이동</div>
+  ${TRGROUPS.map(g=>`<h4>${g[0]}</h4><div class="trl">${g[1].map(k=>`<a href="${TR[k][2]}" target="_blank" rel="noopener">${TR[k][0]} ↗<small>${TR[k][1]}</small></a>`).join("")}</div>`).join("")}
+  <h4>🅱️ 파업 때 대안 (Plan B)</h4>
+  <table class="pb">${PLANB.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>
+  <p class="note" style="margin:8px 0 0">※ Roissybus(공항 리무진)는 2026년 3월 운행 종료. 택시 정액 요금은 2026년 공식 고시 기준(공항 → 센강 북쪽 €56 / 남쪽 €65), 2027년 요금은 바뀔 수 있음.</p>
+</div>`+RULES.map(r=>`<div class="rule"><h3>${r.t}</h3>${r.p?`<p>${r.p}</p>`:''}${r.list?`<ul>${r.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}${r.fix?`<div class="fix">👉 ${r.fix}</div>`:''}</div>`).join("");
 
 // photo counter
 document.querySelectorAll(".ph.multi").forEach(g=>g.addEventListener("scroll",()=>{
