@@ -196,7 +196,7 @@ nav button.on .ic{filter:none;opacity:1}
     <h2>확정 예약</h2>
     <div id="books"></div>
     <h2>스페인 로드트립 숙소 현황 (11박)</h2>
-    <div class="legend"><span class="badge b-pre">사전 예약 4박</span><span class="badge b-flex">당일·전날 7박</span></div>
+    <div class="legend"><span class="badge b-ok">확정 1박 (코마루가 · 위 확정 예약 참고)</span><span class="badge b-pre">사전 예약 3박</span><span class="badge b-flex">당일·전날 7박</span></div>
     <div id="stays"></div>
   </section>
 
@@ -215,7 +215,7 @@ nav button.on .ic{filter:none;opacity:1}
     <div id="rules"></div>
   </section>
 
-  <div class="foot">v2 (2026-12-14 일정 변경 반영) · 거리·시간은 계획 당시 추정치</div>
+  <div class="foot">v2.1 (2026-12-14 · 코마루가 숙소 확정 반영) · 거리·시간은 계획 당시 추정치</div>
 </main>
 
 <nav id="nav">
@@ -295,12 +295,12 @@ const DAYS = [
   stay:{n:"페니스코라",s:"flex"},
   maps:["Morella","Castillo de Peñíscola"]},
  {d:16,date:"2027-02-07",c:"car",title:"칼솟타다 점심 → 코마루가 → 시체스 카니발 맛보기",km:"약 175km (추정) + 🚆 R2 Sud 왕복",
-  items:[["09:30–12:30","페니스코라 → 카탈루냐 남부 운전 (AP-7)"],["13:00–15:30","마시아(Masia, 전통 농가 식당)에서 칼솟타다(Calçotada) 점심 (⚠️ 사전 예약 필수)"],["16:00","Hotel Comarruga Platja 체크인 · 오후 휴식"],["18:30","Sant Vicenç de Calders역 → R2 Sud → Sitges역 (기차 사전 예약 불필요 · 현장 탑승)"],["19:30–20:30","Rua de la Disbauxa 야간 퍼레이드 · 초입 Cap de la Vila에서 약 1시간 관람"],["20:30–21:00","조기 귀가 · R2 Sud로 Sant Vicenç de Calders 복귀"]],
-  stay:{n:"Hotel Comarruga Platja (코마루가 / 엘 벤드렐) · 예약 예정",s:"pre"},
+  items:[["09:30–12:30","페니스코라 → 카탈루냐 남부 운전 (AP-7)"],["13:00–15:30","마시아(Masia, 전통 농가 식당)에서 칼솟타다(Calçotada) 점심 (⚠️ 사전 예약 필수)"],["16:00","Hotel Comarruga Platja 체크인 (✅ 예약 완료 · 14:00부터) · 오후 휴식"],["18:30","Sant Vicenç de Calders역 → R2 Sud → Sitges역 (기차 사전 예약 불필요 · 현장 탑승)"],["19:30–20:30","Rua de la Disbauxa 야간 퍼레이드 · 초입 Cap de la Vila에서 약 1시간 관람"],["20:30–21:00","조기 귀가 · R2 Sud로 Sant Vicenç de Calders 복귀"]],
+  stay:{n:"Hotel Comarruga Platja (코마루가 / 엘 벤드렐)",s:"ok"},
   warn:"시체스 시내는 카니발 기간 차량 통제 · 주차 불가. 반드시 기차로 이동하세요. 퍼레이드 19:30 시작은 2026년 기준 추정이며, 2027 공식 프로그램이 나오면 다시 확인하세요.",
   maps:["Hotel Comarruga Platja","Estació de Sant Vicenç de Calders","Cap de la Vila Sitges"]},
  {d:17,date:"2027-02-08",c:"fly",title:"주유 → 렌터카 반납 → 귀국",
-  items:[["10:00–11:00","코마루가 해변 아침 산책 · 체크아웃(11:00)"],["11:00–14:00","공항 방향 이동 (약 60km · 45분 추정) · 점심"],["14:30–15:30","공항 10km 이내 주유소에서 가득 주유 (종이 영수증 꼭 챙기기!)"],["16:00","BCN T1/T2 주차장 Record go 반납"],["17:00–20:30","T2 출국 수속 · 면세점"],["20:30","티웨이 TW408 바르셀로나 출발 ✈️ → 2/9(화) 16:50 인천 도착"]],
+  items:[["10:00–12:00","코마루가 해변 아침 산책 · 체크아웃(12:00까지)"],["12:00–14:00","공항 방향 이동 (약 60km · 45분 추정) · 점심"],["14:30–15:30","공항 10km 이내 주유소에서 가득 주유 (종이 영수증 꼭 챙기기!)"],["16:00","BCN T1/T2 주차장 Record go 반납"],["17:00–20:30","T2 출국 수속 · 면세점"],["20:30","티웨이 TW408 바르셀로나 출발 ✈️ → 2/9(화) 16:50 인천 도착"]],
   stay:{n:"기내",s:"none"},
   maps:["Barcelona Airport Terminal 2"]}
 ];
@@ -349,6 +349,8 @@ const BOOKINGS = [
   kv:[["입구","C/ Marina (마리나 거리 쪽)"],["티켓","PDF 실명 티켓 1인 1매 · 오디오가이드는 공식 앱에서 받기"],["준비물","여권 원본 (실명 티켓 · 양도 불가)"],["예약번호","확인 메일 참고 (공개 페이지라 표시하지 않음)"]],map:"Sagrada Familia"},
  {t:"🏰 알함브라 궁전",b:"ok",big:"2/3(수) 나스르 궁전 10:00",sub:"General 주간권(ALH General Diurna) 2매 · €42 + 수수료 €2.16 = €44.16 · 공식 판매처 결제 완료",
   kv:[["나스르 궁전","10:00 입장 (시간 엄수 · 변경 불가)"],["나머지 구역","알카사바 · 파르탈 · 헤네랄리페: 08:30부터 폐장까지"],["운영 시간","10/15–3/31: 08:30–18:00"],["티켓","1인 1매 실명권 · 애플 Wallet(passbook) 또는 PDF"],["준비물","여권 원본 (티켓 등록 여권과 동일해야 함)"],["주의","40×40cm 넘는 배낭 반입 불가 · 나스르 궁전 셀카봉·삼각대·플래시 금지 · 구역별 1회만 입장"],["예약번호","확인 메일 참고 (공개 페이지라 표시하지 않음)"]],map:"Alhambra Granada"},
+ {t:"🏨 코마루가 · 1박",b:"ok",big:"Hotel Comarruga Platja",sub:"아고다 · 스탠다드룸 1실 · 성인 2명 · USD 58.95 (결제 예정) · 무료 Wi-Fi",
+  kv:[["일정","2/7(일) 14:00 체크인 – 2/8(월) 12:00 체크아웃"],["위치","Av. Palfuriana 115, Coma-ruga (El Vendrell) · 해변 앞"],["취소","2027-02-03 전까지 무료 취소 · 이후 취소·노쇼 시 전액 부과"],["주차","호텔 주차 유료 (예약 사이트 기준 1박 €15 · 추정)"],["예약번호","아고다 앱·알림톡 참고 (공개 페이지라 표시하지 않음)"]],map:"Hotel Comarruga Platja"},
  {t:"🚗 렌터카 · Record go",b:"ok",big:"Toyota C-HR 급 <small>오토 하이브리드 SUV</small>",
   kv:[["수령","1/28(목) 16:00 · BCN T1/T2 Just Go Box"],["반납","2/8(월) 16:00 · BCN T1/T2 주차장"],["보험","Total Comfort Cover (완전면책)"],["조건","무제한 마일리지 · Full-to-Full"],["예약번호","바우처 참고 (공개 페이지라 표시하지 않음)"]]}
 ];
@@ -359,8 +361,6 @@ const STAYS = [
   kv:[["일정","2/2(화) – 2/4(목) · 같은 숙소 연박"],["조건","무료 취소 · 무료/전용 주차 · 알함브라 접근"],["메모","2/3 알함브라 10:00 · 이미 1박 예약했다면 2/3 1박 연장"]]},
  {t:"🏨 알바라신 · 1박",s:"pre",st:"예약 필요",big:"알바라신",
   kv:[["일정","2/5(금) – 2/6(토)"],["조건","무료 취소 · 공급 적음 · 겨울 휴업 확인"],["메모","결빙 대비 17:30 전 도착 · WhatsApp으로 도착 시간 알리기"]]},
- {t:"🏨 코마루가 · 1박",s:"pre",st:"예약 예정",big:"Hotel Comarruga Platja <small>타겟 확정</small>",
-  kv:[["일정","2/7(일) – 2/8(월)"],["위치","Av. Palfuriana 115, Coma-ruga (El Vendrell) · 해변 앞 · Sant Vicenç de Calders역 인근"],["조건","무료 취소 요금으로 예약 · 체크인 14:00 / 체크아웃 11:00"],["주차","호텔 주차 유료 (예약 사이트 기준 1박 €15 · 추정)"],["메모","카니발 주말이라 일찍 예약 권장"]],map:"Hotel Comarruga Platja"},
  {t:"🛏️ 당일·전날 자율 예약 · 7박",s:"flex",st:"당일·전날",big:"6곳 · 7박",
   kv:[["1/28(목)","사라고사"],["1/29(금)","톨레도 (강 건너 외곽)"],["1/30–2/1","세비야 2박"],["2/1(월)","론다"],["2/4(목)","쿠엔카"],["2/6(토)","페니스코라"]]}
 ];
@@ -372,7 +372,7 @@ const TODOS = [
  {g:"🏨 사전 예약 숙소 (무료 취소 조건)",items:[
   ["h-granada-2n","그라나다 2/2~2/4 2박","ZBE 밖 · 주차 가능 · 기존 1박 예약했다면 2/3 연장"],
   ["h-albarracin-0205","알바라신 2/5~2/6 1박","날짜 1일 순연 · 공급 적음 · 겨울 휴업 대비"],
-  ["h-comaruga","Hotel Comarruga Platja 2/7~2/8 1박","예약 예정(타겟 확정) · 무료 취소 요금 · 카니발 주말"]]},
+  ["h-comaruga","Hotel Comarruga Platja 2/7~2/8 1박 (✅ 아고다 예약 완료)","결제 예정 USD 58.95 · 2/3 전까지 무료 취소 · 결제일·카드 한도 확인"]]},
  {g:"🍽️ 2/7(일) 칼솟타다 & 시체스 카니발",items:[
   ["f-calcotada","칼솟타다 마시아(Masia) 점심 사전 예약","필수 · 일요일 점심 만석 잦음 · 발스(Valls) 주변 추천(추정)"],
   ["f-sitges-check","시체스 카니발 2027 공식 프로그램 확인","Rua de la Disbauxa 19:30 시작은 2026년 기준 추정"],
