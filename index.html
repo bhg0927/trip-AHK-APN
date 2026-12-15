@@ -155,6 +155,9 @@ details.cr summary{font-size:13px;font-weight:700;cursor:pointer}
 .mleg i.dash{border-top-style:dashed}
 .pin{display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:800;font-size:11px;border:2px solid #fff;box-shadow:0 1px 4px #0006;font-family:inherit}
 .pin.sight{background:var(--sky)} .pin.move{background:var(--navy)}
+.pin.lm{background:#fff;border:2px solid var(--sky);font-size:13px;line-height:1}
+.pin.lm.move{border-color:var(--navy)}
+.far .pin.lm{transform:scale(.8)}
 .pin.ok{background:var(--ok)} .pin.pre{background:var(--pre)} .pin.flex{background:var(--flex)}
 .leaflet-popup-content{margin:12px 14px;font-family:inherit;font-size:13px;line-height:1.45;color:#1f2a44}
 .pp b{font-size:14px} .pp .s{color:#6b6457;font-size:12px;margin:2px 0 6px}
@@ -242,7 +245,7 @@ nav button.on .ic{filter:none;opacity:1}
     </div>
     <div id="map"></div>
     <div class="mleg">
-      <span><i style="background:var(--ok)"></i>숙소 확정</span><span><i style="background:var(--pre)"></i>사전 예약</span><span><i style="background:var(--flex)"></i>당일·전날</span><span><i style="background:var(--sky)"></i>명소·예약 입장</span><span><i style="background:var(--navy)"></i>공항·역</span>
+      <span><i style="background:var(--ok)"></i>숙소 확정</span><span><i style="background:var(--pre)"></i>사전 예약</span><span><i style="background:var(--flex)"></i>당일·전날</span><span>🗼 주요 명소</span><span><i style="background:var(--sky)"></i>경유지</span><span>✈️🚄 공항·역</span>
       <span><i class="ln" style="border-color:var(--terra)"></i>차량</span><span><i class="ln dash" style="border-color:#7a4bb3"></i>TGV</span><span><i class="ln dash" style="border-color:var(--sky)"></i>기차·RER</span>
     </div>
     <p class="note" style="margin-bottom:4px">※ 경로선은 도시 사이를 직선으로 이은 것이라 실제 도로와 다릅니다. 핀을 누르면 예약 카드·일정·구글맵 길찾기로 이동합니다. 숙소 위치는 주소 기준 대략적인 지점입니다.</p>
@@ -506,19 +509,19 @@ const PLANB = [
 /* 지도 위치 — t: ok/pre/flex(숙소) · sight(명소) · move(공항·역)
    go: 누르면 이동할 카드 (bk-…: 예약 탭 카드 / day…: 일정 카드) · ll은 대략 좌표 */
 const PLACES = [
- {n:"샤를드골 공항 T1",ll:[49.0153,2.5410],t:"move",c:"fr",sub:"1/23(토) 16:50 도착",go:"bk-flight"},
+ {n:"샤를드골 공항 T1",ic:"✈️",ll:[49.0153,2.5410],t:"move",c:"fr",sub:"1/23(토) 16:50 도착",go:"bk-flight"},
  {n:"캉파닐 프라임 몽파르나스",ll:[48.8278,2.3260],t:"ok",c:"fr",lb:"3",sub:"1/23–1/26 · 3박 · 확정",go:"bk-paris1"},
  {n:"방브 벼룩시장",ll:[48.8253,2.3090],t:"sight",c:"fr",sub:"1/24(일) 오전",go:"day2"},
- {n:"노트르담 대성당 · 시테섬",ll:[48.8530,2.3499],t:"sight",c:"fr",sub:"1/24(일)",go:"day2"},
- {n:"베르사유 정원",ll:[48.8049,2.1204],t:"sight",c:"fr",sub:"1/25(월)",go:"day3"},
- {n:"루브르 · 샹젤리제 · 개선문",ll:[48.8738,2.2950],t:"sight",c:"fr",sub:"1/26(화)",go:"day4"},
- {n:"에펠탑 (비르하켐 다리)",ll:[48.8556,2.2878],t:"sight",c:"fr",sub:"1/23(토) 야경",go:"day1"},
+ {n:"노트르담 대성당 · 시테섬",ic:"⛪",ll:[48.8530,2.3499],t:"sight",c:"fr",sub:"1/24(일)",go:"day2"},
+ {n:"베르사유 정원",ic:"⛲",ll:[48.8049,2.1204],t:"sight",c:"fr",sub:"1/25(월)",go:"day3"},
+ {n:"루브르 · 샹젤리제 · 개선문",ic:"🏛️",ll:[48.8738,2.2950],t:"sight",c:"fr",sub:"1/26(화)",go:"day4"},
+ {n:"에펠탑 (비르하켐 다리)",ic:"🗼",ll:[48.8556,2.2878],t:"sight",c:"fr",sub:"1/23(토) 야경",go:"day1"},
  {n:"호텔 르 209 파리 베르시",ll:[48.8424,2.3891],t:"ok",c:"fr",lb:"1",sub:"1/26–1/27 · 1박 · 확정",go:"bk-paris2"},
- {n:"파리 리옹역",ll:[48.8443,2.3743],t:"move",c:"fr",sub:"1/27(수) 06:56 TGV 9711",go:"bk-tgv"},
- {n:"바르셀로나 산츠역",ll:[41.3790,2.1400],t:"move",c:"es",sub:"1/27(수) 13:49 도착",go:"bk-tgv"},
+ {n:"파리 리옹역",ic:"🚄",ll:[48.8443,2.3743],t:"move",c:"fr",sub:"1/27(수) 06:56 TGV 9711",go:"bk-tgv"},
+ {n:"바르셀로나 산츠역",ic:"🚄",ll:[41.3790,2.1400],t:"move",c:"es",sub:"1/27(수) 13:49 도착",go:"bk-tgv"},
  {n:"호스탈 산스",ll:[41.3770,2.1340],t:"ok",c:"es",lb:"1",sub:"1/27–1/28 · 1박 · 확정",go:"bk-bcn"},
- {n:"사그라다 파밀리아",ll:[41.4036,2.1744],t:"sight",c:"es",sub:"1/28(목) 09:30 입장 · 예매 완료",go:"bk-sagrada"},
- {n:"바르셀로나 공항 (렌터카)",ll:[41.2974,2.0833],t:"move",c:"es",sub:"1/28 16:00 수령 · 2/8 16:00 반납 · 2/8 20:30 출국",go:"bk-car"},
+ {n:"사그라다 파밀리아",ic:"⛪",ll:[41.4036,2.1744],t:"sight",c:"es",sub:"1/28(목) 09:30 입장 · 예매 완료",go:"bk-sagrada"},
+ {n:"바르셀로나 공항 (렌터카)",ic:"✈️",ll:[41.2974,2.0833],t:"move",c:"es",sub:"1/28 16:00 수령 · 2/8 16:00 반납 · 2/8 20:30 출국",go:"bk-car"},
  {n:"사라고사",ll:[41.6563,-0.8773],t:"flex",c:"es",lb:"1",sub:"1/28(목) · 1박 · 당일·전날 예약",go:"day6"},
  {n:"마드리드 (3시간 경유)",ll:[40.4233,-3.7120],t:"sight",c:"es",sub:"1/29(금) 스페인 광장 지하주차",go:"day7"},
  {n:"톨레도",ll:[39.8560,-4.0220],t:"flex",c:"es",lb:"1",sub:"1/29(금) · 1박 · 강 건너 외곽",go:"day7"},
@@ -526,17 +529,17 @@ const PLACES = [
  {n:"세비야",ll:[37.3772,-5.9869],t:"flex",c:"es",lb:"2",sub:"1/30–2/1 · 2박 · 당일·전날 예약",go:"day8"},
  {n:"세테닐 데 라스 보데가스",ll:[36.8625,-5.1810],t:"sight",c:"es",sub:"2/1(월) 경유",go:"day10"},
  {n:"론다",ll:[36.7413,-5.1659],t:"flex",c:"es",lb:"1",sub:"2/1(월) · 1박 · 당일·전날 예약",go:"day10"},
- {n:"프리힐리아나 · 네르하",ll:[36.7700,-3.8850],t:"sight",c:"es",sub:"2/2(화) 경유",go:"day11"},
+ {n:"프리힐리아나 · 네르하",ic:"🏖️",ll:[36.7700,-3.8850],t:"sight",c:"es",sub:"2/2(화) 경유",go:"day11"},
  {n:"그라나다",ll:[37.1773,-3.5986],t:"pre",c:"es",lb:"2",sub:"2/2–2/4 · 2박 · 사전 예약 필요",go:"bk-granada"},
- {n:"알함브라 궁전",ll:[37.1761,-3.5881],t:"sight",c:"es",sub:"2/3(수) 나스르 궁전 10:00 · 예매 완료",go:"bk-alhambra"},
+ {n:"알함브라 궁전",ic:"🕌",ll:[37.1761,-3.5881],t:"sight",c:"es",sub:"2/3(수) 나스르 궁전 10:00 · 예매 완료",go:"bk-alhambra"},
  {n:"쿠엔카",ll:[40.0780,-2.1290],t:"flex",c:"es",lb:"1",sub:"2/4(목) · 1박 · 당일·전날 예약",go:"day13"},
  {n:"알바라신",ll:[40.4080,-1.4430],t:"pre",c:"es",lb:"1",sub:"2/5(금) · 1박 · 사전 예약 필요",go:"bk-albarracin"},
  {n:"모레야",ll:[40.6190,-0.1010],t:"sight",c:"es",sub:"2/6(토) 경유",go:"day15"},
  {n:"페니스코라",ll:[40.3590,0.4070],t:"flex",c:"es",lb:"1",sub:"2/6(토) · 1박 · 당일·전날 예약",go:"day15"},
- {n:"칼솟타다 마시아 (발스 주변 · 예정)",ll:[41.2860,1.2500],t:"sight",c:"es",sub:"2/7(일) 점심 · 사전 예약 필수",go:"day16"},
+ {n:"칼솟타다 마시아 (발스 주변 · 예정)",ic:"🧅",ll:[41.2860,1.2500],t:"sight",c:"es",sub:"2/7(일) 점심 · 사전 예약 필수",go:"day16"},
  {n:"Hotel Comarruga Platja",ll:[41.1825,1.5213],t:"ok",c:"es",lb:"1",sub:"2/7–2/8 · 1박 · 확정 (아고다)",go:"bk-comaruga"},
- {n:"Sant Vicenç de Calders역",ll:[41.1890,1.5370],t:"move",c:"es",sub:"2/7 R2 Sud 탑승 (사전 예약 불필요)",go:"day16"},
- {n:"시체스 카니발 (Cap de la Vila)",ll:[41.2368,1.8110],t:"sight",c:"es",sub:"2/7(일) 19:30 퍼레이드 (추정)",go:"day16"}
+ {n:"Sant Vicenç de Calders역",ic:"🚆",ll:[41.1890,1.5370],t:"move",c:"es",sub:"2/7 R2 Sud 탑승 (사전 예약 불필요)",go:"day16"},
+ {n:"시체스 카니발 (Cap de la Vila)",ic:"🎭",ll:[41.2368,1.8110],t:"sight",c:"es",sub:"2/7(일) 19:30 퍼레이드 (추정)",go:"day16"}
 ];
 const ROUTES = [
  {k:"rail",c:"fr",pts:[[49.0153,2.5410],[48.8278,2.3260]]},
@@ -697,14 +700,15 @@ function initMap(){
   ROUTES.forEach(r=>L.polyline(r.pts,ST[r.k]).addTo(MAP));
   const order=PLACES.filter(p=>["ok","pre","flex"].includes(p.t));
   PLACES.forEach(p=>{
-    const stay=["ok","pre","flex"].includes(p.t),sz=stay?26:16;
-    const icon=L.divIcon({className:"",html:`<div class="pin ${p.t}" style="width:${sz}px;height:${sz}px">${stay?p.lb:""}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],popupAnchor:[0,-sz/2]});
+    const stay=["ok","pre","flex"].includes(p.t),sz=stay?26:(p.ic?24:16);
+    const icon=L.divIcon({className:"",html:p.ic&&!stay?`<div class="pin lm ${p.t}" style="width:${sz}px;height:${sz}px">${p.ic}</div>`:`<div class="pin ${p.t}" style="width:${sz}px;height:${sz}px">${stay?p.lb:""}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],popupAnchor:[0,-sz/2]});
     const isBk=p.go.startsWith("bk-");
     const html=`<div class="pp"><b>${p.n}</b><div class="s">${p.sub}</div><div class="bt">
       <a class="main" data-go="${p.go}">${isBk?"🎫 예약 카드":"🗓️ 일정 보기"}</a>
       <a href="https://www.google.com/maps/dir/?api=1&destination=${p.ll.join(",")}" target="_blank" rel="noopener">🧭 길찾기</a></div></div>`;
     p.m=L.marker(p.ll,{icon,title:p.n,zIndexOffset:stay?500:0}).bindPopup(html).addTo(MAP);
   });
+  const far=()=>$("#map").classList.toggle("far",MAP.getZoom()<8);MAP.on("zoomend",far);
   ALLB=L.latLngBounds(PLACES.map(p=>p.ll));
   MAP.fitBounds(ALLB,{padding:[20,20]});
   MAP.on("popupopen",e=>e.popup.getElement().querySelectorAll("[data-go]").forEach(a=>a.onclick=ev=>{ev.preventDefault();MAP.closePopup();goCard(a.dataset.go)}));
