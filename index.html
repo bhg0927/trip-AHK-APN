@@ -359,16 +359,16 @@ const DAYS = [
   items:[["08:30–10:00","알함브라 입장 (✅ 예매 완료) · 알카사바 → 파르탈 정원 (여권 원본 지참)"],["10:00–11:00","나스르 궁전 (⚠️ 10:00 입장 시간 변경 불가 · 늦으면 입장 불가)"],["11:00–12:00","카를로스 5세 궁전 → 헤네랄리페"],["12:30–14:00","그라나다 점심"],["14:00~","숙소 휴식 → 시내 · 알바이신 골목 여유 산책 (장거리 이동 없음)"]],
   stay:{n:"그라나다 (2박째 · 같은 숙소 연박)",s:"pre"},
   maps:["Alhambra Granada","Albaicín Granada"]},
- {d:13,date:"2027-02-04",c:"car",title:"화산 해안 카보 데 가타 → 어촌 산 호세",km:"약 185km + 30km",
+ {d:13,ph:"sirenas,cabofaro",date:"2027-02-04",c:"car",title:"화산 해안 카보 데 가타 → 어촌 산 호세",km:"약 185km + 30km",
   items:[["09:30–12:00","그라나다 → 카보 데 가타 운전 (약 2시간 30분)"],["12:00–15:30","카보 데 가타-니하르 자연공원 · 등대 & 세이렌 암초(Arrecife de las Sirenas) 전망 · 점심"],["15:30–16:30","산 호세로 이동 (약 45분) · 체크인"],["17:30~","해변 노을 산책 → 알메리아식 타파스·해산물 저녁"]],
   stay:{n:"산 호세 (카보 데 가타)",s:"flex"},
   warn:"겨울 비수기라 산 호세는 한산하고 쉬는 식당·숙소가 많을 수 있어요(추정). 전날 숙소 예약 때 영업 중인 저녁 식당도 함께 확인하세요. 등대~산 호세 해안 비포장길은 차량 통행이 제한될 수 있어 내륙 도로로 돌아갑니다.",
   maps:["Faro de Cabo de Gata","Arrecife de las Sirenas","San José Almería"]},
- {d:14,date:"2027-02-05",c:"car",title:"항구 도시 카르타헤나 → 하얀 예술가 마을 알테아",km:"약 185km + 175km",
+ {d:14,ph:"altea,altea2",date:"2027-02-05",c:"car",title:"항구 도시 카르타헤나 → 하얀 예술가 마을 알테아",km:"약 185km + 175km",
   items:[["09:00–11:30","산 호세 → 카르타헤나 운전 (약 2시간 30분)"],["11:30–14:00","Calle Mayor 아르누보 거리 산책 · 마리네라(Marinera) 타파스 & 아시아티코(Café Asiático) 점심"],["14:00–16:15","알테아로 운전 (약 2시간 5분)"],["16:30~","언덕 아래 공영 주차 → 구시가지(Casco Antiguo) 골목 · 파란 돔 성당 노을·야경"]],
   stay:{n:"알테아",s:"flex"},
   maps:["Calle Mayor Cartagena","Iglesia de Nuestra Señora del Consuelo Altea"]},
- {d:15,date:"2027-02-06",c:"car",title:"하비아 해안 → 데니아 시장 아점 → 바다 성채 페니스코라",km:"약 40km + 10km + 260km",
+ {d:15,ph:"denia",date:"2027-02-06",c:"car",title:"하비아 해안 → 데니아 시장 아점 → 바다 성채 페니스코라",km:"약 40km + 10km + 260km",
   items:[["09:00–10:00","알테아 → 하비아(Xàbia) 해안 절벽 드라이브 (약 45분)"],["10:00–10:45","데니아로 이동 (약 20분)"],["10:45–12:45","데니아 실내 시장(Mercat Municipal) 붉은 새우(Gamba Roja)·해산물 타파스 아점 (⚠️ 15:00 마감)"],["13:00–16:00","AP-7 북상 → 페니스코라 (약 3시간)"],["16:00~","바다 위 성채 · 구시가지 성벽 산책 · 지중해 노을"]],
   stay:{n:"페니스코라",s:"flex"},
   maps:["Cap de la Nau Xàbia","Mercat Municipal de Dénia","Castillo de Peñíscola"]},
@@ -403,7 +403,13 @@ const PHOTOS = {
  nerja:[W+"9/96/Nerja.jpg/960px-Nerja.jpg","네르하","kallerna","CC BY-SA 4.0",C+"107118431"],
  alhambra:[W+"d/de/Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg/960px-Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg","알함브라 궁전","Jebulon","CC0",C+"52005558"],
  calcotada:[W+"e/ed/Cal%C3%A7otada_a_Valls_%28Catalonia%29.jpg/960px-Cal%C3%A7otada_a_Valls_%28Catalonia%29.jpg","칼솟타다 (발스)","flydime","CC BY-SA 2.0",C+"9562182"],
- sitges:[W+"2/23/Carrosses_del_Carnaval_de_Sitges_2022_01.jpg/960px-Carrosses_del_Carnaval_de_Sitges_2022_01.jpg","시체스 카니발 퍼레이드 차량","Pitxiquin","CC BY-SA 4.0",C+"115711008"]
+ sitges:[W+"2/23/Carrosses_del_Carnaval_de_Sitges_2022_01.jpg/960px-Carrosses_del_Carnaval_de_Sitges_2022_01.jpg","시체스 카니발 퍼레이드 차량","Pitxiquin","CC BY-SA 4.0",C+"115711008"],
+/* Flickr CC 사진 (Openverse로 검색 · 저장소에 960px로 줄여 보관) */
+ sirenas:["photos/sirenas.jpg","세이렌 암초 (카보 데 가타)","Alicia Camacho Adarve","CC BY-SA 2.0","https://www.flickr.com/photos/189183461@N04/51544817026"],
+ cabofaro:["photos/cabofaro.jpg","카보 데 가타 등대","Gabriel Villena","CC BY 2.0","https://www.flickr.com/photos/9902638@N06/2570269878"],
+ altea:["photos/altea.jpg","알테아 구시가지 & 파란 돔 성당","A Roger Davies","CC BY 2.0","https://www.flickr.com/photos/33777459@N07/4162042703"],
+ altea2:["photos/altea2.jpg","알테아 언덕 마을","felipe_gabaldon","CC BY 2.0","https://www.flickr.com/photos/25716821@N04/3997809605"],
+ denia:["photos/denia.jpg","데니아 항구 & 몽고 산","sky_hlv","CC BY 2.0","https://www.flickr.com/photos/91124353@N05/8543987063"]
 };
 
 const ROUTE = [
@@ -694,11 +700,11 @@ document.querySelectorAll(".ph.multi").forEach(g=>g.addEventListener("scroll",()
   const i=Math.round(g.scrollLeft/g.clientWidth)+1;g.querySelector(".cnt").textContent=`${i} / ${g.querySelectorAll("figure").length}`;},{passive:true}));
 
 // photo credits
-$("#rules").insertAdjacentHTML("beforeend",`<details class="cr"><summary>📷 사진 출처 (Wikimedia Commons)</summary><div class="credits">${
-  Object.values(PHOTOS).map(p=>`${p[1]} — ${p[2]}, <a href="${p[4]}" target="_blank" rel="noopener">${p[3]}</a>`).join("<br>")}</div></details>`);
+$("#rules").insertAdjacentHTML("beforeend",`<details class="cr"><summary>📷 사진 출처 (Wikimedia Commons · Flickr)</summary><div class="credits">${
+  Object.values(PHOTOS).map(p=>`${p[1]} — ${p[2]}, <a href="${p[4]}" target="_blank" rel="noopener">${p[3]}</a>`).join("<br>")}<br>※ Flickr 사진은 크기를 줄이거나 가장자리를 잘라 사용</div></details>`);
 
 // offline (PWA)
-const BUILD="2026-12-15 v3.0 (해안 경로 확정)";
+const BUILD="2026-12-15 v3.1 (해안 구간 사진)";
 function netState(){$("#offl").classList.toggle("on",!navigator.onLine)}
 addEventListener("online",netState);addEventListener("offline",netState);netState();
 if(navigator.onLine)store.set("trip2027-saved",new Date().toISOString());
