@@ -3,7 +3,7 @@
    - 페이지 부속 파일(Leaflet·아이콘): 저장본 먼저, 뒤에서 새 버전 갱신
    - 사진(위키미디어): 처음에 미리 저장 · 이후 저장본 사용
    - 지도 바탕(OpenStreetMap): 한 번 본 부분만 저장 (최대 400장) */
-const VER = "trip-v1";
+const VER = "trip-v2";
 const CORE = "core-" + VER, PHOTO = "photo-v1", TILE = "tile-v1";
 const CORE_FILES = ["./", "index.html", "manifest.webmanifest", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
   "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
