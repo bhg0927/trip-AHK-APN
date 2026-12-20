@@ -225,7 +225,7 @@ nav button.on .ic{filter:none;opacity:1}
 <main class="wrap">
   <div class="metrics">
     <div class="m ok"><b id="mConf">5박</b><small>숙소 확정</small></div>
-    <div class="m pre"><b id="mPre">4박</b><small>사전 예약</small></div>
+    <div class="m pre"><b id="mPre">0박</b><small>사전 예약</small></div>
     <div class="m flex"><b id="mFlex">7박</b><small>당일·전날</small></div>
     <div class="m"><b>~2,650</b><small>운전 km</small></div>
   </div>
@@ -270,7 +270,7 @@ nav button.on .ic{filter:none;opacity:1}
     <h2>확정 예약</h2>
     <div id="books"></div>
     <h2>스페인 로드트립 숙소 현황 (11박)</h2>
-    <div class="legend"><span class="badge b-ok">확정 1박 (코마루가 · 위 확정 예약 참고)</span><span class="badge b-pre">사전 예약 2박</span><span class="badge b-flex">당일·전날 7박</span></div>
+    <div class="legend"><span class="badge b-ok">확정 3박 (그라나다 2 · 코마루가 1 · 위 확정 예약 참고)</span><span class="badge b-flex">당일·전날 8박</span></div>
     <div id="stays"></div>
   </section>
 
@@ -290,7 +290,7 @@ nav button.on .ic{filter:none;opacity:1}
   </section>
 
   <div class="foot" id="savedAt"></div>
-  <div class="foot">v3.0 (2026-12-15 · 2/4~2/6 해안 경로 확정) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
+  <div class="foot">v3.2 (2026-12-20 · 그라나다 숙소 확정) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
 </main>
 
 <nav id="nav">
@@ -353,11 +353,11 @@ const DAYS = [
   maps:["Setenil de las Bodegas","Puente Nuevo Ronda"]},
  {d:11,ph:"frigiliana,nerja",date:"2027-02-02",c:"car",title:"프리힐리아나·네르하 → 그라나다",km:"160km + 100km",
   items:[["09:30–12:00","프리힐리아나 & 네르하로 이동 (2시간)"],["12:00–15:00","하얀 마을 골목 · '유럽의 발코니' 바다 전망"],["15:00–16:30","그라나다로 이동"],["17:30~","알바이신 → 산 니콜라스 전망대 알함브라 노을 · 무료 타파스"]],
-  stay:{n:"그라나다 외곽 / ZBE 밖, 주차 가능 (1박째 · 2박 연박)",s:"pre"},
+  stay:{n:"Barceló Granada Congress (1박째 · 2박 연박)",s:"ok"},
   maps:["Frigiliana","Balcón de Europa Nerja","Mirador de San Nicolás"]},
  {d:12,ph:"alhambra",date:"2027-02-03",c:"car",title:"알함브라 궁전 & 그라나다 여유 휴식",km:"운전 없음 (연박)",
-  items:[["08:30–10:00","알함브라 입장 (✅ 예매 완료) · 알카사바 → 파르탈 정원 (여권 원본 지참)"],["10:00–11:00","나스르 궁전 (⚠️ 10:00 입장 시간 변경 불가 · 늦으면 입장 불가)"],["11:00–12:00","카를로스 5세 궁전 → 헤네랄리페"],["12:30–14:00","그라나다 점심"],["14:00~","숙소 휴식 → 시내 · 알바이신 골목 여유 산책 (장거리 이동 없음)"]],
-  stay:{n:"그라나다 (2박째 · 같은 숙소 연박)",s:"pre"},
+  items:[["08:00","호텔 → 알함브라 택시 이동 (약 3km · 10분 내외, 추정)"],["08:30–10:00","알함브라 입장 (✅ 예매 완료) · 알카사바 → 파르탈 정원 (여권 원본 지참)"],["10:00–11:00","나스르 궁전 (⚠️ 10:00 입장 시간 변경 불가 · 늦으면 입장 불가)"],["11:00–12:00","카를로스 5세 궁전 → 헤네랄리페"],["12:30–14:00","그라나다 점심"],["14:00~","숙소 휴식 → 시내 · 알바이신 골목 여유 산책 (장거리 이동 없음)"]],
+  stay:{n:"Barceló Granada Congress (2박째 · 체크아웃 2/4 12:00)",s:"ok"},
   maps:["Alhambra Granada","Albaicín Granada"]},
  {d:13,ph:"sirenas,cabofaro",date:"2027-02-04",c:"car",title:"화산 해안 카보 데 가타 → 어촌 산 호세",km:"약 185km + 30km",
   items:[["09:30–12:00","그라나다 → 카보 데 가타 운전 (약 2시간 30분)"],["12:00–15:30","카보 데 가타-니하르 자연공원 · 등대 & 세이렌 암초(Arrecife de las Sirenas) 전망 · 점심"],["15:30–16:30","산 호세로 이동 (약 45분) · 체크인"],["17:30~","해변 노을 산책 → 알메리아식 타파스·해산물 저녁"]],
@@ -430,6 +430,8 @@ const BOOKINGS = [
   kv:[["일정","1/27(수) – 1/28(목)"],["주소","Antoni de Capmany, 82, 08014"],["메모","산츠역 도보권"]],map:"Hostal Sans Barcelona"},
  {id:"sagrada",t:"⛪ 사그라다 파밀리아",b:"ok",big:"1/28(목) 09:30 입장",sub:"General 2매 · €52 · 공식 홈페이지 결제 완료",
   kv:[["입구","C/ Marina (마리나 거리 쪽)"],["티켓","PDF 실명 티켓 1인 1매 · 오디오가이드는 공식 앱에서 받기"],["준비물","여권 원본 (실명 티켓 · 양도 불가)"],["예약번호","확인 메일 참고 (공개 페이지라 표시하지 않음)"]],map:"Sagrada Familia"},
+ {id:"granada",t:"🏨 그라나다 · 2박",b:"ok",big:"Barceló Granada Congress",sub:"아고다 · 슈페리어룸 1실 · 성인 2명 · ₩179,209 결제 완료 · 무료 Wi-Fi",
+  kv:[["일정","2/2(화) 14:00 체크인 – 2/4(목) 12:00 체크아웃"],["주소","Calle Maestro Montero, 12, Granada"],["취소","⚠️ 환불 불가 · 날짜 변경 불가 (노쇼 시 전액 부과)"],["요청","금연실 · 큰 침대 (체크인 시 숙소 여건에 따라)"],["주차","호텔 실내 주차 유료 (예약 사이트 기준 1일 약 €18 · 추정)"],["알함브라","약 3km · 택시 약 10분 (추정)"],["예약번호","아고다 앱·메일 참고 (공개 페이지라 표시하지 않음)"]],map:"Barceló Granada Congress"},
  {id:"alhambra",t:"🏰 알함브라 궁전",b:"ok",big:"2/3(수) 나스르 궁전 10:00",sub:"General 주간권(ALH General Diurna) 2매 · €42 + 수수료 €2.16 = €44.16 · 공식 판매처 결제 완료",
   kv:[["나스르 궁전","10:00 입장 (시간 엄수 · 변경 불가)"],["나머지 구역","알카사바 · 파르탈 · 헤네랄리페: 08:30부터 폐장까지"],["운영 시간","10/15–3/31: 08:30–18:00"],["티켓","1인 1매 실명권 · 애플 Wallet(passbook) 또는 PDF"],["준비물","여권 원본 (티켓 등록 여권과 동일해야 함)"],["주의","40×40cm 넘는 배낭 반입 불가 · 나스르 궁전 셀카봉·삼각대·플래시 금지 · 구역별 1회만 입장"],["예약번호","확인 메일 참고 (공개 페이지라 표시하지 않음)"]],map:"Alhambra Granada"},
  {id:"comaruga",t:"🏨 코마루가 · 1박",b:"ok",big:"Hotel Comarruga Platja",sub:"아고다 · 스탠다드룸 1실 · 성인 2명 · USD 58.95 (결제 예정) · 무료 Wi-Fi",
@@ -438,10 +440,8 @@ const BOOKINGS = [
   kv:[["수령","1/28(목) 16:00 · BCN T1/T2 Just Go Box"],["반납","2/8(월) 16:00 · BCN T1/T2 주차장"],["보험","Total Comfort Cover (완전면책)"],["조건","무제한 마일리지 · Full-to-Full"],["예약번호","바우처 참고 (공개 페이지라 표시하지 않음)"]]}
 ];
 
-/* 스페인 로드트립 숙소 11박 — s: pre(사전 예약·무료 취소) / flex(당일·전날) */
+/* 스페인 로드트립 자율 예약 숙소 — s: flex(당일·전날) */
 const STAYS = [
- {id:"granada",t:"🏨 그라나다 · 2박",s:"pre",st:"예약 필요",big:"그라나다 외곽 (ZBE 밖)",
-  kv:[["일정","2/2(화) – 2/4(목) · 같은 숙소 연박"],["조건","무료 취소 · 무료/전용 주차 · 알함브라 접근"],["메모","2/3 알함브라 10:00 · 이미 1박 예약했다면 2/3 1박 연장"]]},
  {id:"flex",t:"🛏️ 당일·전날 자율 예약 · 8박",s:"flex",st:"당일·전날",big:"7곳 · 8박",
   kv:[["1/28(목)","사라고사"],["1/29(금)","톨레도 (강 건너 외곽)"],["1/30–2/1","세비야 2박"],["2/1(월)","론다"],["2/4(목)","산 호세 (카보 데 가타) · 겨울 영업 확인"],["2/5(금)","알테아 · 주차 가능한 숙소"],["2/6(토)","페니스코라"]]}
 ];
@@ -450,8 +450,8 @@ const TODOS = [
  {g:"🎟️ 입장권",items:[
   ["tk-sagrada-app","사그라다 공식 앱 설치 & 예약 불러오기","예매 완료(1/28 09:30) · 티켓·오디오가이드는 앱에서 받음"],
   ["tk-alhambra","알함브라 티켓 2매 휴대폰 Wallet에 추가","예매 완료(2/3 나스르 궁전 10:00) · 각자 휴대폰에 본인 티켓"]]},
- {g:"🏨 사전 예약 숙소 (무료 취소 조건)",items:[
-  ["h-granada-2n","그라나다 2/2~2/4 2박","ZBE 밖 · 주차 가능 · 기존 1박 예약했다면 2/3 연장"],
+ {g:"🏨 확정 숙소 · 확인할 것",items:[
+  ["h-granada-2n","그라나다 2/2~2/4 2박 (✅ Barceló Granada Congress 예약 완료)","환불 불가 · 호텔 주차 요금·ZBE 진입 방법 체크인 전 확인"],
   ["h-comaruga","Hotel Comarruga Platja 2/7~2/8 1박 (✅ 아고다 예약 완료)","결제 예정 USD 58.95 · 2/3 전까지 무료 취소 · 결제일·카드 한도 확인"]]},
  {g:"🍽️ 2/7(일) 칼솟타다 & 시체스 카니발",items:[
   ["f-calcotada","칼솟타다 마시아(Masia) 점심 사전 예약","필수 · 일요일 점심 만석 잦음 · 발스(Valls) 주변 추천(추정)"],
@@ -480,7 +480,7 @@ const TODOS = [
 
 const RULES = [
  {t:"그라나다 저공해구역(ZBE) · 단속 카메라",p:"구시가지(알바이신 등)에 차를 몰고 들어가면 카메라 단속으로 벌금이 나올 수 있습니다.",
-  fix:"차는 Parking Alhambra나 외곽 무료 주차 숙소에 두고 걷거나 미니버스 이용"},
+  fix:"숙소(Barceló Granada Congress)는 구시가지 밖이지만, 렌터카 번호를 호텔에 미리 알려 ZBE 등록·주차 방법을 확인 · 차는 호텔 주차장에 두고 알함브라·알바이신은 택시나 미니버스 이용"},
  {t:"2/5(금) 알테아 주차",p:"구시가지(Casco Antiguo) 언덕 골목은 좁고 차량 진입이 어렵습니다.",
   fix:"언덕 아래 공영 주차장(Palau Altea 주변 등)에 주차 후 도보 이동 · 숙소는 주차 가능 여부 먼저 확인 (주차장 위치·요금은 현지 확인)"},
  {t:"2/6(토) 데니아 실내 시장 (Mercat Municipal de Dénia)",p:"월~토 오전 영업(약 08:00~15:00, 출처에 따라 07:30 개장) · 일요일 휴무.",
@@ -554,7 +554,7 @@ const PLACES = [
  {n:"세테닐 데 라스 보데가스",ll:[36.8625,-5.1810],t:"sight",c:"es",sub:"2/1(월) 경유",go:"day10"},
  {n:"론다",ll:[36.7413,-5.1659],t:"flex",c:"es",lb:"1",sub:"2/1(월) · 1박 · 당일·전날 예약",go:"day10"},
  {n:"프리힐리아나 · 네르하",o:[4,58],ic:"🏖️",ll:[36.7700,-3.8850],t:"sight",c:"es",sub:"2/2(화) 경유",go:"day11"},
- {n:"그라나다",ll:[37.1773,-3.5986],t:"pre",c:"es",lb:"2",sub:"2/2–2/4 · 2박 · 사전 예약 필요",go:"bk-granada"},
+ {n:"Barceló Granada Congress",q:"Barceló Granada Congress",ll:[37.1645,-3.6005],t:"ok",c:"es",lb:"2",sub:"2/2–2/4 · 2박 · 확정 (환불 불가)",go:"bk-granada"},
  {n:"알함브라 궁전",hero:1,o:[64,-6],ic:"🕌",ll:[37.1761,-3.5881],t:"sight",c:"es",sub:"2/3(수) 나스르 궁전 10:00 · 예매 완료",go:"bk-alhambra"},
  {n:"카보 데 가타 (세이렌 암초)",o:[46,46],ic:"🌋",ll:[36.7220,-2.1930],t:"sight",c:"es",sub:"2/4(목) 화산 해안 자연공원 드라이브",go:"day13"},
  {n:"산 호세 (카보 데 가타)",ll:[36.7650,-2.1060],t:"flex",c:"es",lb:"1",sub:"2/4(목) · 1박 · 당일·전날 예약 · 겨울 영업 확인",go:"day13"},
@@ -704,7 +704,7 @@ $("#rules").insertAdjacentHTML("beforeend",`<details class="cr"><summary>📷 �
   Object.values(PHOTOS).map(p=>`${p[1]} — ${p[2]}, <a href="${p[4]}" target="_blank" rel="noopener">${p[3]}</a>`).join("<br>")}<br>※ Flickr 사진은 크기를 줄이거나 가장자리를 잘라 사용</div></details>`);
 
 // offline (PWA)
-const BUILD="2026-12-15 v3.1 (해안 구간 사진)";
+const BUILD="2026-12-20 v3.2 (그라나다 숙소 확정)";
 function netState(){$("#offl").classList.toggle("on",!navigator.onLine)}
 addEventListener("online",netState);addEventListener("offline",netState);netState();
 if(navigator.onLine)store.set("trip2027-saved",new Date().toISOString());
@@ -753,7 +753,7 @@ function initMap(){
     const isBk=p.go.startsWith("bk-");
     const html=`<div class="pp"><b>${p.n}</b><div class="s">${p.sub}</div><div class="bt">
       <a class="main" data-go="${p.go}">${isBk?"🎫 예약 카드":"🗓️ 일정 보기"}</a>
-      <a href="https://www.google.com/maps/dir/?api=1&destination=${p.ll.join(",")}" target="_blank" rel="noopener">🧭 길찾기</a></div></div>`;
+      <a href="https://www.google.com/maps/dir/?api=1&destination=${p.q?encodeURIComponent(p.q):p.ll.join(",")}" target="_blank" rel="noopener">🧭 길찾기</a></div></div>`;
     p.m=L.marker(p.ll,{icon,title:p.n,zIndexOffset:lm?800:stay?500:0}).bindPopup(html).addTo(MAP);
   });
   // 확대 단계별: 공항·역 아이콘은 도시 수준(9 이상)으로 확대했을 때만 표시
