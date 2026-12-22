@@ -3,7 +3,7 @@
    - 페이지 부속 파일(Leaflet·아이콘): 저장본 먼저, 뒤에서 새 버전 갱신
    - 사진(위키미디어): 처음에 미리 저장 · 이후 저장본 사용
    - 지도 바탕(OpenStreetMap): 한 번 본 부분만 저장 (최대 400장) */
-const VER = "trip-v7";
+const VER = "trip-v8";
 const CORE = "core-" + VER, PHOTO = "photo-v1", TILE = "tile-v1";
 const CORE_FILES = ["./", "index.html", "manifest.webmanifest", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
   "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
@@ -48,6 +48,12 @@ self.addEventListener("fetch", e => {
         return (await c.match("index.html")) || (await c.match("./")) || Response.error();
       }
     })());
+    return;
+  }
+  // 2-0) 저장소 안의 사진: 미리 저장한 사진 보관함부터 확인
+  if (url.origin === self.location.origin && url.pathname.includes("/photos/")) {
+    e.respondWith(caches.open(PHOTO).then(async c => (await c.match(req.url)) ||
+      fetch(req).then(r => { if (r.ok) c.put(req.url, r.clone()); return r; })));
     return;
   }
   // 2) 같은 사이트 파일: 저장본 먼저 + 뒤에서 갱신

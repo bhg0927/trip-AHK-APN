@@ -15,13 +15,14 @@
 <style>
 :root{
   --bg:#f6f1e8; --card:#fffdf9; --ink:#1f2a44; --sub:#6b6457; --line:#e6ddcc;
-  --terra:#c4562f; --navy:#1f2a44; --olive:#5f7a3a; --gold:#c89b2e; --sky:#3b6ea5;
-  --ok:#3f7d4e; --okbg:#e5f1e6; --pre:#b4471f; --prebg:#fbe6dc; --flex:#8a6d1f; --flexbg:#f6edd2;
+  --terra:#b84c27; --navy:#1f2a44; --olive:#5f7a3a; --gold:#c89b2e; --sky:#3b6ea5;
+  --ok:#34703f; --okbg:#e5f1e6; --pre:#ab4119; --prebg:#fbe6dc; --flex:#7a5f17; --flexbg:#f6edd2;
   --warnbg:#fff3d6; --warnline:#e7c46a; --free:#1c6f73; --freebg:#dcf0ef; --hold:#51647c; --holdbg:#e3e9f0;
   --r:16px;
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#14171f;--card:#1d212c;--ink:#ece6da;--sub:#a59d8e;--line:#2d3240;
+  --ok:#86cf97;--pre:#f29a76;--flex:#e0bd62;--terra:#ee8b66;--sky:#86b4e4;
   --okbg:#1f3326;--prebg:#3a2219;--flexbg:#332b16;--warnbg:#332b16;--warnline:#7a6328;--free:#6cc3c4;--freebg:#17322f;--hold:#a3b5cc;--holdbg:#263040;--navy:#0f1420}
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -100,7 +101,7 @@ details.ac summary{font-size:14.5px;font-weight:800;cursor:pointer}
 .dh{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .dnum{flex:0 0 46px;height:46px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;line-height:1.05}
 .dnum small{font-size:9.5px;font-weight:600;opacity:.85}
-.dnum.fr{background:var(--sky)} .dnum.es{background:var(--terra)} .dnum.car{background:var(--olive)} .dnum.fly{background:var(--navy)}
+.dnum.fr{background:#3b6ea5} .dnum.es{background:#b84c27} .dnum.car{background:var(--olive)} .dnum.fly{background:var(--navy)}
 .dmeta{flex:1;min-width:0}
 .ddate{font-size:12px;color:var(--sub)}
 .dtitle{font-size:14.5px;font-weight:700;line-height:1.35;margin-top:1px}
@@ -176,7 +177,7 @@ details.cr summary{font-size:13px;font-weight:700;cursor:pointer}
 .mleg i.ln{width:18px;height:0;border-radius:0;border-top:3px solid;vertical-align:3px}
 .mleg i.dash{border-top-style:dashed}
 .pin{display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:800;font-size:11px;border:2px solid #fff;box-shadow:0 1px 4px #0006;font-family:inherit}
-.pin.sight{background:var(--sky)} .pin.move{background:var(--navy)}
+.pin.sight{background:#3b6ea5} .pin.move{background:var(--navy)}
 .co{position:absolute;left:0;top:0;width:0;height:0}
 .co-l{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .co-l line{stroke:var(--sky);stroke-width:1.8;stroke-dasharray:3 3}
@@ -186,7 +187,7 @@ details.cr summary{font-size:13px;font-weight:700;cursor:pointer}
 .pin.lm{position:absolute;background:#fff;border:2.5px solid var(--sky);font-size:19px;line-height:1;box-shadow:0 2px 6px #0005;cursor:pointer}
 .pin.lm.move{border-color:var(--navy)}
 .z-far .co.move,.z-mid .co.move{display:none}
-.pin.ok{background:var(--ok)} .pin.pre{background:var(--pre)} .pin.flex{background:var(--flex)}
+.pin.ok{background:#34703f} .pin.pre{background:#b4471f} .pin.flex{background:#8a6d1f}
 .leaflet-popup-content{margin:12px 14px;font-family:inherit;font-size:13px;line-height:1.45;color:#1f2a44}
 .pp b{font-size:14px} .pp .s{color:#6b6457;font-size:12px;margin:2px 0 6px}
 .pp .bt{display:flex;gap:6px;flex-wrap:wrap}
@@ -215,6 +216,41 @@ details.cr summary{font-size:13px;font-weight:700;cursor:pointer}
 .pb td:first-child{white-space:nowrap;font-weight:700;color:var(--terra)}
 .pb td:nth-child(2){color:var(--sub);width:30%}
 
+/* 일정 탭 외에는 상단을 한 줄로 */
+body.sub .hero{padding:calc(10px + env(safe-area-inset-top)) 0 10px;margin-bottom:12px}
+body.sub .hero::after,body.sub .flags,body.sub .dates,body.sub .concept,body.sub #topinfo{display:none}
+body.sub .hero .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+body.sub .hero h1{font-size:16px;margin:0;flex:1}
+body.sub .count{margin:0}body.sub .count b{font-size:18px}body.sub .count span{font-size:12px}
+body.sub .offl{margin:0}
+
+/* 오늘 요약 */
+.now{background:var(--card);border:2px solid var(--terra);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;font-size:13.5px}
+.now h3{font-size:15px;font-weight:800;margin-bottom:6px}
+.now .nx{background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0}
+.now .nx small{display:block;color:var(--terra);font-weight:700;font-size:12px}
+.now .lk,.sun .lk{cursor:pointer}
+.sun{margin-top:10px;font-size:12.5px;color:var(--sub);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#days.simple .day:not(.open) .ph{display:none}
+.filter #viewBtn{flex:1.1}
+
+/* 비상 · 예산 · 접는 목록 */
+.sos{background:var(--card);border:2px solid var(--pre);border-radius:12px;padding:12px 14px;margin-bottom:10px;scroll-margin-top:12px}
+.sos h3{font-size:15px;font-weight:800}
+.sos .r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.sos .r small{display:block;color:var(--sub);font-size:12px}
+.sos .r a{flex:0 0 auto;font-weight:800;color:var(--pre);text-decoration:none;padding:7px 10px;border-radius:10px;background:var(--prebg);white-space:nowrap}
+.bud{width:100%;border-collapse:collapse;font-size:13px}
+.bud td{border-top:1px solid var(--line);padding:7px 2px;vertical-align:middle}
+.bud td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.bud small{display:block;color:var(--sub);font-weight:400}
+.hs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hs::-webkit-scrollbar{display:none}.hs .lk{flex:0 0 auto}
+.bud tr.h td{text-align:left!important;font-weight:800;color:var(--sub);padding-top:14px;border-top:none}
+.bud input{width:92px;font:inherit;font-size:16px;text-align:right;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.due{font-size:11px;font-weight:700;color:var(--sub)}.due.soon{color:var(--pre)}
+.cl.hot{border:2px solid var(--pre)}.cl.hot h4{color:var(--pre)}
+details.ac .ci{padding:9px 0}
+
 /* bottom nav */
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;
   padding-bottom:env(safe-area-inset-bottom);z-index:10;box-shadow:0 -4px 14px #0000000f}
@@ -239,15 +275,19 @@ nav button.on .ic{filter:none;opacity:1}
 </header>
 
 <main class="wrap">
+  <div id="topinfo">
   <div class="metrics">
     <div class="m ok"><b id="mConf">5박</b><small>숙소 확정</small></div>
-    <div class="m pre"><b id="mPre">0박</b><small>사전 예약</small></div>
+    <div class="m pre"><b id="mPre">0박</b><small>우선 예약</small></div>
     <div class="m flex"><b id="mFlex">7박</b><small>당일·전날</small></div>
-    <div class="m"><b>~2,650</b><small>운전 km</small></div>
+    <div class="m"><b id="mKm">~2,700</b><small>운전 km</small></div>
   </div>
 
+  <div id="now"></div>
+
   <div class="route" id="route"></div>
-  <div class="links" style="margin:-4px 0 12px"><a class="lk" id="routeMap1" target="_blank" rel="noopener">🗺️ 차량 동선 ① BCN→그라나다</a><a class="lk" id="routeMap2" target="_blank" rel="noopener">🗺️ 차량 동선 ② 그라나다→BCN</a><a class="lk" id="railMap" target="_blank" rel="noopener">🚆 R2 Sud 코마루가 ↔ 시체스</a></div>
+  <div class="links hs" style="margin:-4px 0 12px"><a class="lk" id="routeMap1" target="_blank" rel="noopener">🗺️ 차량 동선 ① BCN→그라나다</a><a class="lk" id="routeMap2" target="_blank" rel="noopener">🗺️ 차량 동선 ② 그라나다→BCN</a><a class="lk" id="railMap" target="_blank" rel="noopener">🚆 R2 Sud 코마루가 ↔ 시체스</a></div>
+  </div>
 
   <!-- 일정 -->
   <section class="sec on" id="s-plan">
@@ -255,11 +295,12 @@ nav button.on .ic{filter:none;opacity:1}
       <button data-f="all" class="on">전체</button>
       <button data-f="fr">🇫🇷 파리</button>
       <button data-f="es">🇪🇸 스페인</button>
+      <button id="viewBtn" type="button"></button>
     </div>
     <div class="legend">
       <span class="badge b-ok">숙소 확정</span>
-      <span class="badge b-pre">사전 예약 필요</span>
-      <span class="badge b-flex">당일·전날 예약</span>
+      <span class="badge b-pre">미예약 · 우선 예약</span>
+      <span class="badge b-flex">미예약 · 당일·전날</span>
     </div>
     <div id="days"></div>
   </section>
@@ -274,7 +315,7 @@ nav button.on .ic{filter:none;opacity:1}
     </div>
     <div id="map"></div>
     <div class="mleg">
-      <span><i style="background:var(--ok)"></i>숙소 확정</span><span><i style="background:var(--pre)"></i>사전 예약</span><span><i style="background:var(--flex)"></i>당일·전날</span><span>🗼 주요 명소</span><span><i style="background:var(--sky)"></i>경유지</span><span>✈️🚄 공항·역</span>
+      <span><i style="background:#34703f"></i>숙소 확정</span><span><i style="background:#b4471f"></i>우선 예약</span><span><i style="background:#8a6d1f"></i>당일·전날</span><span>🗼 주요 명소</span><span><i style="background:var(--sky)"></i>경유지</span><span>✈️🚄 공항·역</span>
       <span><i class="ln" style="border-color:var(--terra)"></i>차량</span><span><i class="ln dash" style="border-color:#7a4bb3"></i>TGV</span><span><i class="ln dash" style="border-color:var(--sky)"></i>기차·RER</span>
     </div>
     <p class="note" style="margin-bottom:4px">※ 차량 경로선은 실제 도로 기준(경로를 누르면 구간 거리·시간). 기차·TGV 선은 직선입니다. 핀을 누르면 예약 카드·일정·구글맵 길찾기로 이동합니다. 숙소 위치는 주소 기준 대략적인 지점입니다.</p>
@@ -286,8 +327,10 @@ nav button.on .ic{filter:none;opacity:1}
     <h2>확정 예약</h2>
     <div id="books"></div>
     <h2>스페인 로드트립 숙소 현황 (11박)</h2>
-    <div class="legend"><span class="badge b-ok">확정 3박 (그라나다 2 · 코마루가 1 · 위 확정 예약 참고)</span><span class="badge b-flex">당일·전날 8박</span></div>
+    <div class="legend"><span class="badge b-ok">확정 3박 (그라나다 2 · 코마루가 1 · 위 확정 예약 참고)</span><span class="badge b-pre">우선 예약 6박</span><span class="badge b-flex">당일·전날 2박</span></div>
     <div id="stays"></div>
+    <h2>예산</h2>
+    <div id="budget"></div>
   </section>
 
   <!-- 할 일 -->
@@ -295,8 +338,10 @@ nav button.on .ic{filter:none;opacity:1}
     <h2>출발 전 할 일</h2>
     <div class="prog"><i id="progBar"></i></div>
     <div class="progt" id="progT"></div>
+    <div class="filter" id="todoView"><button data-t="due" class="on">마감일순</button><button data-t="cat">분류별</button></div>
     <div id="todos"></div>
-    <p class="note">※ 체크 표시는 이 기기에만 저장됩니다. 두 분이 각자 폰에서 따로 체크하게 됩니다. 아이폰은 사파리와 홈 화면 앱의 체크도 서로 따로 저장되니, 홈 화면 앱 하나만 쓰세요.</p>
+    <details class="ac"><summary>🧳 짐 목록</summary><div id="pack"></div></details>
+    <p class="note">※ 마감일 중 여행자보험·e-SIM·코마루가 취소 기한 외에는 권장 날짜입니다. 체크 표시는 이 기기에만 저장됩니다. 두 분이 각자 폰에서 따로 체크하게 됩니다. 아이폰은 사파리와 홈 화면 앱의 체크도 서로 따로 저장되니, 홈 화면 앱 하나만 쓰세요.</p>
   </section>
 
   <!-- 수칙 -->
@@ -306,7 +351,7 @@ nav button.on .ic{filter:none;opacity:1}
   </section>
 
   <div class="foot" id="savedAt"></div>
-  <div class="foot">v3.4 (2026-12-22 · 일정 점검·주말 숙소 권고·사진 추가) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
+  <div class="foot">v3.5 (2026-12-22 · 오늘 요약·비상 카드·예산·일몰 시각 추가) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
 </main>
 
 <nav id="nav">
@@ -321,7 +366,7 @@ nav button.on .ic{filter:none;opacity:1}
 <script>
 /* =========================================================
    데이터 영역 — 일정이 바뀌면 이 부분만 수정하면 됩니다
-   stay.s: ok(확정) / pre(사전 예약 필요) / flex(당일·전날) / none
+   stay.s: ok(확정) / pre(미예약 · 우선 예약) / flex(당일·전날) / none
    ========================================================= */
 const TRIP = { start:"2027-01-23", end:"2027-02-08" };
 
@@ -346,36 +391,37 @@ const DAYS = [
   items:[["05:45","호텔 르 209 체크아웃 → 리옹역으로 이동"],["06:25","파리 리옹역 도착 · 탑승 준비"],["06:56–13:49","TGV INOUI 9711 직통 → 바르셀로나 산츠역"],["14:00","호스탈 산스 체크인 · 짐 보관"],["15:00–19:30","타파스 & 클라라 늦은 점심 → 보케리아 시장 → 고딕·엘 본 골목"]],
   stay:{n:"호스탈 산스 (Antoni de Capmany, 82)",s:"ok"},
   maps:["Hostal Sans Barcelona","Mercat de la Boqueria"]},
- {d:6,ph:"sagrada,pilar",date:"2027-01-28",c:"car",title:"사그라다 파밀리아 → 렌터카 수령 → 사라고사",km:"305km · 약 3시간",
-  items:[["08:40–09:00","호스탈 산스 미리 체크아웃 + 짐 맡기기 (체크아웃 11:00이 관람 시간과 겹침 · 보관 가능 여부 <span class='badge b-chk'>확인 필요</span>)"],["09:30–11:30","사그라다 파밀리아 내부 관람 (✅ 예매 완료 · 09:30 입장 · C/ Marina 입구 · 여권 지참 · 📱 공식 앱 필수) · 가우디 광장 연못 반영 포토존"],["11:30–14:00","산책 & 점심 · 숙소 짐 찾기"],["14:30–15:00","산츠역 R2 Nord → 공항 (19분)"],["16:00","Record go 렌터카 수령 (BCN T1/T2 Just Go Box)"],["16:30–19:30","사라고사로 운전 · 모네그로스 사막(Desierto de los Monegros) 노을 드라이브"],["19:30~","필라르 대성당 야경 · 엘 투보(El Tubo) 골목 타파스 (바별 영업 시간 <span class='badge b-chk'>확인 필요</span>)"]],
-  stay:{n:"사라고사 시외",s:"flex"},
+ {tr:["rodalies"],d:6,ph:"sagrada,pilar",date:"2027-01-28",c:"car",title:"사그라다 파밀리아 → 렌터카 수령 → 사라고사",km:"305km · 약 3시간 25분",
+  items:[["08:40–09:00","호스탈 산스 미리 체크아웃 + 짐 맡기기 (체크아웃 11:00이 관람 시간과 겹침 · 보관 가능 여부 <span class='badge b-chk'>확인 필요</span>)"],["09:30–11:30","사그라다 파밀리아 내부 관람 (✅ 예매 완료 · 09:30 입장 · C/ Marina 입구 · 여권 지참 · 📱 공식 앱 필수) · 가우디 광장 연못 반영 포토존"],["11:30–14:00","산책 & 점심 · 숙소 짐 찾기"],["14:30–15:00","산츠역 R2 Nord → 공항 (19분)"],["16:00","Record go 렌터카 수령 (BCN T1/T2 Just Go Box)"],["16:30–20:00","사라고사로 운전 (휴식 제외 약 3시간 25분 · 추정) · 일몰이 18:13쯤이라 모네그로스 사막부터는 야간 운전"],["20:15~","필라르 대성당 야경 · 엘 투보(El Tubo) 골목 타파스 (바별 영업 시간 <span class='badge b-chk'>확인 필요</span>)"]],
+  stay:{n:"사라고사 시외",s:"pre"},
   wk:["공휴일 전날 밤 · 사전 예약 검토","다음 날 1/29(금)이 사라고사 지역 공휴일(산 발레로)이라 연휴 숙박 수요가 몰릴 수 있어요. 무료 취소 되는 숙소를 미리 잡아 두는 것을 권장합니다."],
   warn:"일정이 빠듯함: 첫 운전이 해 진 뒤 고속도로 구간이 됩니다. 수령 지연까지 생각하면 여유가 거의 없습니다.",
   maps:["Sagrada Familia","Basílica del Pilar Zaragoza"]},
- {d:7,ph:"granvia,toledo",date:"2027-01-29",c:"car",title:"마드리드 3시간 맛보기 → 중세 수도 톨레도",km:"315km + 75km",
-  rt:["bar"],items:[["07:45–08:30","동네 바에서 아침 (커피·토스타다) · 공휴일 영업 여부 <span class='badge b-chk'>확인 필요</span>"],["08:30–11:30","사라고사 → 마드리드 운전 (약 3시간)"],["11:30–14:30","스페인 광장 지하주차장 → 그란비아 산책 → 엘 코르테 인글레스(Callao) 9층 전망 → 산 미겔 시장 타파스"],["14:30–15:30","톨레도로 운전 (약 1시간)"],["16:00–18:00","알카사르 · 중세 골목 산책"],["18:15~","파라도르 · 미라도르 델 바예(Mirador del Valle) 전망대 일몰·야경"]],
-  stay:{n:"톨레도 외곽 (강 건너편, 무료 주차 가능)",s:"flex"},
+ {d:7,ph:"granvia,toledo",date:"2027-01-29",c:"car",title:"마드리드 점심 맛보기 → 중세 수도 톨레도",km:"315km + 75km",
+  rt:["bar"],items:[["07:45–08:30","동네 바에서 아침 (커피·토스타다) · 공휴일 영업 여부 <span class='badge b-chk'>확인 필요</span>"],["08:30–12:10","사라고사 → 마드리드 운전 (휴식 제외 약 3시간 35분 · 추정)"],["12:10–14:30","스페인 광장 지하주차장 → 그란비아 산책 → 엘 코르테 인글레스(Callao) 9층 전망 → 산 미겔 시장 타파스"],["14:30–15:30","톨레도로 운전 (약 1시간)"],["16:00–18:00","알카사르 · 중세 골목 산책"],["18:15~","파라도르 · 미라도르 델 바예(Mirador del Valle) 전망대 일몰·야경"]],
+  stay:{n:"톨레도 외곽 (강 건너편, 무료 주차 가능)",s:"pre"},
   wk:["금요일 밤 · 사전 예약 검토","주말이 끼어 있어 당일에는 빈방이 적거나 비쌀 수 있어요. 무료 취소 되는 숙소로 사전 예약을 검토하세요."],
   sub:"<b>🧺 선택: 사라고사 중앙시장 (Mercado Central)</b> <span class='badge b-chk'>확인 필요</span><ul><li>1/29는 사라고사 지역 공휴일(산 발레로)이라 시장이 쉴 수 있어요. 문 여는 것을 확인했을 때만 들르세요.</li><li>10:00에 출발하면 운전만 약 3시간 36분이라 마드리드 도착이 13:30을 넘고 톨레도 일몰(약 18:30)이 빠듯해집니다. 08:30 출발이 기본입니다.</li></ul>",
   maps:["Parking Plaza de España Madrid","Mercado de San Miguel","Mirador del Parador Toledo"]},
  {d:8,ph:"consuegra,plaza",date:"2027-01-30",c:"car",title:"콘수에그라 풍차 → 세비야",km:"65km + 415km",
-  items:[["10:00–11:30","콘수에그라로 이동 (45분)"],["11:30–13:00","하얀 풍차 언덕 · 라만차 평원 전망"],["13:00–17:00","세비야로 운전 (약 3시간 50분)"],["17:30~","스페인 광장 노을 · 타파스 저녁"]],
-  rt:["bar","paseo"],stay:{n:"세비야 시외 / 주차 쉬운 숙소 (1박째)",s:"flex"},
+  items:[["10:00–10:50","콘수에그라로 이동 (약 50분)"],["11:00–13:00","하얀 풍차 언덕 · 라만차 평원 전망"],["13:00–18:10","세비야로 운전 (약 4시간 40분 + 휴식 30분 · 추정)"],["18:15~","스페인 광장 (일몰 18:45쯤) · 타파스 저녁"]],
+  rt:["bar","paseo"],stay:{n:"세비야 시외 / 주차 쉬운 숙소 (1박째)",s:"pre"},
+  warn:"세비야 도착이 일몰 직전이라 노을을 놓칠 수 있어요. 톨레도에서 1시간 일찍(09:00) 출발하면 여유가 생깁니다.",
   wk:["토요일 밤 · 사전 예약 검토","토·일 2박이라 주말 수요가 몰릴 수 있어요. 무료 취소 되는 숙소로 사전 예약을 검토하세요."],
   maps:["Molinos de Consuegra","Plaza de España Sevilla"]},
  {d:9,ph:"sevcath",date:"2027-01-31",c:"car",title:"세비야 골목 & 플라멩코",
   items:[["10:00–17:00","산타크루즈 지구 · 대성당 외관 · 과달키비르 강변"],["18:00~","플라멩코 공연 · 안달루시아 음식"]],
-  rt:["bar","paseo"],stay:{n:"세비야 (2박째)",s:"flex"},
+  rt:["bar","paseo"],stay:{n:"세비야 (2박째)",s:"pre"},
   wk:["주말 연박 · 사전 예약 검토","1/30(토)과 같은 숙소로 이어서 묵도록 2박을 한 번에 미리 예약하는 것을 검토하세요."],
   maps:["Barrio Santa Cruz Sevilla","Catedral de Sevilla"]},
  {d:10,ph:"setenil,ronda,zahara",date:"2027-02-01",c:"car",title:"바위 마을 세테닐 → 절벽 도시 론다",km:"115km + 20km",
-  items:[["10:00–12:00","세테닐 데 라스 보데가스로 이동 (1.5시간)"],["12:00–14:00","암벽 아래 마을 골목 & 점심"],["14:30–15:00","론다로 이동 (25분)"],["15:30~","구시가지 · 누에보 다리 절벽 전망대 · 야경"]],
+  items:[["10:00–12:00","세테닐 데 라스 보데가스로 이동 (약 1시간 50분)"],["12:00–14:00","암벽 아래 마을 골목 & 점심"],["14:30–15:00","론다로 이동 (약 30분)"],["15:30~","구시가지 · 누에보 다리 절벽 전망대 · 야경"]],
   rt:["menu","bar"],stay:{n:"론다",s:"flex"},
   ab:{t:"세테닐·론다 하루 보내는 방법",a:["A안 · 기본","<ul><li>세비야 → 세테닐 → 론다, 위 일정 그대로</li><li>누에보 다리 아래 산책로(Camino de los Molinos)에서 일몰(약 18:45) 집중</li></ul>"],
    b:["B안 · 흰 마을 1곳 추가","<ul><li><b>사하라 데 라 시에라</b>(추가 운전 약 26분) 또는 <b>그라살레마</b>(추가 약 42~54분) 중 <b>1곳만</b> · 정차 시간 제외, 도로 경로 계산 추정</li><li>사하라는 세테닐보다 <b>먼저</b> 들르는 순서가 맞습니다 (세비야 → 사하라 → 세테닐 → 론다)</li><li>2곳을 다 넣으면 론다 일몰을 놓칠 수 있어요</li><li>다음 날 프리힐리아나와 분위기가 일부 겹침 · 산길 안개·비·결빙, 비수기 식당 휴무 <span class='badge b-chk'>확인 필요</span></li></ul>"]},
   maps:["Setenil de las Bodegas","Puente Nuevo Ronda"]},
  {d:11,ph:"frigiliana,nerja",date:"2027-02-02",c:"car",title:"프리힐리아나·네르하 → 그라나다",km:"160km + 100km",
-  items:[["09:30–12:00","프리힐리아나 & 네르하로 이동 (2시간)"],["12:00–15:00","하얀 마을 골목 · '유럽의 발코니' 바다 전망"],["15:00–16:30","그라나다로 이동"],["17:30~","알바이신 → 산 니콜라스 전망대 알함브라 노을 · 무료 타파스"]],
+  items:[["09:30–12:00","프리힐리아나 & 네르하로 이동 (약 2시간 30분)"],["12:00–15:00","하얀 마을 골목 · '유럽의 발코니' 바다 전망"],["15:00–16:30","그라나다로 이동"],["17:30~","알바이신 → 산 니콜라스 전망대 알함브라 노을 · 무료 타파스"]],
   rt:["menu","bar"],stay:{n:"Barceló Granada Congress (1박째 · 2박 연박)",s:"ok"},
   sub:"<b>🍢 그라나다 타파스 바</b> <span class='badge b-chk'>확인 필요</span><ul><li>El Fogón de Galicia: 화·수 모두 휴무로 알려짐</li><li>La Sitarilla: 화 13:00~17:00만, 수 휴무로 알려짐</li><li>Los Diamantes: 유명 맛집(참고용) · 대기가 잦음</li></ul>",
   maps:["Frigiliana","Balcón de Europa Nerja","Mirador de San Nicolás"]},
@@ -394,22 +440,22 @@ const DAYS = [
   maps:["Faro de Cabo de Gata","Arrecife de las Sirenas","San José Almería"]},
  {d:14,ph:"cartagena,altea,altea2",date:"2027-02-05",c:"car",title:"항구 도시 카르타헤나 → 하얀 예술가 마을 알테아",km:"약 185km + 175km",
   items:[["09:00–11:30","산 호세 → 카르타헤나 운전 (약 2시간 30분)"],["11:30–14:00","Calle Mayor 아르누보 거리 산책 · 마리네라(Marinera) 타파스 & 아시아티코(Café Asiático) 점심"],["14:00–16:15","알테아로 운전 (약 2시간 5분)"],["16:30~","언덕 아래 공영 주차 → 구시가지(Casco Antiguo) 골목 · 파란 돔 성당 노을·야경"]],
-  rt:["menu","paseo"],stay:{n:"알테아",s:"flex"},
+  rt:["menu","paseo"],stay:{n:"알테아",s:"pre"},
   wk:["금요일 밤 · 사전 예약 검토","주말이 끼어 있어 주차 되는 숙소가 먼저 찰 수 있어요. 무료 취소 되는 숙소로 사전 예약을 검토하세요."],
   sub:"<b>🧺 선택: 카르타헤나 산타 플로렌티나 시장</b> (Mercado Santa Florentina) <span class='badge b-chk'>확인 필요</span><ul><li>점심 전에 시장 구경을 더하는 B안 · 영업 시간 확인 후 결정</li></ul>",
   maps:["Calle Mayor Cartagena","Iglesia de Nuestra Señora del Consuelo Altea"]},
  {d:15,ph:"nao,denia,peniscola",date:"2027-02-06",c:"car",title:"하비아 해안 → 데니아 시장 아점 → 바다 성채 페니스코라",km:"약 40km + 10km + 260km",
   items:[["09:00–10:00","알테아 → 하비아(Xàbia) 해안 절벽 드라이브 (약 45분)"],["10:00–10:45","데니아로 이동 (약 20분)"],["10:45–12:45","데니아 실내 시장(Mercat Municipal) 붉은 새우(Gamba Roja)·해산물 타파스 아점 (⚠️ 15:00 마감 · 일부 안내는 14:00 · 11:30 전 도착 권장)"],["13:00–16:00","AP-7 북상 → 페니스코라 (약 3시간)"],["16:00~","바다 위 성채 · 구시가지 성벽 산책 · 지중해 노을"]],
-  rt:["paseo"],stay:{n:"페니스코라",s:"flex"},
+  rt:["paseo"],stay:{n:"페니스코라",s:"pre"},
   wk:["토요일 밤 · 사전 예약 검토","주말이고 겨울 비수기라 문 연 숙소 자체가 적을 수 있어요(추정). 무료 취소 되는 숙소로 사전 예약을 검토하세요."],
   maps:["Cap de la Nau Xàbia","Mercat Municipal de Dénia","Castillo de Peñíscola"]},
- {d:16,ph:"calcotada,sitges",date:"2027-02-07",c:"car",title:"칼솟타다 점심 → 코마루가 → 시체스 카니발 맛보기",km:"약 185km + 🚆 R2 Sud 왕복",
+ {tr:["rodalies"],d:16,ph:"calcotada,sitges",date:"2027-02-07",c:"car",title:"칼솟타다 점심 → 코마루가 → 시체스 카니발 맛보기",km:"약 185km + 🚆 R2 Sud 왕복",
   items:[["09:30–12:30","페니스코라 → 카탈루냐 남부 운전 (AP-7)"],["13:00–15:30","마시아(Masia, 전통 농가 식당)에서 칼솟타다(Calçotada) 점심 (⚠️ 사전 예약 필수)"],["16:00","Hotel Comarruga Platja 체크인 (✅ 예약 완료 · 14:00부터) · 오후 휴식"],["18:30","Sant Vicenç de Calders역 → R2 Sud → Sitges역 (기차 사전 예약 불필요 · 현장 탑승)"],["19:30–20:30","Rua de la Disbauxa 야간 퍼레이드 · 초입 Cap de la Vila에서 약 1시간 관람"],["20:30–21:00","조기 귀가 · R2 Sud로 Sant Vicenç de Calders 복귀"],["귀가 후","숙소에서 티웨이 TW408 온라인 체크인 (20:30부터 가능 · 서두를 필요 없음)"]],
   stay:{n:"Hotel Comarruga Platja (코마루가 / 엘 벤드렐)",s:"ok"},
   warn:"시체스 시내는 카니발 기간 차량 통제 · 주차 불가. 반드시 기차로 이동하세요. 퍼레이드 19:30 시작은 2026년 기준 추정이며, 2027 공식 프로그램이 나오면 다시 확인하세요.",
   maps:["Hotel Comarruga Platja","Estació de Sant Vicenç de Calders","Cap de la Vila Sitges"]},
  {d:17,ph:"comaruga",date:"2027-02-08",c:"fly",title:"주유 → 렌터카 반납 → 귀국",
-  items:[["10:00–12:00","코마루가 해변 아침 산책 · 체크아웃(12:00까지)"],["12:00–14:00","공항 방향 이동 (약 60km · 45분 추정) · 점심"],["14:30–15:30","공항 10km 이내 주유소에서 가득 주유 (종이 영수증 꼭 챙기기!)"],["16:00","BCN T1/T2 주차장 Record go 반납"],["17:00–20:30","T2 출국 수속 · 면세점"],["20:30","티웨이 TW408 바르셀로나 출발 ✈️ → 2/9(화) 16:50 인천 도착"]],
+  items:[["10:00–12:00","코마루가 해변 아침 산책 · 체크아웃(12:00까지)"],["12:00–14:00","공항 방향 이동 (약 60km · 50분 추정) · 점심"],["14:30–15:30","공항 10km 이내 주유소에서 가득 주유 (종이 영수증 꼭 챙기기!)"],["16:00","BCN T1/T2 주차장 Record go 반납"],["17:00–20:30","T2 출국 수속 · 면세점"],["20:30","티웨이 TW408 바르셀로나 출발 ✈️ → 2/9(화) 16:50 인천 도착"]],
   stay:{n:"기내",s:"none"},
   maps:["Barcelona Airport Terminal 2"]}
 ];
@@ -456,7 +502,7 @@ const PHOTOS = {
 
 const ROUTE = [
  ["파리",4,"fr"],["바르셀로나",1],["사라고사",1],["톨레도",1],["콘수에그라",0],["세비야",2],["세테닐",0],["론다",1],
- ["네르하",0],["그라나다",2],["산 호세",1],["카르타헤나",0],["알테아",1],["데니아",0],["페니스코라",1],["코마루가",1],["🚆 시체스",0,"rail"],["BCN ✈️",0]
+ ["네르하",0],["그라나다",2],["산 호세",1],["카르타헤나",0],["알테아",1],["데니아",0],["페니스코라",1],["코마루가",1],["🚆 시체스",0,"rail"],["BCN ✈️",0,"",17]
 ];
 
 const BOOKINGS = [
@@ -484,7 +530,7 @@ const BOOKINGS = [
 
 /* 스페인 로드트립 자율 예약 숙소 — s: flex(당일·전날) */
 const STAYS = [
- {id:"flex",t:"🛏️ 당일·전날 자율 예약 · 8박",s:"flex",st:"당일·전날",big:"7곳 · 8박",
+ {id:"open",t:"🛏️ 미예약 숙소 · 8박",s:"pre",st:"우선 예약 6박",big:"7곳 · 8박",
   kv:[["1/28(목)","사라고사 · <b>⚠️ 공휴일 전날, 사전 예약 검토</b>"],["1/29(금)","톨레도 (강 건너 외곽) · <b>⚠️ 주말, 사전 예약 검토</b>"],["1/30–2/1","세비야 2박 · <b>⚠️ 주말, 사전 예약 검토</b>"],["2/1(월)","론다"],["2/4(목)","산 호세 (카보 데 가타) · 겨울 영업 확인"],["2/5(금)","알테아 · 주차 가능한 숙소 · <b>⚠️ 주말, 사전 예약 검토</b>"],["2/6(토)","페니스코라 · <b>⚠️ 주말, 사전 예약 검토</b>"]]}
 ];
 
@@ -523,10 +569,14 @@ const TODOS = [
   ["f-calcotada","칼솟타다 마시아(Masia) 점심 사전 예약","필수 · 일요일 점심 만석 잦음 · 발스(Valls) 주변 추천(추정)"],
   ["f-sitges-check","시체스 카니발 2027 공식 프로그램 확인","Rua de la Disbauxa 19:30 시작은 2026년 기준 추정"],
   ["f-r2sud","R2 Sud 왕복 시간표 · 귀가 막차 확인","Sant Vicenç de Calders ↔ Sitges · 기차 사전 예약 불필요"]]},
- {g:"🚦 파리 교통·파업 대비",items:[
+ {g:"🚦 교통·파업 대비",items:[
+  ["t-strike-es","스페인 R2 파업·운행 확인 (1/28 · 2/7)","전날 저녁 Rodalies 공지 확인 · 유의사항 탭 → 스페인 철도 대안"],
   ["t-apps","앱 설치: Bonjour RATP · IDF Mobilités · SNCF Connect","SNCF Connect에 TGV 9711 예약 불러오기 · 알림 켜기"],
   ["t-strike-2w","출발 1~2주 전 프랑스 파업 예고 확인","유의사항 탭 → 파리 교통·파업 정보"],
   ["t-strike-2d","출발 2~3일 전 파업 예고 다시 확인","1/23 RER B · 1/25 N선 · 1/27 TGV"]]},
+ {g:"🛂 입국·비상 준비",items:[
+  ["e-etias","ETIAS(유럽 여행허가) 시행 여부 다시 확인","2027년 4~6월 시작 예정으로 보도 · 1~2월 여행에는 불필요할 전망 · 공식 시행일 미정"],
+  ["e-sos","비상 연락처 확인 & 보험사·카드사 번호 저장","유의사항 탭 → 비상 카드 · 렌터카 번호는 계약서와 비교"]]},
  {g:"📴 오프라인 준비",items:[
   ["o-home","이 페이지 '홈 화면에 추가' (두 사람 모두)","사파리 → 공유 → 홈 화면에 추가 · 여행 중엔 홈 화면 아이콘으로만 열기"],
   ["o-test","비행기 모드로 열리는지 확인","출발 직전 와이파이에서 한 번 더 열어 최신 일정 저장"],
@@ -598,6 +648,7 @@ const TR = {
  embassy:["주프랑스 대한민국 대사관","시위·안전 공지 (한국어)","https://overseas.mofa.go.kr/fr-ko/index.do"],
  police:["파리 경찰청","시위 일정·통제 구역 (프랑스어)","https://www.prefecturedepolice.interieur.gouv.fr/"]
 };
+TR.rodalies=["Rodalies de Catalunya","R2 Nord·R2 Sud 운행·파업 공지","https://rodalies.gencat.cat/es/"];
 const TRGROUPS = [
  ["🚇 파리 대중교통 실시간",["ratp","idfm","transilien"]],
  ["🚄 TGV · 공항",["tgv","cdg"]],
@@ -610,6 +661,68 @@ const PLANB = [
  ["1/25 (월)","몽파르나스 → Transilien N → 베르사유","RER C(→Versailles Château RG) · 메트로 9호선 Pont de Sèvres → 171번 버스 · 다 멈추면 일정 바꿔 파리 시내 도보 관광"],
  ["1/26 (화)","몽파르나스 → 리옹역 (짐 이동)","택시·우버 (약 15~20분 · 추정)"],
  ["1/27 (수)","06:56 TGV 9711","숙소가 리옹역 도보권이라 메트로 파업 영향 적음 · 열차 취소 시 SNCF Connect에서 대체 열차 변경·환불 → 대안: TGV 리옹행 + Renfe 리옹→바르셀로나(운행 여부 확인 필요) → 최후: 파리→바르셀로나 항공"]
+];
+
+/* 스페인 철도(R2) 파업·지연 대안 */
+const PLANB_ES = [
+ ["1/28 (목)","산츠역 → R2 Nord → 공항","① 택시 (검색 기준 약 €26~39 · 요금 확인 필요) ② 메트로 L5 → Collblanc에서 L9 Sud 환승 → 공항 T1·T2 ③ Aerobús는 산츠역에 서지 않으니 에스파냐 광장에서 탑승 (정류장 확인 필요)"],
+ ["2/7 (일)","코마루가 → R2 Sud → 시체스","① 호텔에 왕복 택시 요금·예약을 미리 문의 (카니발 당일 귀가 택시는 잡기 어려울 수 있음 · 추정) ② 귀가 편이 확실하지 않으면 시체스는 포기하고 코마루가 저녁 산책 · 렌터카로 시체스 시내 진입은 불가"]
+];
+
+/* 비상 연락처 — [이름, 설명, 표시 번호] · 2026-12-22 웹 검색으로 확인 */
+const SOS = [
+ ["긴급 신고 (경찰·구급·화재)","프랑스·스페인 공통 · 무료","112"],
+ ["외교부 영사안전콜센터","24시간 · 통역 지원 · 통화료 발생","+82-2-3210-0404"],
+ ["주바르셀로나 총영사관","근무시간 대표전화 · 카탈루냐 쪽 일정","+34-93-487-3153"],
+ ["주스페인 대사관 (마드리드)","근무시간 대표전화","+34-91-353-2000"],
+ ["스페인 야간·휴일 긴급전화","주스페인 대사관 안내 · 사건·사고","+34-648-924-695"],
+ ["주프랑스 대사관 (파리)","근무시간 대표전화","+33-1-4753-0101"],
+ ["프랑스 야간·휴일 긴급전화","2024년 안내 자료 기준","+33-6-8028-5396"],
+ ["Record go 긴급출동","공항 지점 안내문 기준 · 견인·수리 전에 반드시 먼저 전화","+34-964-631-546"]
+];
+
+/* 날짜별 [일출, 일몰, 도시] — 좌표로 계산한 값, 몇 분 오차 가능 */
+const SUN = [
+ ["08:32","17:32","파리"],["08:31","17:34","파리"],["08:30","17:35","파리"],["08:29","17:37","파리"],
+ ["08:07","18:00","바르셀로나"],["08:19","18:13","사라고사"],["08:27","18:30","톨레도"],["08:29","18:45","세비야"],
+ ["08:28","18:46","세비야"],["08:23","18:45","론다"],["08:17","18:39","그라나다"],["08:16","18:40","그라나다"],
+ ["08:08","18:36","산 호세"],["08:02","18:26","알테아"],["08:03","18:22","페니스코라"],["07:59","18:17","코마루가"],["07:58","18:18","코마루가"]
+];
+
+/* 할 일 마감일 — id: 날짜 (보험·e-SIM·코마루가 외에는 권장 날짜) */
+const DUE = {
+ "v-missing":"2026-12-27","s-zaragoza":"2026-12-28","s-toledo":"2026-12-28","s-sevilla":"2026-12-28","s-altea":"2026-12-28","s-peniscola":"2026-12-28",
+ "f-calcotada":"2027-01-04","r-cancel-inland":"2027-01-04","r-cancel":"2027-01-04","d-idp-get":"2027-01-08","v-air":"2027-01-08","v-car":"2027-01-08","v-bags":"2027-01-08","v-209":"2027-01-08","v-coma":"2027-01-08","h-granada-2n":"2027-01-08",
+ "d-insure":"2027-01-09","t-strike-2w":"2027-01-09","d-esim":"2027-01-16","t-apps":"2027-01-16","tk-sagrada-app":"2027-01-16","tk-alhambra":"2027-01-16","e-etias":"2027-01-16","o-home":"2027-01-16",
+ "p-flight":"2027-01-20","p-tgv":"2027-01-20","p-car":"2027-01-20","p-sagrada":"2027-01-20","p-alhambra":"2027-01-20","p-docs":"2027-01-20","e-sos":"2027-01-20",
+ "t-strike-2d":"2027-01-21","o-gmaps":"2027-01-21","o-test":"2027-01-22","f-r2sud":"2027-01-22","f-sitges-check":"2027-01-25","c-market":"2027-01-27","c-tapas":"2027-01-27","t-strike-es":"2027-01-26","c-menu":"2027-01-31","c-road":"2027-01-31",
+ "r-sanjose":"2027-02-02","h-comaruga":"2027-02-02","c-sunday":"2027-02-05"
+};
+
+const PACK = [
+ ["서류·결제",["여권 원본 (유효기간 확인)","한국 면허증 + 국제운전면허증","운전자 명의 신용카드 + 예비 카드","유로 현금 소액"]],
+ ["전자기기",["충전기·보조배터리 (기내 휴대)","차량용 휴대폰 거치대·USB 케이블","멀티 어댑터 (프랑스·스페인 C/E/F형)","오프라인용 예약 PDF"]],
+ ["옷·신발",["겹쳐 입는 방한 옷 (내륙은 아침저녁 추위)","방수 바람막이·접이식 우산","돌길용 편한 신발","목도리·장갑"]],
+ ["기타",["상비약·처방약","소매치기 대비 앞가방 (알함브라는 40×40cm 이하)","선글라스 (낮 운전)","장바구니"]]
+];
+
+const PHRASES = [
+ ["두 명 자리 있나요?","¿Tiene mesa para dos?","티에네 메사 파라 도스"],
+ ["예약했어요","Tengo una reserva","텡고 우나 레세르바"],
+ ["오늘의 메뉴 있나요?","¿Tienen menú del día?","티에넨 메누 델 디아"],
+ ["추천해 주세요","¿Qué me recomienda?","케 메 레코미엔다"],
+ ["하몬은 빼 주세요","Sin jamón, por favor","신 하몬 포르 파보르"],
+ ["무알코올 맥주 하나요 (운전자용)","Una cerveza sin alcohol, por favor","우나 세르베사 신 알코올 포르 파보르"],
+ ["계산서 주세요","La cuenta, por favor","라 쿠엔타 포르 파보르"],
+ ["가득 채워 주세요 / 영수증 주세요","Lleno, por favor / El recibo, por favor","예노 포르 파보르 / 엘 레시보 포르 파보르"],
+ ["도와주세요","¡Ayuda!","아유다"]
+];
+
+/* 예산 — [항목, 메모, 통화(KRW/EUR/USD), 금액] · 금액이 null이면 화면에서 직접 입력 (이 기기에만 저장) */
+const BUDGET = [
+ ["✅ 결제 완료",[["왕복 항공","마이리얼트립","KRW",2709800],["호텔 르 209 파리 베르시","1박","KRW",156196],["Barceló Granada Congress","2박","KRW",179209],["사그라다 파밀리아","2매","EUR",52],["알함브라 궁전","2매 · 수수료 포함","EUR",44.16],["TGV 9711","페이지에 금액 기록 없음","EUR",null,"tgv"]]],
+ ["🕒 결제 예정 · 금액 확인",[["Hotel Comarruga Platja","1박 · 결제 예정","USD",58.95],["캉파닐 프라임 몽파르나스","3박 · 금액·결제 여부 기록 없음","EUR",null,"campanile"],["호스탈 산스","1박 · 금액·결제 여부 기록 없음","EUR",null,"sans"],["렌터카 Record go","금액·결제 여부 기록 없음","EUR",null,"car"]]],
+ ["🧾 현지 지출 (예상액 입력)",[["미예약 숙소 8박","","EUR",null,"stay"],["식비","","EUR",null,"food"],["주유·통행료·주차","약 2,700km","EUR",null,"fuel"],["대중교통·택시·입장료","","EUR",null,"etc"]]]
 ];
 
 /* 지도 위치 — t: ok/pre/flex(숙소) · sight(명소) · move(공항·역)
@@ -628,11 +741,11 @@ const PLACES = [
  {n:"호스탈 산스",ll:[41.3770,2.1340],t:"ok",c:"es",lb:"1",sub:"1/27–1/28 · 1박 · 확정",go:"bk-bcn"},
  {n:"사그라다 파밀리아",hero:1,o:[56,-40],ic:"⛪",ll:[41.4036,2.1744],t:"sight",c:"es",sub:"1/28(목) 09:30 입장 · 예매 완료",go:"bk-sagrada"},
  {n:"바르셀로나 공항 (렌터카)",o:[0,46],ic:"✈️",ll:[41.2974,2.0833],t:"move",c:"es",sub:"1/28 16:00 수령 · 2/8 16:00 반납 · 2/8 20:30 출국",go:"bk-car"},
- {n:"사라고사",ll:[41.6563,-0.8773],t:"flex",c:"es",lb:"1",sub:"1/28(목) · 1박 · 당일·전날 예약",go:"day6"},
- {n:"마드리드 (3시간 경유)",ll:[40.4233,-3.7120],t:"sight",c:"es",sub:"1/29(금) 스페인 광장 지하주차",go:"day7"},
- {n:"톨레도",ll:[39.8560,-4.0220],t:"flex",c:"es",lb:"1",sub:"1/29(금) · 1박 · 강 건너 외곽",go:"day7"},
+ {n:"사라고사",ll:[41.6563,-0.8773],t:"pre",c:"es",lb:"1",sub:"1/28(목) · 1박 · 우선 예약",go:"day6"},
+ {n:"마드리드 (점심 경유)",ll:[40.4233,-3.7120],t:"sight",c:"es",sub:"1/29(금) 스페인 광장 지하주차",go:"day7"},
+ {n:"톨레도",ll:[39.8560,-4.0220],t:"pre",c:"es",lb:"1",sub:"1/29(금) · 1박 · 강 건너 외곽",go:"day7"},
  {n:"콘수에그라 풍차",ll:[39.4535,-3.6087],t:"sight",c:"es",sub:"1/30(토) 경유",go:"day8"},
- {n:"세비야",ll:[37.3772,-5.9869],t:"flex",c:"es",lb:"2",sub:"1/30–2/1 · 2박 · 당일·전날 예약",go:"day8"},
+ {n:"세비야",ll:[37.3772,-5.9869],t:"pre",c:"es",lb:"2",sub:"1/30–2/1 · 2박 · 우선 예약",go:"day8"},
  {n:"세테닐 데 라스 보데가스",ll:[36.8625,-5.1810],t:"sight",c:"es",sub:"2/1(월) 경유",go:"day10"},
  {n:"론다",ll:[36.7413,-5.1659],t:"flex",c:"es",lb:"1",sub:"2/1(월) · 1박 · 당일·전날 예약",go:"day10"},
  {n:"프리힐리아나 · 네르하",o:[4,58],ic:"🏖️",ll:[36.7700,-3.8850],t:"sight",c:"es",sub:"2/2(화) 경유",go:"day11"},
@@ -641,10 +754,10 @@ const PLACES = [
  {n:"카보 데 가타 (세이렌 암초)",o:[46,46],ic:"🌋",ll:[36.7220,-2.1930],t:"sight",c:"es",sub:"2/4(목) 화산 해안 자연공원 드라이브",go:"day13"},
  {n:"산 호세 (카보 데 가타)",ll:[36.7650,-2.1060],t:"flex",c:"es",lb:"1",sub:"2/4(목) · 1박 · 당일·전날 예약 · 겨울 영업 확인",go:"day13"},
  {n:"카르타헤나",ll:[37.6000,-0.9860],t:"sight",c:"es",sub:"2/5(금) 점심·골목 산책 경유",go:"day14"},
- {n:"알테아",ll:[38.5990,-0.0510],t:"flex",c:"es",lb:"1",sub:"2/5(금) · 1박 · 당일·전날 예약 · 하얀 언덕 마을",go:"day14"},
+ {n:"알테아",ll:[38.5990,-0.0510],t:"pre",c:"es",lb:"1",sub:"2/5(금) · 1박 · 우선 예약 · 하얀 언덕 마을",go:"day14"},
  {n:"하비아 해안",ll:[38.7900,0.1660],t:"sight",c:"es",sub:"2/6(토) 해안 절벽 드라이브 경유",go:"day15"},
  {n:"데니아 실내 시장",o:[62,-26],ic:"🦐",ll:[38.8400,0.1060],t:"sight",c:"es",sub:"2/6(토) 아점 · 월~토 (~15:00, 일부 안내 14:00)",go:"day15"},
- {n:"페니스코라",ll:[40.3590,0.4070],t:"flex",c:"es",lb:"1",sub:"2/6(토) · 1박 · 당일·전날 예약",go:"day15"},
+ {n:"페니스코라",ll:[40.3590,0.4070],t:"pre",c:"es",lb:"1",sub:"2/6(토) · 1박 · 우선 예약",go:"day15"},
  {n:"칼솟타다 마시아 (발스 주변 · 예정)",o:[-64,6],ic:"🧅",ll:[41.2860,1.2500],t:"sight",c:"es",sub:"2/7(일) 점심 · 사전 예약 필수",go:"day16"},
  {n:"Hotel Comarruga Platja",ll:[41.1825,1.5213],t:"ok",c:"es",lb:"1",sub:"2/7–2/8 · 1박 · 확정 (아고다)",go:"bk-comaruga"},
  {n:"Sant Vicenç de Calders역",o:[0,-46],ic:"🚆",ll:[41.1890,1.5370],t:"move",c:"es",sub:"2/7 R2 Sud 탑승 (사전 예약 불필요)",go:"day16"},
@@ -665,7 +778,7 @@ const ROUTES = [
 const $=s=>document.querySelector(s);
 const gm=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 const DOW=["일","월","화","수","목","금","토"];
-const BADGE={ok:["b-ok","확정"],pre:["b-pre","사전 예약"],flex:["b-flex","당일 예약"],none:["b-none","숙박 없음"]};
+const BADGE={ok:["b-ok","확정"],pre:["b-pre","우선 예약"],flex:["b-flex","당일 예약"],none:["b-none","숙박 없음"]};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 function todayISO(){const n=new Date();const k=new Date(n.getTime()-n.getTimezoneOffset()*6e4);return k.toISOString().slice(0,10)}
@@ -684,6 +797,7 @@ function dayDiff(a,b){return Math.round((new Date(a+"T00:00:00")-new Date(b+"T00
 (function(){
   const n={ok:0,pre:0,flex:0};DAYS.forEach(x=>{if(n[x.stay.s]!==undefined)n[x.stay.s]++});
   $("#mConf").textContent=n.ok+"박";$("#mPre").textContent=n.pre+"박";$("#mFlex").textContent=n.flex+"박";
+  $("#mKm").textContent="~"+(Math.round(ROAD.reduce((a,x)=>a+x.km,0)/50)*50).toLocaleString();
 })();
 
 // route strip
@@ -695,6 +809,8 @@ const dir=(a,mode)=>"https://www.google.com/maps/dir/?api=1&origin="+encodeURICo
 $("#routeMap1").href=dir(DRIVE.slice(0,10),"driving");$("#routeMap2").href=dir(DRIVE.slice(9),"driving");
 $("#railMap").href=dir(["Estació de Sant Vicenç de Calders","Estació de Sitges"],"transit");
 
+const wx=c=>"https://www.google.com/search?q="+encodeURIComponent(c+" 날씨");
+const sunLine=x=>{const u=SUN[x.d-1];return `<div class="sun"><span>🌅 ${u[2]} 일출 ${u[0]} · 🌇 일몰 <b>${u[1]}</b></span><a class="lk" href="${wx(u[2])}" target="_blank" rel="noopener">🌤️ 날씨</a></div>`};
 // days
 function renderDays(){
   const t=todayISO();
@@ -712,18 +828,19 @@ function renderDays(){
         <div class="dmeta">
           <div class="ddate">${md} ${lbl}${isToday?' · <b style="color:var(--terra)">오늘</b>':''}</div>
           <div class="dtitle">${x.title}</div>
-          <div class="dtags"><span class="badge ${bc}">${bl}</span>${x.km?`<span class="km">🚗 ${x.km}</span>`:''}${x.warn?'<span class="badge b-chk">⚠ 검토</span>':''}${x.wk?'<span class="badge b-pre">📅 사전 예약 검토</span>':''}${(x.rt||[]).map(k=>`<span class="badge b-rt">${RT[k]}</span>`).join("")}</div>
+          <div class="dtags"><span class="badge ${bc}">${bl}</span>${x.km?`<span class="km">🚗 ${x.km}</span>`:''}${x.warn?'<span class="badge b-chk">⚠ 검토</span>':''}${(x.rt||[]).map(k=>`<span class="badge b-rt">${RT[k]}</span>`).join("")}</div>
         </div>
         <div class="chev">▼</div>
       </div>
       <div class="db">
         <ul class="tl">${x.items.map(i=>`<li><span class="t">${i[0]}</span><span>${i[1]}</span></li>`).join("")}</ul>
+        ${sunLine(x)}
         <div class="stay">🛏️ <b>${x.stay.n}</b> <span class="badge ${bc}">${bl}</span></div>
         ${x.wk?`<div class="wk"><b>📅 ${x.wk[0]}</b>${x.wk[1]}</div>`:''}
         ${x.ab?`<div class="sub2"><b>🔀 ${x.ab.t}</b><div class="ab"><button type="button" class="on" data-ab="a" aria-pressed="true">${x.ab.a[0]}</button><button type="button" data-ab="b" aria-pressed="false">${x.ab.b[0]}</button></div><div class="abp on" data-p="a">${x.ab.a[1]}</div><div class="abp" data-p="b">${x.ab.b[1]}</div>${x.ab.n?`<p style="margin-top:6px">※ ${x.ab.n}</p>`:''}</div>`:''}
         ${x.sub?`<div class="sub2">${x.sub}</div>`:''}
         ${x.warn?`<div class="warn"><b>⚠ 검토 필요</b>${x.warn}</div>`:''}
-        ${x.tr?`<div class="trbox"><b>🚦 오늘 교통 확인</b> <small>(파업·운행 정보 · 전날 저녁 확인)</small><div class="links">${x.tr.map(k=>`<a class="lk" href="${TR[k][2]}" target="_blank" rel="noopener">${TR[k][0]}</a>`).join("")}<a class="lk" href="#" data-trgo="1">📋 파업 대안 보기</a></div></div>`:''}
+        ${x.tr?`<div class="trbox"><b>🚦 오늘 교통 확인</b> <small>(파업·운행 정보 · 전날 저녁 확인)</small><div class="links">${x.tr.map(k=>`<a class="lk" href="${TR[k][2]}" target="_blank" rel="noopener">${TR[k][0]}</a>`).join("")}<a class="lk" href="#" data-trgo="${x.d<=5?"tr-box":"es-box"}">📋 파업 대안 보기</a></div></div>`:''}
         ${x.maps?`<div class="links">${x.maps.map(m=>`<a class="lk" href="${gm(m)}" target="_blank" rel="noopener">📍 ${m}</a>`).join("")}</div>`:''}
       </div></article>`;
   }).join("");
@@ -731,22 +848,29 @@ function renderDays(){
   document.querySelectorAll("[data-ab]").forEach(b=>b.onclick=()=>{const w=b.closest(".sub2");
     w.querySelectorAll("[data-ab]").forEach(y=>{y.classList.toggle("on",y===b);y.setAttribute("aria-pressed",y===b)});
     w.querySelectorAll(".abp").forEach(p=>p.classList.toggle("on",p.dataset.p===b.dataset.ab))});
-  document.querySelectorAll("[data-trgo]").forEach(a=>a.onclick=e=>{e.preventDefault();showSec("rule",true);const el=document.getElementById("tr-box");setTimeout(()=>{el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")},60)});
-  const td=document.querySelector(".day.today");
-  if(td) setTimeout(()=>td.scrollIntoView({behavior:"smooth",block:"start"}),300);
-  else if(dayDiff(TRIP.start,t)>0) document.getElementById("day1").classList.add("open");
+  document.querySelectorAll("[data-trgo]").forEach(a=>a.onclick=e=>{e.preventDefault();goBox(a.dataset.trgo)});
+  if(dayDiff(TRIP.start,t)>0) document.getElementById("day1").classList.add("open");
 }
 renderDays();
 
+// 유의사항 탭의 상자로 이동
+function goBox(id){showSec("rule",true);const el=document.getElementById(id);setTimeout(()=>{el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")},60)}
+
+// 사진형 / 간단형
+function setView(v){$("#days").classList.toggle("simple",v==="simple");$("#viewBtn").textContent=v==="simple"?"🖼️ 사진형":"☰ 간단형";store.set("trip2027-view",v)}
+setView(store.get("trip2027-view")||"photo");
+$("#viewBtn").onclick=()=>setView($("#days").classList.contains("simple")?"photo":"simple");
+
 // filter
-$("#filter").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+$("#filter").onclick=e=>{const b=e.target.closest("button[data-f]");if(!b)return;
   document.querySelectorAll("#filter button").forEach(x=>x.classList.toggle("on",x===b));
   const f=b.dataset.f;document.querySelectorAll(".day").forEach(d=>d.style.display=(f==="all"||d.dataset.c===f)?"":"none");};
 
 // route chip → jump
 document.querySelectorAll(".stop").forEach((s,i)=>s.onclick=()=>{
-  const name=ROUTE[i][0].replace(" ✈️","").replace("🚆 ","");const hit=DAYS.find(x=>x.title.includes(name)||x.stay.n.includes(name)||x.items.some(t=>t[1].includes(name)));
-  if(hit){showSec("plan");const el=document.getElementById("day"+hit.d);el.classList.add("open");el.scrollIntoView({behavior:"smooth",block:"start"})}
+  const name=ROUTE[i][0].replace(" ✈️","").replace("🚆 ","");
+  const hit=ROUTE[i][3]?{d:ROUTE[i][3]}:DAYS.find(x=>x.title.includes(name)||x.stay.n.includes(name)||x.items.some(t=>t[1].includes(name)));
+  if(hit)goCard("day"+hit.d);
 });
 
 // bookings
@@ -765,27 +889,82 @@ $("#stays").innerHTML=STAYS.map(b=>`<div class="bk" id="bk-${b.id}"><div class="
 // todos
 const KEY="trip2027-todo";let done=store.get(KEY)||{};
 TODOS.forEach(g=>g.items.forEach(i=>{if(i[3]&&done[i[0]]===undefined)done[i[0]]=true})); // 이미 끝난 일은 처음부터 체크
+let todoView=store.get("trip2027-todoview")||"due";
+const mdOf=d=>`${+d.slice(5,7)}/${+d.slice(8)}`;
+function todoItem(i){
+  const u=DUE[i[0]],ck=done[i[0]],n=u?dayDiff(u,todayISO()):null;
+  const du=u&&!ck?`<span class="due ${n<=7?'soon':''}">${mdOf(u)}까지 · ${n<0?`${-n}일 지남`:n===0?'오늘':`${n}일 남음`}</span>`:'';
+  return `<label class="ci ${ck?'done':''}"><input type="checkbox" data-k="${i[0]}" ${ck?'checked':''}><span class="tx">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}${du}</span></label>`}
+const dueSorted=()=>TODOS.flatMap(g=>g.items).filter(i=>!done[i[0]]).sort((a,b)=>(DUE[a[0]]||"9").localeCompare(DUE[b[0]]||"9"));
 function renderTodos(){
-  let all=0,ck=0;
-  $("#todos").innerHTML=TODOS.map(g=>`<div class="cl"><h4>${g.g}</h4>${g.items.map(i=>{all++;if(done[i[0]])ck++;
-    return `<label class="ci ${done[i[0]]?'done':''}"><input type="checkbox" data-k="${i[0]}" ${done[i[0]]?'checked':''}><span class="tx">${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</span></label>`}).join("")}</div>`).join("");
+  const items=TODOS.flatMap(g=>g.items),all=items.length,ck=items.filter(i=>done[i[0]]).length;
+  const box=(t,a,hot)=>a.length?`<div class="cl ${hot?'hot':''}"><h4>${t}</h4>${a.map(todoItem).join("")}</div>`:"";
+  if(todoView==="due"){
+    const left=dueSorted(),n=i=>DUE[i[0]]?dayDiff(DUE[i[0]],todayISO()):999;
+    $("#todos").innerHTML=box("⏰ 7일 안에 할 일",left.filter(i=>n(i)<=7),1)+box("📅 그다음 2주",left.filter(i=>n(i)>7&&n(i)<=21))+box("🗓️ 이후",left.filter(i=>n(i)>21))+box("✅ 완료",items.filter(i=>done[i[0]]));
+  }else $("#todos").innerHTML=TODOS.map(g=>box(g.g,g.items)).join("");
+  document.querySelectorAll("#todoView button").forEach(b=>b.classList.toggle("on",b.dataset.t===todoView));
   $("#progBar").style.width=(all?ck/all*100:0)+"%";$("#progT").textContent=`${ck} / ${all} 완료`;
-  document.querySelectorAll("#todos input").forEach(c=>c.onchange=()=>{done[c.dataset.k]=c.checked;store.set(KEY,done);renderTodos()});
+  document.querySelectorAll("#todos input").forEach(c=>c.onchange=()=>{done[c.dataset.k]=c.checked;store.set(KEY,done);renderTodos();renderNow()});
 }
+$("#todoView").onclick=e=>{const b=e.target.closest("button");if(!b)return;todoView=b.dataset.t;store.set("trip2027-todoview",todoView);renderTodos()};
 renderTodos();
 
+// 짐 목록
+const packed=store.get("trip2027-pack")||{};
+$("#pack").innerHTML=PACK.map(g=>`<div class="rt"><h4>${g[0]}</h4>${g[1].map(t=>`<label class="ci"><input type="checkbox" data-p="${t}" ${packed[t]?'checked':''}><span class="tx">${t}</span></label>`).join("")}</div>`).join("");
+$("#pack").onchange=e=>{packed[e.target.dataset.p]=e.target.checked;store.set("trip2027-pack",packed)};
+
+// 예산
+const bud=store.get("trip2027-budget")||{};const SYM={KRW:"₩",EUR:"€",USD:"$"};
+$("#budget").innerHTML=`<div class="bk"><table class="bud">${BUDGET.map(g=>`<tr class="h"><td colspan="2">${g[0]}</td></tr>`+g[1].map(b=>`<tr><td>${b[0]}${b[1]?`<small>${b[1]}</small>`:''}</td><td>${SYM[b[2]]} ${b[3]!==null?b[3].toLocaleString():`<input type="number" inputmode="decimal" min="0" data-b="${b[4]}" value="${+bud[b[4]]||''}" aria-label="${b[0]} 금액" placeholder="입력">`}</td></tr>`).join("")).join("")}
+  <tr class="h"><td colspan="2">💱 환율 (직접 입력)</td></tr><tr><td>1유로</td><td>₩ <input type="number" inputmode="decimal" min="0" data-b="rEUR" value="${+bud.rEUR||''}" aria-label="유로 환율" placeholder="입력"></td></tr><tr><td>1달러</td><td>₩ <input type="number" inputmode="decimal" min="0" data-b="rUSD" value="${+bud.rUSD||''}" aria-label="달러 환율" placeholder="입력"></td></tr></table>
+  <div class="stay" id="budSum"></div><p class="note" style="margin:8px 0 0">※ 입력한 금액은 이 기기에만 저장되고 페이지에 공개되지 않습니다.</p></div>`;
+function budSum(){const t={KRW:0,EUR:0,USD:0};let miss=0;
+  BUDGET.forEach(g=>g[1].forEach(b=>{const v=b[3]!==null?b[3]:+bud[b[4]]||0;if(!v)miss++;t[b[2]]+=v}));
+  const e=+bud.rEUR,u=+bud.rUSD,f=n=>n.toLocaleString(undefined,{maximumFractionDigits:2});
+  $("#budSum").innerHTML=(e&&u?`<b>합계 약 ₩${Math.round(t.KRW+t.EUR*e+t.USD*u).toLocaleString()}</b>`:`<b>합계 ₩${f(t.KRW)} + €${f(t.EUR)} + $${f(t.USD)}</b><small>환율을 넣으면 원화로 합산</small>`)+(miss?`<small>· 금액 미입력 ${miss}건</small>`:"")}
+$("#budget").oninput=e=>{bud[e.target.dataset.b]=e.target.value;store.set("trip2027-budget",bud);budSum()};budSum();
+
+// 오늘 요약
+function renderNow(){
+  const t=todayISO(),el=$("#now"),x=DAYS.find(d=>d.date===t);
+  if(x){
+    const c=new Date(),hm=c.getHours()*60+c.getMinutes(),min=v=>{const m=/^(\d\d):(\d\d)/.exec(v);return m?m[1]*60+ +m[2]:null};
+    const T=x.items.filter(i=>min(i[0])!==null),nx=T.find(i=>min(i[0])>hm),cur=T.filter(i=>min(i[0])<=hm).pop();
+    const ends=cur&&/–(\d\d:\d\d)/.exec(cur[0]),on=cur&&(!ends||min(ends[1])>hm);
+    const box=(l,i)=>`<div class="nx"><small>${l} · ${i[0]}</small>${i[1]}</div>`;
+    const ok=x.stay.s==="ok",no=x.stay.s==="none",u=SUN[x.d-1];
+    const bk=BOOKINGS.find(b=>b.map&&x.stay.n.replace(/ \(.*/,"").includes(b.big));
+    const q=ok?(bk?bk.map:x.stay.n):u[2]+" hotel";
+    el.innerHTML=`<div class="now"><h3>📍 오늘 · DAY ${x.d} ${x.title}</h3>${on?box("지금",cur):""}${nx?box("다음",nx):on?"":'<div class="nx">오늘 일정이 끝났어요</div>'}
+      ${no?"":`<div>🛏️ <b>${x.stay.n}</b> <span class="badge ${BADGE[x.stay.s][0]}">${BADGE[x.stay.s][1]}</span></div>`}${sunLine(x)}
+      <div class="links"><a class="lk" data-now="day${x.d}">🗓️ 오늘 일정</a>${no?"":ok?`<a class="lk" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}" target="_blank" rel="noopener">🧭 숙소 길찾기</a>`:`<a class="lk" href="${gm(q)}" target="_blank" rel="noopener">🔎 근처 숙소 찾기</a>`}<a class="lk" data-now="sos">🆘 비상 연락처</a></div></div>`;
+  }else if(dayDiff(TRIP.start,t)>0){
+    const a=dueSorted().slice(0,3);
+    el.innerHTML=a.length?`<div class="now"><h3>⏰ 가장 급한 할 일</h3>${a.map(i=>`<div class="nx">${DUE[i[0]]?`<small>${mdOf(DUE[i[0]])}까지</small>`:""}${i[1]}</div>`).join("")}<div class="links"><a class="lk" data-now="todo">✅ 할 일 전체</a><a class="lk" data-now="sos">🆘 비상 연락처</a></div></div>`:"";
+  }else el.innerHTML="";
+}
+$("#now").onclick=e=>{const a=e.target.closest("[data-now]");if(!a)return;const k=a.dataset.now;k==="sos"?goBox("sos-box"):k==="todo"?showSec("todo"):goCard(k)};
+renderNow();setInterval(renderNow,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderNow()});
+
 // rules
-$("#rules").innerHTML=`<div class="trc" id="tr-box"><h3>🇫🇷 파리 교통·파업 정보</h3>
+const pbT=a=>`<table class="pb">${a.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>`;
+$("#rules").innerHTML=`<div class="sos" id="sos-box"><h3>🆘 비상 카드</h3>${SOS.map(x=>`<div class="r"><span><b>${x[0]}</b><small>${x[1]}</small></span><a href="tel:${x[2].replace(/-/g,"")}">${x[2]}</a></div>`).join("")}
+  <p style="font-size:13px;margin-top:8px"><b>카드 분실</b> 카드사 앱에서 바로 정지 → 해외 분실신고 전화<br><b>여권 분실·도난</b> 가까운 경찰서에서 신고서 발급 → 총영사관·대사관<br><b>차 고장·사고</b> 안전한 곳으로 이동 → 다친 사람이 있으면 112 → Record go</p>
+  <p class="note" style="margin:8px 0 0">※ 번호는 2026-12-22 검색 기준입니다. 출발 전에 공식 사이트와 렌터카 계약서로 다시 확인하세요. 보험사·카드사 번호는 휴대폰 연락처에 저장해 두세요 (공개 페이지라 여기에는 적지 않음).</p></div>
+<div class="trc" id="tr-box"><h3>🇫🇷 파리 교통·파업 정보</h3>
   <p style="font-size:13.5px">파리 구간(1/23~1/27)은 렌터카 없이 대중교통으로 다닙니다. 파업은 보통 미리 예고되고, RATP·SNCF는 보통 <b>전날 오후 5시쯤</b> 다음 날 운행 계획을 발표합니다(추정).</p>
   <div class="tip">👉 <b>출발 1~2주 전</b> 파업 예고 확인 · 파리에서는 <b>매일 전날 저녁</b> 다음 날 노선 확인 · 시위 현장은 피해서 이동</div>
   ${TRGROUPS.map(g=>`<h4>${g[0]}</h4><div class="trl">${g[1].map(k=>`<a href="${TR[k][2]}" target="_blank" rel="noopener">${TR[k][0]} ↗<small>${TR[k][1]}</small></a>`).join("")}</div>`).join("")}
   <h4>🅱️ 파업 때 대안 (Plan B)</h4>
-  <table class="pb">${PLANB.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>
+  ${pbT(PLANB)}
   <p class="note" style="margin:8px 0 0">※ Roissybus(공항 리무진)는 2026년 3월 운행 종료. 택시 정액 요금은 2026년 공식 고시 기준(공항 → 센강 북쪽 €56 / 남쪽 €65), 2027년 요금은 바뀔 수 있음.</p>
-</div>`+RULES.map(r=>`<div class="rule"><h3>${r.t}</h3>${r.p?`<p>${r.p}</p>`:''}${r.list?`<ul>${r.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}${r.fix?`<div class="fix">👉 ${r.fix}</div>`:''}</div>`).join("");
+</div><div class="trc" id="es-box"><h3>🇪🇸 스페인 철도(R2) 파업·지연 대안</h3><p style="font-size:13.5px">1/28 공항행과 2/7 시체스행만 기차에 의존합니다. 전날 저녁에 운행 공지를 확인하세요.</p><div class="links"><a class="lk" href="${TR.rodalies[2]}" target="_blank" rel="noopener">Rodalies 운행 공지 ↗</a></div>${pbT(PLANB_ES)}</div>`+RULES.map(r=>`<div class="rule"><h3>${r.t}</h3>${r.p?`<p>${r.p}</p>`:''}${r.list?`<ul>${r.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}${r.fix?`<div class="fix">👉 ${r.fix}</div>`:''}</div>`).join("");
 
 // routines + held
-$("#rules").insertAdjacentHTML("beforeend",`<details class="ac"><summary>🌿 전 일정 로컬 루틴</summary>${ROUTINES.map(x=>`<div class="rt"><h4>${x[0]}</h4><p><b>좋은 날</b> ${x[1]}</p><p><b>주의</b> ${x[2]}</p><p><span class="badge b-chk">확인 필요</span> ${x[3]}</p></div>`).join("")}</details>
+$("#rules").insertAdjacentHTML("beforeend",`<details class="ac"><summary>💬 식당·주유소 스페인어</summary>${PHRASES.map(x=>`<div class="rt"><b>${x[0]}</b><p lang="es">${x[1]}</p><p style="color:var(--sub)">${x[2]}</p></div>`).join("")}</details>
+<details class="ac"><summary>🌿 전 일정 로컬 루틴</summary>${ROUTINES.map(x=>`<div class="rt"><h4>${x[0]}</h4><p><b>좋은 날</b> ${x[1]}</p><p><b>주의</b> ${x[2]}</p><p><span class="badge b-chk">확인 필요</span> ${x[3]}</p></div>`).join("")}</details>
 <details class="ac"><summary>🗂️ 검토 후 제외·보류한 곳</summary>${HELD.map(x=>`<div class="rt"><h4>${x[0]} <span class="badge ${x[1]}">${x[2]}</span></h4><p>${x[3]}</p>${x[4]?`<p><span class="badge b-chk">확인 필요</span> ${x[4]}</p>`:''}</div>`).join("")}<div class="rt"><h4>👟 대신 걸을 곳</h4><p>론다 Camino de los Molinos (2/1) · 카보 데 가타 Playa de los Genoveses (2/4)</p></div></details>`);
 
 // photo counter
@@ -797,7 +976,7 @@ $("#rules").insertAdjacentHTML("beforeend",`<details class="cr"><summary>📷 �
   Object.values(PHOTOS).map(p=>`${p[1]} — ${p[2]}, <a href="${p[4]}" target="_blank" rel="noopener">${p[3]}</a>`).join("<br>")}<br>※ Flickr 사진은 크기를 줄이거나 가장자리를 잘라 사용</div></details>`);
 
 // offline (PWA)
-const BUILD="2026-12-22 v3.4 (일정 점검·주말 숙소 권고·사진 추가)";
+const BUILD="2026-12-22 v3.5 (오늘 요약·비상 카드·예산·일몰 시각 추가)";
 function netState(){$("#offl").classList.toggle("on",!navigator.onLine)}
 addEventListener("online",netState);addEventListener("offline",netState);netState();
 if(navigator.onLine)store.set("trip2027-saved",new Date().toISOString());
@@ -809,7 +988,7 @@ if("serviceWorker" in navigator&&location.protocol!=="file:"){
 }
 
 // nav
-function showSec(s,noTop){document.querySelectorAll(".sec").forEach(x=>x.classList.toggle("on",x.id==="s-"+s));
+function showSec(s,noTop){document.body.classList.toggle("sub",s!=="plan");document.querySelectorAll(".sec").forEach(x=>x.classList.toggle("on",x.id==="s-"+s));
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));
   if(s==="map"){initMap();if(!noTop){window.scrollTo({top:$("#s-map").getBoundingClientRect().top+window.scrollY-8,behavior:"smooth"});return}}
   if(!noTop)window.scrollTo({top:0,behavior:"smooth"})}
