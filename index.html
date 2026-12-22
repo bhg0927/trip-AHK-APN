@@ -306,7 +306,7 @@ nav button.on .ic{filter:none;opacity:1}
   </section>
 
   <div class="foot" id="savedAt"></div>
-  <div class="foot">v3.3 (2026-12-22 · 일정 점검·주말 숙소 권고) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
+  <div class="foot">v3.4 (2026-12-22 · 일정 점검·주말 숙소 권고·사진 추가) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
 </main>
 
 <nav id="nav">
@@ -330,7 +330,7 @@ const DAYS = [
   items:[["16:50","샤를드골(CDG) T1 도착 · 입국 수속"],["18:30","RER B → 14구 숙소 체크인"],["20:00","메트로 6호선 → 비르하켐 다리 & 샤요 궁 에펠탑 야경, 저녁 식사"]],
   stay:{n:"캉파닐 프라임 파리 14 메인 몽파르나스",s:"ok"},
   maps:["Campanile Prime Paris 14 Maine Montparnasse","Pont de Bir-Hakeim"]},
- {tr:["ratp","idfm"],d:2,ph:"notre",date:"2027-01-24",c:"fr",title:"방브 벼룩시장 & 시테섬·생제르맹",
+ {tr:["ratp","idfm"],d:2,ph:"notre,luxembourg",date:"2027-01-24",c:"fr",title:"방브 벼룩시장 & 시테섬·생제르맹",
   items:[["08:30–11:00","방브 벼룩시장 (숙소에서 13호선 10분)"],["11:30–14:30","시테섬 · 노트르담 대성당 외관 · 퐁네프 산책 & 점심"],["15:00–18:00","뤽상부르 공원 · 생제르맹데프레 테라스 카페"]],
   stay:{n:"캉파닐 프라임 파리 14 메인 몽파르나스",s:"ok"},
   maps:["Marché aux Puces de Vanves","Jardin du Luxembourg"]},
@@ -338,7 +338,7 @@ const DAYS = [
   items:[["09:30–14:00","몽파르나스역 Transilien N선 → Versailles Chantiers (20분). 정원·대운하 산책 (궁전 내부 제외)"],["15:00~","파리 복귀, 몽파르나스 로컬 거리 & 휴식"]],
   stay:{n:"캉파닐 프라임 파리 14 메인 몽파르나스",s:"ok"},
   maps:["Grand Canal Versailles"]},
- {tr:["ratp","idfm"],d:4,ph:"louvre",date:"2027-01-26",c:"fr",title:"팔레 루아얄 → 샹젤리제 & 리옹역 이동",
+ {tr:["ratp","idfm"],d:4,ph:"louvre,buren,arc",date:"2027-01-26",c:"fr",title:"팔레 루아얄 → 샹젤리제 & 리옹역 이동",
   items:[["10:00–12:00","팔레 루아얄 정원 → 루브르 나폴레옹 광장(유리 피라미드) 사진"],["12:00–14:00","튈르리 정원 휴식 & 점심"],["14:00–17:00","콩코드 광장 → 샹젤리제 → 개선문 야경"],["18:00","14구 숙소 짐 찾기 → 12구 호텔 르 209 파리 베르시로 이동·체크인 (리옹역 도보권)"]],
   stay:{n:"호텔 르 209 파리 베르시 (209 rue de Charenton)",s:"ok"},
   maps:["Hotel Le 209 Paris Bercy","Palais Royal Garden"]},
@@ -352,7 +352,7 @@ const DAYS = [
   wk:["공휴일 전날 밤 · 사전 예약 검토","다음 날 1/29(금)이 사라고사 지역 공휴일(산 발레로)이라 연휴 숙박 수요가 몰릴 수 있어요. 무료 취소 되는 숙소를 미리 잡아 두는 것을 권장합니다."],
   warn:"일정이 빠듯함: 첫 운전이 해 진 뒤 고속도로 구간이 됩니다. 수령 지연까지 생각하면 여유가 거의 없습니다.",
   maps:["Sagrada Familia","Basílica del Pilar Zaragoza"]},
- {d:7,ph:"toledo",date:"2027-01-29",c:"car",title:"마드리드 3시간 맛보기 → 중세 수도 톨레도",km:"315km + 75km",
+ {d:7,ph:"granvia,toledo",date:"2027-01-29",c:"car",title:"마드리드 3시간 맛보기 → 중세 수도 톨레도",km:"315km + 75km",
   rt:["bar"],items:[["07:45–08:30","동네 바에서 아침 (커피·토스타다) · 공휴일 영업 여부 <span class='badge b-chk'>확인 필요</span>"],["08:30–11:30","사라고사 → 마드리드 운전 (약 3시간)"],["11:30–14:30","스페인 광장 지하주차장 → 그란비아 산책 → 엘 코르테 인글레스(Callao) 9층 전망 → 산 미겔 시장 타파스"],["14:30–15:30","톨레도로 운전 (약 1시간)"],["16:00–18:00","알카사르 · 중세 골목 산책"],["18:15~","파라도르 · 미라도르 델 바예(Mirador del Valle) 전망대 일몰·야경"]],
   stay:{n:"톨레도 외곽 (강 건너편, 무료 주차 가능)",s:"flex"},
   wk:["금요일 밤 · 사전 예약 검토","주말이 끼어 있어 당일에는 빈방이 적거나 비쌀 수 있어요. 무료 취소 되는 숙소로 사전 예약을 검토하세요."],
@@ -368,7 +368,7 @@ const DAYS = [
   rt:["bar","paseo"],stay:{n:"세비야 (2박째)",s:"flex"},
   wk:["주말 연박 · 사전 예약 검토","1/30(토)과 같은 숙소로 이어서 묵도록 2박을 한 번에 미리 예약하는 것을 검토하세요."],
   maps:["Barrio Santa Cruz Sevilla","Catedral de Sevilla"]},
- {d:10,ph:"setenil,ronda",date:"2027-02-01",c:"car",title:"바위 마을 세테닐 → 절벽 도시 론다",km:"115km + 20km",
+ {d:10,ph:"setenil,ronda,zahara",date:"2027-02-01",c:"car",title:"바위 마을 세테닐 → 절벽 도시 론다",km:"115km + 20km",
   items:[["10:00–12:00","세테닐 데 라스 보데가스로 이동 (1.5시간)"],["12:00–14:00","암벽 아래 마을 골목 & 점심"],["14:30–15:00","론다로 이동 (25분)"],["15:30~","구시가지 · 누에보 다리 절벽 전망대 · 야경"]],
   rt:["menu","bar"],stay:{n:"론다",s:"flex"},
   ab:{t:"세테닐·론다 하루 보내는 방법",a:["A안 · 기본","<ul><li>세비야 → 세테닐 → 론다, 위 일정 그대로</li><li>누에보 다리 아래 산책로(Camino de los Molinos)에서 일몰(약 18:45) 집중</li></ul>"],
@@ -379,26 +379,26 @@ const DAYS = [
   rt:["menu","bar"],stay:{n:"Barceló Granada Congress (1박째 · 2박 연박)",s:"ok"},
   sub:"<b>🍢 그라나다 타파스 바</b> <span class='badge b-chk'>확인 필요</span><ul><li>El Fogón de Galicia: 화·수 모두 휴무로 알려짐</li><li>La Sitarilla: 화 13:00~17:00만, 수 휴무로 알려짐</li><li>Los Diamantes: 유명 맛집(참고용) · 대기가 잦음</li></ul>",
   maps:["Frigiliana","Balcón de Europa Nerja","Mirador de San Nicolás"]},
- {d:12,ph:"alhambra",date:"2027-02-03",c:"car",title:"알함브라 궁전 & 그라나다 여유 휴식",km:"운전 없음 (연박)",
+ {d:12,ph:"alhambra,generalife",date:"2027-02-03",c:"car",title:"알함브라 궁전 & 그라나다 여유 휴식",km:"운전 없음 (연박)",
   items:[["08:00","호텔 → 알함브라 택시 이동 (약 3km · 10분 내외, 추정)"],["08:30–10:00","알함브라 입장 (✅ 예매 완료) · 알카사바 → 파르탈 정원 (여권 원본 지참)"],["10:00–11:00","나스르 궁전 (⚠️ 10:00 입장 시간 변경 불가 · 늦으면 입장 불가)"],["11:00–12:00","카를로스 5세 궁전 → 헤네랄리페"],["12:30–14:00","그라나다 점심"],["14:00~","숙소 휴식 → 시내 · 알바이신 골목 여유 산책 (장거리 이동 없음)"]],
   rt:["menu","paseo"],stay:{n:"Barceló Granada Congress (2박째 · 체크아웃 2/4 12:00)",s:"ok"},
   ab:{t:"산 아구스틴 시장(Mercado de San Agustín) 언제 갈까",a:["A안 · 2/3 점심","<ul><li>알함브라를 마치고 내리막으로 내려와 점심 겸 타파스</li><li>따로 움직이지 않아 체력을 아낌 · 생선·정육 좌판은 정리 중일 수 있음</li></ul>"],
    b:["B안 · 2/4 아침","<ul><li>2/4 09:00~10:00 방문 → 10:30 그라나다 출발</li><li>장이 활기 있는 시간이지만 출발이 1시간 늦어져 카보 데 가타 도착이 13시 이후</li></ul>"],n:"수·목 여닫는 시간과 시장 안 타파스 바 영업 시간 <span class='badge b-chk'>확인 필요</span>"},
   maps:["Alhambra Granada","Albaicín Granada"]},
- {d:13,ph:"sirenas,cabofaro",date:"2027-02-04",c:"car",title:"화산 해안 카보 데 가타 → 어촌 산 호세",km:"약 185km + 30km",
+ {d:13,ph:"sirenas,cabofaro,genoveses",date:"2027-02-04",c:"car",title:"화산 해안 카보 데 가타 → 어촌 산 호세",km:"약 185km + 30km",
   items:[["09:30–12:00","그라나다 → 카보 데 가타 운전 (약 2시간 30분)"],["12:00–15:30","카보 데 가타-니하르 자연공원 · 등대 & 세이렌 암초(Arrecife de las Sirenas) 전망 · 점심"],["15:30–16:30","산 호세로 이동 (약 45분) · 체크인"],["17:30~","해변 노을 산책 → 알메리아식 타파스·해산물 저녁"]],
   rt:["menu","bar","paseo"],stay:{n:"산 호세 (카보 데 가타)",s:"flex"},
   ab:{t:"산 호세 도착 후",a:["A안 · 휴식","<ul><li>체크인하고 쉬다가 마을 해변 노을 산책</li></ul>"],b:["B안 · 헤노베세스 해변","<ul><li>Playa de los Genoveses 모래 해변 산책 (일몰 약 18:35 전에 돌아오기)</li><li>진입로 상태·차량 통행 <span class='badge b-chk'>확인 필요</span></li></ul>"]},
   sub:"<b>🍽️ 산 호세 저녁 식당</b><ul><li>Casa Miguel: <b>1/7~2/25 겨울 휴무</b>라 이용 불가 (공식 사이트, 2026-12-22 확인)</li><li>대안: Taberna su_ka · 참고: La Gallineta <span class='badge b-chk'>확인 필요</span></li></ul>",
   warn:"겨울 비수기라 산 호세는 한산하고 쉬는 식당·숙소가 많을 수 있어요(추정). 전날 숙소 예약 때 영업 중인 저녁 식당도 함께 확인하세요. 등대~산 호세 해안 비포장길은 차량 통행이 제한될 수 있어 내륙 도로로 돌아갑니다.",
   maps:["Faro de Cabo de Gata","Arrecife de las Sirenas","San José Almería"]},
- {d:14,ph:"altea,altea2",date:"2027-02-05",c:"car",title:"항구 도시 카르타헤나 → 하얀 예술가 마을 알테아",km:"약 185km + 175km",
+ {d:14,ph:"cartagena,altea,altea2",date:"2027-02-05",c:"car",title:"항구 도시 카르타헤나 → 하얀 예술가 마을 알테아",km:"약 185km + 175km",
   items:[["09:00–11:30","산 호세 → 카르타헤나 운전 (약 2시간 30분)"],["11:30–14:00","Calle Mayor 아르누보 거리 산책 · 마리네라(Marinera) 타파스 & 아시아티코(Café Asiático) 점심"],["14:00–16:15","알테아로 운전 (약 2시간 5분)"],["16:30~","언덕 아래 공영 주차 → 구시가지(Casco Antiguo) 골목 · 파란 돔 성당 노을·야경"]],
   rt:["menu","paseo"],stay:{n:"알테아",s:"flex"},
   wk:["금요일 밤 · 사전 예약 검토","주말이 끼어 있어 주차 되는 숙소가 먼저 찰 수 있어요. 무료 취소 되는 숙소로 사전 예약을 검토하세요."],
   sub:"<b>🧺 선택: 카르타헤나 산타 플로렌티나 시장</b> (Mercado Santa Florentina) <span class='badge b-chk'>확인 필요</span><ul><li>점심 전에 시장 구경을 더하는 B안 · 영업 시간 확인 후 결정</li></ul>",
   maps:["Calle Mayor Cartagena","Iglesia de Nuestra Señora del Consuelo Altea"]},
- {d:15,ph:"denia",date:"2027-02-06",c:"car",title:"하비아 해안 → 데니아 시장 아점 → 바다 성채 페니스코라",km:"약 40km + 10km + 260km",
+ {d:15,ph:"nao,denia,peniscola",date:"2027-02-06",c:"car",title:"하비아 해안 → 데니아 시장 아점 → 바다 성채 페니스코라",km:"약 40km + 10km + 260km",
   items:[["09:00–10:00","알테아 → 하비아(Xàbia) 해안 절벽 드라이브 (약 45분)"],["10:00–10:45","데니아로 이동 (약 20분)"],["10:45–12:45","데니아 실내 시장(Mercat Municipal) 붉은 새우(Gamba Roja)·해산물 타파스 아점 (⚠️ 15:00 마감 · 일부 안내는 14:00 · 11:30 전 도착 권장)"],["13:00–16:00","AP-7 북상 → 페니스코라 (약 3시간)"],["16:00~","바다 위 성채 · 구시가지 성벽 산책 · 지중해 노을"]],
   rt:["paseo"],stay:{n:"페니스코라",s:"flex"},
   wk:["토요일 밤 · 사전 예약 검토","주말이고 겨울 비수기라 문 연 숙소 자체가 적을 수 있어요(추정). 무료 취소 되는 숙소로 사전 예약을 검토하세요."],
@@ -408,7 +408,7 @@ const DAYS = [
   stay:{n:"Hotel Comarruga Platja (코마루가 / 엘 벤드렐)",s:"ok"},
   warn:"시체스 시내는 카니발 기간 차량 통제 · 주차 불가. 반드시 기차로 이동하세요. 퍼레이드 19:30 시작은 2026년 기준 추정이며, 2027 공식 프로그램이 나오면 다시 확인하세요.",
   maps:["Hotel Comarruga Platja","Estació de Sant Vicenç de Calders","Cap de la Vila Sitges"]},
- {d:17,date:"2027-02-08",c:"fly",title:"주유 → 렌터카 반납 → 귀국",
+ {d:17,ph:"comaruga",date:"2027-02-08",c:"fly",title:"주유 → 렌터카 반납 → 귀국",
   items:[["10:00–12:00","코마루가 해변 아침 산책 · 체크아웃(12:00까지)"],["12:00–14:00","공항 방향 이동 (약 60km · 45분 추정) · 점심"],["14:30–15:30","공항 10km 이내 주유소에서 가득 주유 (종이 영수증 꼭 챙기기!)"],["16:00","BCN T1/T2 주차장 Record go 반납"],["17:00–20:30","T2 출국 수속 · 면세점"],["20:30","티웨이 TW408 바르셀로나 출발 ✈️ → 2/9(화) 16:50 인천 도착"]],
   stay:{n:"기내",s:"none"},
   maps:["Barcelona Airport Terminal 2"]}
@@ -435,6 +435,17 @@ const PHOTOS = {
  alhambra:[W+"d/de/Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg/960px-Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg","알함브라 궁전","Jebulon","CC0",C+"52005558"],
  calcotada:[W+"e/ed/Cal%C3%A7otada_a_Valls_%28Catalonia%29.jpg/960px-Cal%C3%A7otada_a_Valls_%28Catalonia%29.jpg","칼솟타다 (발스)","flydime","CC BY-SA 2.0",C+"9562182"],
  sitges:[W+"2/23/Carrosses_del_Carnaval_de_Sitges_2022_01.jpg/960px-Carrosses_del_Carnaval_de_Sitges_2022_01.jpg","시체스 카니발 퍼레이드 차량","Pitxiquin","CC BY-SA 4.0",C+"115711008"],
+ luxembourg:[W+"4/47/LuxembourgMontparnasse_2.jpg/960px-LuxembourgMontparnasse_2.jpg","뤽상부르 공원","Kirua","Public domain",C+"19149794"],
+ buren:[W+"c/cd/Palais_Royal_et_les_Colonnes_de_Buren.jpg/960px-Palais_Royal_et_les_Colonnes_de_Buren.jpg","팔레 루아얄 뷔랑의 기둥","ros k @ getfunky_paris","CC BY 2.0",C+"17720680"],
+ arc:[W+"f/f7/Arc_Triomphe_at_night%2C_21_October_2007.jpg/960px-Arc_Triomphe_at_night%2C_21_October_2007.jpg","개선문 야경","Benh LIEU SONG","CC BY-SA 3.0",C+"42407260"],
+ granvia:[W+"9/92/Gran_V%C3%ADa_%28Madrid%29_1.jpg/960px-Gran_V%C3%ADa_%28Madrid%29_1.jpg","마드리드 그란비아","Felipe Gabaldón","CC BY 2.0",C+"10423666"],
+ zahara:[U+"d/d1/Andaluc%C3%ADa_Zahara_de_la_Sierra1_tango7174.jpg","사하라 데 라 시에라 (B안)","Tango7174","CC BY-SA 4.0",C+"41584364"],
+ generalife:[W+"d/d0/Generalife_Palace%2C_Alhambra%2C_Granada%2C_Spain.jpg/960px-Generalife_Palace%2C_Alhambra%2C_Granada%2C_Spain.jpg","알함브라 헤네랄리페","Charles J. Sharp","CC BY-SA 4.0",C+"191909305"],
+ genoveses:[W+"f/f3/Playa_de_los_Genoveses.JPG/960px-Playa_de_los_Genoveses.JPG","헤노베세스 해변 (B안)","César J. Pollo","CC BY-SA 4.0",C+"40360982"],
+ cartagena:[W+"0/08/Panoramica_de_Cartagena_desde_el_Castillo_de_San_Juli%C3%A1n_%2827126393499%29_%28cropped%29.jpg/960px-Panoramica_de_Cartagena_desde_el_Castillo_de_San_Juli%C3%A1n_%2827126393499%29_%28cropped%29.jpg","카르타헤나 전경","Juan Sáez from Cartagena, España","CC BY-SA 2.0",C+"77215497"],
+ nao:[W+"b/b9/Cabo_de_la_Nao_-_52471880126.jpg/960px-Cabo_de_la_Nao_-_52471880126.jpg","하비아 나오곶 해안","Werner Wilmes","CC BY 2.0",C+"124923868"],
+ peniscola:[W+"3/30/Castillo_de_Pe%C3%B1%C3%ADscola_desde_el_mar.jpg/960px-Castillo_de_Pe%C3%B1%C3%ADscola_desde_el_mar.jpg","페니스코라 성","Millars","CC BY-SA 3.0 es",C+"16742594"],
+ comaruga:[W+"c/c7/Playadecomarruga.JPG/960px-Playadecomarruga.JPG","코마루가 해변","Senancio","CC BY-SA 4.0",C+"46420244"],
 /* Flickr CC 사진 (Openverse로 검색 · 저장소에 960px로 줄여 보관) */
  sirenas:["photos/sirenas.jpg","세이렌 암초 (카보 데 가타)","Alicia Camacho Adarve","CC BY-SA 2.0","https://www.flickr.com/photos/189183461@N04/51544817026"],
  cabofaro:["photos/cabofaro.jpg","카보 데 가타 등대","Gabriel Villena","CC BY 2.0","https://www.flickr.com/photos/9902638@N06/2570269878"],
@@ -786,7 +797,7 @@ $("#rules").insertAdjacentHTML("beforeend",`<details class="cr"><summary>📷 �
   Object.values(PHOTOS).map(p=>`${p[1]} — ${p[2]}, <a href="${p[4]}" target="_blank" rel="noopener">${p[3]}</a>`).join("<br>")}<br>※ Flickr 사진은 크기를 줄이거나 가장자리를 잘라 사용</div></details>`);
 
 // offline (PWA)
-const BUILD="2026-12-22 v3.3 (일정 점검·주말 숙소 권고)";
+const BUILD="2026-12-22 v3.4 (일정 점검·주말 숙소 권고·사진 추가)";
 function netState(){$("#offl").classList.toggle("on",!navigator.onLine)}
 addEventListener("online",netState);addEventListener("offline",netState);netState();
 if(navigator.onLine)store.set("trip2027-saved",new Date().toISOString());
