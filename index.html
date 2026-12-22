@@ -17,12 +17,12 @@
   --bg:#f6f1e8; --card:#fffdf9; --ink:#1f2a44; --sub:#6b6457; --line:#e6ddcc;
   --terra:#c4562f; --navy:#1f2a44; --olive:#5f7a3a; --gold:#c89b2e; --sky:#3b6ea5;
   --ok:#3f7d4e; --okbg:#e5f1e6; --pre:#b4471f; --prebg:#fbe6dc; --flex:#8a6d1f; --flexbg:#f6edd2;
-  --warnbg:#fff3d6; --warnline:#e7c46a;
+  --warnbg:#fff3d6; --warnline:#e7c46a; --free:#1c6f73; --freebg:#dcf0ef; --hold:#51647c; --holdbg:#e3e9f0;
   --r:16px;
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#14171f;--card:#1d212c;--ink:#ece6da;--sub:#a59d8e;--line:#2d3240;
-  --okbg:#1f3326;--prebg:#3a2219;--flexbg:#332b16;--warnbg:#332b16;--warnline:#7a6328;--navy:#0f1420}
+  --okbg:#1f3326;--prebg:#3a2219;--flexbg:#332b16;--warnbg:#332b16;--warnline:#7a6328;--free:#6cc3c4;--freebg:#17322f;--hold:#a3b5cc;--holdbg:#263040;--navy:#0f1420}
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -72,6 +72,22 @@ h2{font-size:17px;font-weight:800;margin:16px 0 10px;letter-spacing:-.01em}
 .b-pre{background:var(--prebg);color:var(--pre)}
 .b-flex{background:var(--flexbg);color:var(--flex)}
 .b-none{background:var(--line);color:var(--sub)}
+.b-chk{background:var(--warnbg);color:var(--flex)}
+.b-free{background:var(--freebg);color:var(--free)}
+.b-hold{background:var(--holdbg);color:var(--hold)}
+.b-rt{background:var(--bg);color:var(--sub);border:1px solid var(--line)}
+.sub2{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+.sub2 ul{padding-left:18px;margin-top:4px}.sub2 li{margin-top:3px}
+.ab{display:flex;gap:6px;margin:8px 0}
+.ab button{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 6px;font-size:12.5px;font-weight:700;font-family:inherit}
+.ab button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.abp{display:none}.abp.on{display:block}
+.wk{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--prebg);color:var(--ink);font-size:13px}
+.wk b{display:block;color:var(--pre)}
+details.ac{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+details.ac summary{font-size:14.5px;font-weight:800;cursor:pointer}
+.rt{border-top:1px solid var(--line);padding:10px 0;font-size:13px;overflow-wrap:anywhere}
+.rt:first-of-type{margin-top:8px}.rt h4{font-size:13.5px;margin-bottom:3px}.rt p{margin-top:3px}
 
 /* filter */
 .filter{display:flex;gap:6px;margin-bottom:10px}
@@ -290,7 +306,7 @@ nav button.on .ic{filter:none;opacity:1}
   </section>
 
   <div class="foot" id="savedAt"></div>
-  <div class="foot">v3.2 (2026-12-20 · 그라나다 숙소 확정) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
+  <div class="foot">v3.3 (2026-12-22 · 일정 점검·주말 숙소 권고) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
 </main>
 
 <nav id="nav">
@@ -323,57 +339,72 @@ const DAYS = [
   stay:{n:"캉파닐 프라임 파리 14 메인 몽파르나스",s:"ok"},
   maps:["Grand Canal Versailles"]},
  {tr:["ratp","idfm"],d:4,ph:"louvre",date:"2027-01-26",c:"fr",title:"팔레 루아얄 → 샹젤리제 & 리옹역 이동",
-  items:[["10:00–12:00","팔레 루아얄 정원 → 루브르 나폴레옹 광장(유리 피라미드) 사진"],["12:00–14:00","튈르리 정원 휴식 & 점심"],["14:00–17:00","콩코드 광장 → 샹젤리제 → 개선문 야경"],["18:00","14구 숙소 짐 찾기 → 리옹역 앞 호텔로 이동·체크인"]],
+  items:[["10:00–12:00","팔레 루아얄 정원 → 루브르 나폴레옹 광장(유리 피라미드) 사진"],["12:00–14:00","튈르리 정원 휴식 & 점심"],["14:00–17:00","콩코드 광장 → 샹젤리제 → 개선문 야경"],["18:00","14구 숙소 짐 찾기 → 12구 호텔 르 209 파리 베르시로 이동·체크인 (리옹역 도보권)"]],
   stay:{n:"호텔 르 209 파리 베르시 (209 rue de Charenton)",s:"ok"},
   maps:["Hotel Le 209 Paris Bercy","Palais Royal Garden"]},
  {tr:["tgv","ratp"],d:5,ph:"gothic",date:"2027-01-27",c:"es",title:"TGV로 바르셀로나 · 보케리아 & 고딕 지구",
-  items:[["06:25","파리 리옹역 도착 · 탑승 준비"],["06:56–13:49","TGV INOUI 9711 직통 → 바르셀로나 산츠역"],["14:00","호스탈 산스 체크인 · 짐 보관"],["15:00–19:30","타파스 & 클라라 늦은 점심 → 보케리아 시장 → 고딕·엘 본 골목"]],
+  items:[["05:45","호텔 르 209 체크아웃 → 리옹역으로 이동"],["06:25","파리 리옹역 도착 · 탑승 준비"],["06:56–13:49","TGV INOUI 9711 직통 → 바르셀로나 산츠역"],["14:00","호스탈 산스 체크인 · 짐 보관"],["15:00–19:30","타파스 & 클라라 늦은 점심 → 보케리아 시장 → 고딕·엘 본 골목"]],
   stay:{n:"호스탈 산스 (Antoni de Capmany, 82)",s:"ok"},
   maps:["Hostal Sans Barcelona","Mercat de la Boqueria"]},
  {d:6,ph:"sagrada,pilar",date:"2027-01-28",c:"car",title:"사그라다 파밀리아 → 렌터카 수령 → 사라고사",km:"305km · 약 3시간",
-  items:[["09:30–11:30","사그라다 파밀리아 내부 관람 (✅ 예매 완료 · 09:30 입장 · C/ Marina 입구 · 여권 지참) · 가우디 광장 연못 반영 포토존"],["11:30–14:00","산책 & 점심 · 숙소 짐 찾기"],["14:30–15:00","산츠역 R2 Nord → 공항 (19분)"],["16:00","Record go 렌터카 수령 (BCN T1/T2 Just Go Box)"],["16:30–19:30","사라고사로 운전 · 모네그로스 사막(Desierto de los Monegros) 노을 드라이브"],["19:30~","필라르 대성당 야경 · 엘 투보 골목 타파스"]],
+  items:[["08:40–09:00","호스탈 산스 미리 체크아웃 + 짐 맡기기 (체크아웃 11:00이 관람 시간과 겹침 · 보관 가능 여부 <span class='badge b-chk'>확인 필요</span>)"],["09:30–11:30","사그라다 파밀리아 내부 관람 (✅ 예매 완료 · 09:30 입장 · C/ Marina 입구 · 여권 지참 · 📱 공식 앱 필수) · 가우디 광장 연못 반영 포토존"],["11:30–14:00","산책 & 점심 · 숙소 짐 찾기"],["14:30–15:00","산츠역 R2 Nord → 공항 (19분)"],["16:00","Record go 렌터카 수령 (BCN T1/T2 Just Go Box)"],["16:30–19:30","사라고사로 운전 · 모네그로스 사막(Desierto de los Monegros) 노을 드라이브"],["19:30~","필라르 대성당 야경 · 엘 투보(El Tubo) 골목 타파스 (바별 영업 시간 <span class='badge b-chk'>확인 필요</span>)"]],
   stay:{n:"사라고사 시외",s:"flex"},
+  wk:["공휴일 전날 밤 · 사전 예약 검토","다음 날 1/29(금)이 사라고사 지역 공휴일(산 발레로)이라 연휴 숙박 수요가 몰릴 수 있어요. 무료 취소 되는 숙소를 미리 잡아 두는 것을 권장합니다."],
   warn:"일정이 빠듯함: 첫 운전이 해 진 뒤 고속도로 구간이 됩니다. 수령 지연까지 생각하면 여유가 거의 없습니다.",
   maps:["Sagrada Familia","Basílica del Pilar Zaragoza"]},
  {d:7,ph:"toledo",date:"2027-01-29",c:"car",title:"마드리드 3시간 맛보기 → 중세 수도 톨레도",km:"315km + 75km",
-  items:[["08:30–11:30","사라고사 → 마드리드 운전 (약 3시간)"],["11:30–14:30","스페인 광장 지하주차장 → 그란비아 산책 → 엘 코르테 인글레스(Callao) 9층 전망 → 산 미겔 시장 타파스"],["14:30–15:30","톨레도로 운전 (약 1시간)"],["16:00–18:00","알카사르 · 중세 골목 산책"],["18:15~","파라도르 · 미라도르 델 바예(Mirador del Valle) 전망대 일몰·야경"]],
+  rt:["bar"],items:[["07:45–08:30","동네 바에서 아침 (커피·토스타다) · 공휴일 영업 여부 <span class='badge b-chk'>확인 필요</span>"],["08:30–11:30","사라고사 → 마드리드 운전 (약 3시간)"],["11:30–14:30","스페인 광장 지하주차장 → 그란비아 산책 → 엘 코르테 인글레스(Callao) 9층 전망 → 산 미겔 시장 타파스"],["14:30–15:30","톨레도로 운전 (약 1시간)"],["16:00–18:00","알카사르 · 중세 골목 산책"],["18:15~","파라도르 · 미라도르 델 바예(Mirador del Valle) 전망대 일몰·야경"]],
   stay:{n:"톨레도 외곽 (강 건너편, 무료 주차 가능)",s:"flex"},
+  wk:["금요일 밤 · 사전 예약 검토","주말이 끼어 있어 당일에는 빈방이 적거나 비쌀 수 있어요. 무료 취소 되는 숙소로 사전 예약을 검토하세요."],
+  sub:"<b>🧺 선택: 사라고사 중앙시장 (Mercado Central)</b> <span class='badge b-chk'>확인 필요</span><ul><li>1/29는 사라고사 지역 공휴일(산 발레로)이라 시장이 쉴 수 있어요. 문 여는 것을 확인했을 때만 들르세요.</li><li>10:00에 출발하면 운전만 약 3시간 36분이라 마드리드 도착이 13:30을 넘고 톨레도 일몰(약 18:30)이 빠듯해집니다. 08:30 출발이 기본입니다.</li></ul>",
   maps:["Parking Plaza de España Madrid","Mercado de San Miguel","Mirador del Parador Toledo"]},
  {d:8,ph:"consuegra,plaza",date:"2027-01-30",c:"car",title:"콘수에그라 풍차 → 세비야",km:"65km + 415km",
   items:[["10:00–11:30","콘수에그라로 이동 (45분)"],["11:30–13:00","하얀 풍차 언덕 · 라만차 평원 전망"],["13:00–17:00","세비야로 운전 (약 3시간 50분)"],["17:30~","스페인 광장 노을 · 타파스 저녁"]],
-  stay:{n:"세비야 시외 / 주차 쉬운 숙소 (1박째)",s:"flex"},
+  rt:["bar","paseo"],stay:{n:"세비야 시외 / 주차 쉬운 숙소 (1박째)",s:"flex"},
+  wk:["토요일 밤 · 사전 예약 검토","토·일 2박이라 주말 수요가 몰릴 수 있어요. 무료 취소 되는 숙소로 사전 예약을 검토하세요."],
   maps:["Molinos de Consuegra","Plaza de España Sevilla"]},
  {d:9,ph:"sevcath",date:"2027-01-31",c:"car",title:"세비야 골목 & 플라멩코",
   items:[["10:00–17:00","산타크루즈 지구 · 대성당 외관 · 과달키비르 강변"],["18:00~","플라멩코 공연 · 안달루시아 음식"]],
-  stay:{n:"세비야 (2박째)",s:"flex"},
+  rt:["bar","paseo"],stay:{n:"세비야 (2박째)",s:"flex"},
+  wk:["주말 연박 · 사전 예약 검토","1/30(토)과 같은 숙소로 이어서 묵도록 2박을 한 번에 미리 예약하는 것을 검토하세요."],
   maps:["Barrio Santa Cruz Sevilla","Catedral de Sevilla"]},
  {d:10,ph:"setenil,ronda",date:"2027-02-01",c:"car",title:"바위 마을 세테닐 → 절벽 도시 론다",km:"115km + 20km",
   items:[["10:00–12:00","세테닐 데 라스 보데가스로 이동 (1.5시간)"],["12:00–14:00","암벽 아래 마을 골목 & 점심"],["14:30–15:00","론다로 이동 (25분)"],["15:30~","구시가지 · 누에보 다리 절벽 전망대 · 야경"]],
-  stay:{n:"론다",s:"flex"},
+  rt:["menu","bar"],stay:{n:"론다",s:"flex"},
+  ab:{t:"세테닐·론다 하루 보내는 방법",a:["A안 · 기본","<ul><li>세비야 → 세테닐 → 론다, 위 일정 그대로</li><li>누에보 다리 아래 산책로(Camino de los Molinos)에서 일몰(약 18:45) 집중</li></ul>"],
+   b:["B안 · 흰 마을 1곳 추가","<ul><li><b>사하라 데 라 시에라</b>(추가 운전 약 26분) 또는 <b>그라살레마</b>(추가 약 42~54분) 중 <b>1곳만</b> · 정차 시간 제외, 도로 경로 계산 추정</li><li>사하라는 세테닐보다 <b>먼저</b> 들르는 순서가 맞습니다 (세비야 → 사하라 → 세테닐 → 론다)</li><li>2곳을 다 넣으면 론다 일몰을 놓칠 수 있어요</li><li>다음 날 프리힐리아나와 분위기가 일부 겹침 · 산길 안개·비·결빙, 비수기 식당 휴무 <span class='badge b-chk'>확인 필요</span></li></ul>"]},
   maps:["Setenil de las Bodegas","Puente Nuevo Ronda"]},
  {d:11,ph:"frigiliana,nerja",date:"2027-02-02",c:"car",title:"프리힐리아나·네르하 → 그라나다",km:"160km + 100km",
   items:[["09:30–12:00","프리힐리아나 & 네르하로 이동 (2시간)"],["12:00–15:00","하얀 마을 골목 · '유럽의 발코니' 바다 전망"],["15:00–16:30","그라나다로 이동"],["17:30~","알바이신 → 산 니콜라스 전망대 알함브라 노을 · 무료 타파스"]],
-  stay:{n:"Barceló Granada Congress (1박째 · 2박 연박)",s:"ok"},
+  rt:["menu","bar"],stay:{n:"Barceló Granada Congress (1박째 · 2박 연박)",s:"ok"},
+  sub:"<b>🍢 그라나다 타파스 바</b> <span class='badge b-chk'>확인 필요</span><ul><li>El Fogón de Galicia: 화·수 모두 휴무로 알려짐</li><li>La Sitarilla: 화 13:00~17:00만, 수 휴무로 알려짐</li><li>Los Diamantes: 유명 맛집(참고용) · 대기가 잦음</li></ul>",
   maps:["Frigiliana","Balcón de Europa Nerja","Mirador de San Nicolás"]},
  {d:12,ph:"alhambra",date:"2027-02-03",c:"car",title:"알함브라 궁전 & 그라나다 여유 휴식",km:"운전 없음 (연박)",
   items:[["08:00","호텔 → 알함브라 택시 이동 (약 3km · 10분 내외, 추정)"],["08:30–10:00","알함브라 입장 (✅ 예매 완료) · 알카사바 → 파르탈 정원 (여권 원본 지참)"],["10:00–11:00","나스르 궁전 (⚠️ 10:00 입장 시간 변경 불가 · 늦으면 입장 불가)"],["11:00–12:00","카를로스 5세 궁전 → 헤네랄리페"],["12:30–14:00","그라나다 점심"],["14:00~","숙소 휴식 → 시내 · 알바이신 골목 여유 산책 (장거리 이동 없음)"]],
-  stay:{n:"Barceló Granada Congress (2박째 · 체크아웃 2/4 12:00)",s:"ok"},
+  rt:["menu","paseo"],stay:{n:"Barceló Granada Congress (2박째 · 체크아웃 2/4 12:00)",s:"ok"},
+  ab:{t:"산 아구스틴 시장(Mercado de San Agustín) 언제 갈까",a:["A안 · 2/3 점심","<ul><li>알함브라를 마치고 내리막으로 내려와 점심 겸 타파스</li><li>따로 움직이지 않아 체력을 아낌 · 생선·정육 좌판은 정리 중일 수 있음</li></ul>"],
+   b:["B안 · 2/4 아침","<ul><li>2/4 09:00~10:00 방문 → 10:30 그라나다 출발</li><li>장이 활기 있는 시간이지만 출발이 1시간 늦어져 카보 데 가타 도착이 13시 이후</li></ul>"],n:"수·목 여닫는 시간과 시장 안 타파스 바 영업 시간 <span class='badge b-chk'>확인 필요</span>"},
   maps:["Alhambra Granada","Albaicín Granada"]},
  {d:13,ph:"sirenas,cabofaro",date:"2027-02-04",c:"car",title:"화산 해안 카보 데 가타 → 어촌 산 호세",km:"약 185km + 30km",
   items:[["09:30–12:00","그라나다 → 카보 데 가타 운전 (약 2시간 30분)"],["12:00–15:30","카보 데 가타-니하르 자연공원 · 등대 & 세이렌 암초(Arrecife de las Sirenas) 전망 · 점심"],["15:30–16:30","산 호세로 이동 (약 45분) · 체크인"],["17:30~","해변 노을 산책 → 알메리아식 타파스·해산물 저녁"]],
-  stay:{n:"산 호세 (카보 데 가타)",s:"flex"},
+  rt:["menu","bar","paseo"],stay:{n:"산 호세 (카보 데 가타)",s:"flex"},
+  ab:{t:"산 호세 도착 후",a:["A안 · 휴식","<ul><li>체크인하고 쉬다가 마을 해변 노을 산책</li></ul>"],b:["B안 · 헤노베세스 해변","<ul><li>Playa de los Genoveses 모래 해변 산책 (일몰 약 18:35 전에 돌아오기)</li><li>진입로 상태·차량 통행 <span class='badge b-chk'>확인 필요</span></li></ul>"]},
+  sub:"<b>🍽️ 산 호세 저녁 식당</b><ul><li>Casa Miguel: <b>1/7~2/25 겨울 휴무</b>라 이용 불가 (공식 사이트, 2026-12-22 확인)</li><li>대안: Taberna su_ka · 참고: La Gallineta <span class='badge b-chk'>확인 필요</span></li></ul>",
   warn:"겨울 비수기라 산 호세는 한산하고 쉬는 식당·숙소가 많을 수 있어요(추정). 전날 숙소 예약 때 영업 중인 저녁 식당도 함께 확인하세요. 등대~산 호세 해안 비포장길은 차량 통행이 제한될 수 있어 내륙 도로로 돌아갑니다.",
   maps:["Faro de Cabo de Gata","Arrecife de las Sirenas","San José Almería"]},
  {d:14,ph:"altea,altea2",date:"2027-02-05",c:"car",title:"항구 도시 카르타헤나 → 하얀 예술가 마을 알테아",km:"약 185km + 175km",
   items:[["09:00–11:30","산 호세 → 카르타헤나 운전 (약 2시간 30분)"],["11:30–14:00","Calle Mayor 아르누보 거리 산책 · 마리네라(Marinera) 타파스 & 아시아티코(Café Asiático) 점심"],["14:00–16:15","알테아로 운전 (약 2시간 5분)"],["16:30~","언덕 아래 공영 주차 → 구시가지(Casco Antiguo) 골목 · 파란 돔 성당 노을·야경"]],
-  stay:{n:"알테아",s:"flex"},
+  rt:["menu","paseo"],stay:{n:"알테아",s:"flex"},
+  wk:["금요일 밤 · 사전 예약 검토","주말이 끼어 있어 주차 되는 숙소가 먼저 찰 수 있어요. 무료 취소 되는 숙소로 사전 예약을 검토하세요."],
+  sub:"<b>🧺 선택: 카르타헤나 산타 플로렌티나 시장</b> (Mercado Santa Florentina) <span class='badge b-chk'>확인 필요</span><ul><li>점심 전에 시장 구경을 더하는 B안 · 영업 시간 확인 후 결정</li></ul>",
   maps:["Calle Mayor Cartagena","Iglesia de Nuestra Señora del Consuelo Altea"]},
  {d:15,ph:"denia",date:"2027-02-06",c:"car",title:"하비아 해안 → 데니아 시장 아점 → 바다 성채 페니스코라",km:"약 40km + 10km + 260km",
-  items:[["09:00–10:00","알테아 → 하비아(Xàbia) 해안 절벽 드라이브 (약 45분)"],["10:00–10:45","데니아로 이동 (약 20분)"],["10:45–12:45","데니아 실내 시장(Mercat Municipal) 붉은 새우(Gamba Roja)·해산물 타파스 아점 (⚠️ 15:00 마감)"],["13:00–16:00","AP-7 북상 → 페니스코라 (약 3시간)"],["16:00~","바다 위 성채 · 구시가지 성벽 산책 · 지중해 노을"]],
-  stay:{n:"페니스코라",s:"flex"},
+  items:[["09:00–10:00","알테아 → 하비아(Xàbia) 해안 절벽 드라이브 (약 45분)"],["10:00–10:45","데니아로 이동 (약 20분)"],["10:45–12:45","데니아 실내 시장(Mercat Municipal) 붉은 새우(Gamba Roja)·해산물 타파스 아점 (⚠️ 15:00 마감 · 일부 안내는 14:00 · 11:30 전 도착 권장)"],["13:00–16:00","AP-7 북상 → 페니스코라 (약 3시간)"],["16:00~","바다 위 성채 · 구시가지 성벽 산책 · 지중해 노을"]],
+  rt:["paseo"],stay:{n:"페니스코라",s:"flex"},
+  wk:["토요일 밤 · 사전 예약 검토","주말이고 겨울 비수기라 문 연 숙소 자체가 적을 수 있어요(추정). 무료 취소 되는 숙소로 사전 예약을 검토하세요."],
   maps:["Cap de la Nau Xàbia","Mercat Municipal de Dénia","Castillo de Peñíscola"]},
  {d:16,ph:"calcotada,sitges",date:"2027-02-07",c:"car",title:"칼솟타다 점심 → 코마루가 → 시체스 카니발 맛보기",km:"약 185km + 🚆 R2 Sud 왕복",
-  items:[["09:30–12:30","페니스코라 → 카탈루냐 남부 운전 (AP-7)"],["13:00–15:30","마시아(Masia, 전통 농가 식당)에서 칼솟타다(Calçotada) 점심 (⚠️ 사전 예약 필수)"],["16:00","Hotel Comarruga Platja 체크인 (✅ 예약 완료 · 14:00부터) · 오후 휴식"],["18:30","Sant Vicenç de Calders역 → R2 Sud → Sitges역 (기차 사전 예약 불필요 · 현장 탑승)"],["19:30–20:30","Rua de la Disbauxa 야간 퍼레이드 · 초입 Cap de la Vila에서 약 1시간 관람"],["20:30–21:00","조기 귀가 · R2 Sud로 Sant Vicenç de Calders 복귀"]],
+  items:[["09:30–12:30","페니스코라 → 카탈루냐 남부 운전 (AP-7)"],["13:00–15:30","마시아(Masia, 전통 농가 식당)에서 칼솟타다(Calçotada) 점심 (⚠️ 사전 예약 필수)"],["16:00","Hotel Comarruga Platja 체크인 (✅ 예약 완료 · 14:00부터) · 오후 휴식"],["18:30","Sant Vicenç de Calders역 → R2 Sud → Sitges역 (기차 사전 예약 불필요 · 현장 탑승)"],["19:30–20:30","Rua de la Disbauxa 야간 퍼레이드 · 초입 Cap de la Vila에서 약 1시간 관람"],["20:30–21:00","조기 귀가 · R2 Sud로 Sant Vicenç de Calders 복귀"],["귀가 후","숙소에서 티웨이 TW408 온라인 체크인 (20:30부터 가능 · 서두를 필요 없음)"]],
   stay:{n:"Hotel Comarruga Platja (코마루가 / 엘 벤드렐)",s:"ok"},
   warn:"시체스 시내는 카니발 기간 차량 통제 · 주차 불가. 반드시 기차로 이동하세요. 퍼레이드 19:30 시작은 2026년 기준 추정이며, 2027 공식 프로그램이 나오면 다시 확인하세요.",
   maps:["Hotel Comarruga Platja","Estació de Sant Vicenç de Calders","Cap de la Vila Sitges"]},
@@ -421,32 +452,56 @@ const BOOKINGS = [
  {id:"flight",t:"✈️ 왕복 항공",b:"ok",big:"2,709,800원",sub:"마이리얼트립 · 발권 완료",
   kv:[["가는 편","TW401 · 1/23(토) 09:50 인천 T1 → 16:50 파리 CDG T1"],["오는 편","TW408 · 2/8(월) 20:30 바르셀로나 T2 → 2/9(화) 16:50 인천 T1"]]},
  {id:"paris1",t:"🏨 파리 1차 · 3박",b:"ok",big:"캉파닐 프라임 몽파르나스",
-  kv:[["일정","1/23(토) – 1/26(화)"],["위치","파리 14구 · 메트로 6/13호선"]],map:"Campanile Prime Paris 14 Maine Montparnasse"},
- {id:"paris2",t:"🏨 파리 2차 · 1박",b:"ok",big:"호텔 르 209 파리 베르시",
-  kv:[["일정","1/26(화) – 1/27(수)"],["주소","209 rue de Charenton, 75012"],["메모","리옹역 도보권 · 06:56 TGV용"]],map:"Hotel Le 209 Paris Bercy"},
+  kv:[["일정","1/23(토) – 1/26(화)"],["위치","파리 14구 · 메트로 6/13호선"],["취소 기한","기록 없음 (예약 확인서 찾아 확인)"]],map:"Campanile Prime Paris 14 Maine Montparnasse"},
+ {id:"paris2",t:"🏨 파리 2차 · 1박",b:"ok",big:"호텔 르 209 파리 베르시",sub:"아고다 · 스탠다드룸 1실 · 성인 2명 · ₩156,196 결제 완료 · 무료 Wi-Fi",tag:["b-pre","환불 불가"],
+  kv:[["일정","1/26(화) 14:00 체크인 – 1/27(수) 12:00 체크아웃"],["주소","209 rue de Charenton, 75012"],["취소","⚠️ 환불 불가 · 날짜 변경 불가"],["메모","리옹역 도보권 · 06:56 TGV용 · 새벽 05:30~06:00 체크아웃 방법을 프런트에 미리 확인"],["예약번호","아고다 앱·메일 참고 (공개 페이지라 표시하지 않음)"]],map:"Hotel Le 209 Paris Bercy"},
  {id:"tgv",t:"🚆 TGV 파리 → 바르셀로나",b:"ok",big:"TGV INOUI 9711 <small>직통</small>",
   kv:[["일시","1/27(수) 06:56 → 13:49"],["구간","파리 리옹역 → 바르셀로나 산츠역"],["상태","결제 완료 · PDF 승차권"],["운행 확인","<a href=\"https://www.sncf-connect.com/\" target=\"_blank\" rel=\"noopener\">SNCF Connect ↗</a> · 전날 저녁 지연·취소 확인"]]},
  {id:"bcn",t:"🏨 바르셀로나 · 1박",b:"ok",big:"호스탈 산스",
-  kv:[["일정","1/27(수) – 1/28(목)"],["주소","Antoni de Capmany, 82, 08014"],["메모","산츠역 도보권"]],map:"Hostal Sans Barcelona"},
+  kv:[["일정","1/27(수) – 1/28(목)"],["주소","Antoni de Capmany, 82, 08014"],["메모","산츠역 도보권 · 1/28은 08:40~09:00에 미리 체크아웃하고 짐 맡기기 (보관 가능 여부 확인 필요)"],["취소 기한","기록 없음 (예약 확인서 찾아 확인)"]],map:"Hostal Sans Barcelona"},
  {id:"sagrada",t:"⛪ 사그라다 파밀리아",b:"ok",big:"1/28(목) 09:30 입장",sub:"General 2매 · €52 · 공식 홈페이지 결제 완료",
-  kv:[["입구","C/ Marina (마리나 거리 쪽)"],["티켓","PDF 실명 티켓 1인 1매 · 오디오가이드는 공식 앱에서 받기"],["준비물","여권 원본 (실명 티켓 · 양도 불가)"],["예약번호","확인 메일 참고 (공개 페이지라 표시하지 않음)"]],map:"Sagrada Familia"},
- {id:"granada",t:"🏨 그라나다 · 2박",b:"ok",big:"Barceló Granada Congress",sub:"아고다 · 슈페리어룸 1실 · 성인 2명 · ₩179,209 결제 완료 · 무료 Wi-Fi",
-  kv:[["일정","2/2(화) 14:00 체크인 – 2/4(목) 12:00 체크아웃"],["주소","Calle Maestro Montero, 12, Granada"],["취소","⚠️ 환불 불가 · 날짜 변경 불가 (노쇼 시 전액 부과)"],["요청","금연실 · 큰 침대 (체크인 시 숙소 여건에 따라)"],["주차","호텔 실내 주차 유료 (예약 사이트 기준 1일 약 €18 · 추정)"],["알함브라","약 3km · 택시 약 10분 (추정)"],["예약번호","아고다 앱·메일 참고 (공개 페이지라 표시하지 않음)"]],map:"Barceló Granada Congress"},
+  kv:[["입구","C/ Marina (마리나 거리 쪽)"],["앱 필수","Sagrada Família Oficial 앱을 <b>가기 전에</b> 설치 · 티켓·오디오가이드는 앱에서 받기"],["티켓","실명 티켓 1인 1매"],["준비물","여권 원본 (실명 티켓 · 양도 불가)"],["예약번호","확인 메일 참고 (공개 페이지라 표시하지 않음)"]],map:"Sagrada Familia"},
+ {id:"granada",t:"🏨 그라나다 · 2박",b:"ok",big:"Barceló Granada Congress",sub:"아고다 · 슈페리어룸 1실 · 성인 2명 · ₩179,209 결제 완료 · 무료 Wi-Fi",tag:["b-pre","환불 불가"],
+  kv:[["일정","2/2(화) 14:00 체크인 – 2/4(목) 12:00 체크아웃"],["주소","Calle Maestro Montero, 12, Granada · 내비는 우편번호 대신 <b>호텔 이름 + 주소</b>로 검색 (우편번호가 안내마다 다름)"],["조식","예약 내역에 조식 포함 표시 없음 · 별도 약 €16 (확인 필요)"],["취소","⚠️ 환불 불가 · 날짜 변경 불가 (노쇼 시 전액 부과)"],["요청","금연실 · 큰 침대 (체크인 시 숙소 여건에 따라)"],["주차","호텔 실내 주차 유료 (예약 사이트 기준 1일 약 €18 · 추정)"],["알함브라","약 3km · 택시 약 10분 (추정)"],["예약번호","아고다 앱·메일 참고 (공개 페이지라 표시하지 않음)"]],map:"Barceló Granada Congress"},
  {id:"alhambra",t:"🏰 알함브라 궁전",b:"ok",big:"2/3(수) 나스르 궁전 10:00",sub:"General 주간권(ALH General Diurna) 2매 · €42 + 수수료 €2.16 = €44.16 · 공식 판매처 결제 완료",
   kv:[["나스르 궁전","10:00 입장 (시간 엄수 · 변경 불가)"],["나머지 구역","알카사바 · 파르탈 · 헤네랄리페: 08:30부터 폐장까지"],["운영 시간","10/15–3/31: 08:30–18:00"],["티켓","1인 1매 실명권 · 애플 Wallet(passbook) 또는 PDF"],["준비물","여권 원본 (티켓 등록 여권과 동일해야 함)"],["주의","40×40cm 넘는 배낭 반입 불가 · 나스르 궁전 셀카봉·삼각대·플래시 금지 · 구역별 1회만 입장"],["예약번호","확인 메일 참고 (공개 페이지라 표시하지 않음)"]],map:"Alhambra Granada"},
- {id:"comaruga",t:"🏨 코마루가 · 1박",b:"ok",big:"Hotel Comarruga Platja",sub:"아고다 · 스탠다드룸 1실 · 성인 2명 · USD 58.95 (결제 예정) · 무료 Wi-Fi",
-  kv:[["일정","2/7(일) 14:00 체크인 – 2/8(월) 12:00 체크아웃"],["위치","Av. Palfuriana 115, Coma-ruga (El Vendrell) · 해변 앞"],["취소","2027-02-03 전까지 무료 취소 · 이후 취소·노쇼 시 전액 부과"],["주차","호텔 주차 유료 (예약 사이트 기준 1박 €15 · 추정)"],["예약번호","아고다 앱·알림톡 참고 (공개 페이지라 표시하지 않음)"]],map:"Hotel Comarruga Platja"},
+ {id:"comaruga",t:"🏨 코마루가 · 1박",b:"ok",big:"Hotel Comarruga Platja",sub:"아고다 · 스탠다드룸 1실 · 성인 2명 · USD 58.95 (결제 예정) · 무료 Wi-Fi",tag:["b-free","무료 취소 2/2까지"],
+  kv:[["일정","2/7(일) 14:00 체크인 – 2/8(월) 12:00 체크아웃"],["위치","Av. Palfuriana 115 (125로 적힌 곳도 있어 바우처로 확인 필요), Coma-ruga (El Vendrell) · 해변 앞"],["취소","2/3 <b>전</b>까지 무료 취소 → 안전하게 <b>2/2까지</b> 결정 · 이후 취소·노쇼 시 전액 부과"],["주차","호텔 주차 유료 (예약 사이트 기준 1박 €15 · 추정)"],["예약번호","아고다 앱·알림톡 참고 (공개 페이지라 표시하지 않음)"]],map:"Hotel Comarruga Platja"},
  {id:"car",t:"🚗 렌터카 · Record go",b:"ok",big:"Toyota C-HR 급 <small>오토 하이브리드 SUV</small>",
-  kv:[["수령","1/28(목) 16:00 · BCN T1/T2 Just Go Box"],["반납","2/8(월) 16:00 · BCN T1/T2 주차장"],["보험","Total Comfort Cover (완전면책)"],["조건","무제한 마일리지 · Full-to-Full"],["예약번호","바우처 참고 (공개 페이지라 표시하지 않음)"]]}
+  kv:[["수령","1/28(목) 16:00 · BCN T1 1층 또는 T2B 0층 Just Go Box · R2 Nord 열차가 T2에 서므로 T2가 편함 (수령 터미널 확인 필요)"],["반납","2/8(월) 16:00 · BCN T1/T2 주차장"],["보험","Total Comfort Cover (완전면책)"],["취소","수령 48시간 전(1/26 16:00)까지 무료 취소 · 이후 환불 없음 (약관)"],["연료","Full-to-Full · 수령 때 기름값을 먼저 결제하고 반납 때 환급 · <b>공항 10km 이내 주유 영수증</b>이 없으면 1/8 요금 + €24"],["늦을 때","1시간 넘게 늦으면 미리 연락 · 영업시간 외 수령은 €40"],["체인","유료 추가 · 재고 보장 안 됨 (약관)"],["조건","무제한 마일리지"],["예약번호","바우처 참고 (공개 페이지라 표시하지 않음)"]]}
 ];
 
 /* 스페인 로드트립 자율 예약 숙소 — s: flex(당일·전날) */
 const STAYS = [
  {id:"flex",t:"🛏️ 당일·전날 자율 예약 · 8박",s:"flex",st:"당일·전날",big:"7곳 · 8박",
-  kv:[["1/28(목)","사라고사"],["1/29(금)","톨레도 (강 건너 외곽)"],["1/30–2/1","세비야 2박"],["2/1(월)","론다"],["2/4(목)","산 호세 (카보 데 가타) · 겨울 영업 확인"],["2/5(금)","알테아 · 주차 가능한 숙소"],["2/6(토)","페니스코라"]]}
+  kv:[["1/28(목)","사라고사 · <b>⚠️ 공휴일 전날, 사전 예약 검토</b>"],["1/29(금)","톨레도 (강 건너 외곽) · <b>⚠️ 주말, 사전 예약 검토</b>"],["1/30–2/1","세비야 2박 · <b>⚠️ 주말, 사전 예약 검토</b>"],["2/1(월)","론다"],["2/4(목)","산 호세 (카보 데 가타) · 겨울 영업 확인"],["2/5(금)","알테아 · 주차 가능한 숙소 · <b>⚠️ 주말, 사전 예약 검토</b>"],["2/6(토)","페니스코라 · <b>⚠️ 주말, 사전 예약 검토</b>"]]}
 ];
 
 const TODOS = [
+ {g:"🛏️ 미예약 숙소 · 사전 예약 검토 (주말·공휴일)",items:[
+  ["s-zaragoza","사라고사 1/28(목) 1박 예약","다음 날이 지역 공휴일(산 발레로) · 무료 취소 숙소 권장"],
+  ["s-toledo","톨레도 1/29(금) 1박 예약 검토","금요일 밤 · 주말이 끼어 사전 예약 권장"],
+  ["s-sevilla","세비야 1/30(토)~2/1(월) 2박 예약 검토","토·일 연박 · 주말이 끼어 사전 예약 권장"],
+  ["s-altea","알테아 2/5(금) 1박 예약 검토","금요일 밤 · 주차 가능한 숙소로"],
+  ["s-peniscola","페니스코라 2/6(토) 1박 예약 검토","토요일 밤 · 겨울 영업 숙소 확인"]]},
+ {g:"🗓️ 날짜 정해 두고 할 일",items:[
+  ["d-idp-pay","국제운전면허 발급 결제","2026-11-23 결제 완료",1],
+  ["d-idp-get","국제운전면허증 실물 수령 확인","영문 이름이 여권과 같은지 · 여행 기간에 유효한지"],
+  ["d-insure","여행자보험 가입","1/9(토) 10:00 · D-14"],
+  ["d-esim","유럽 e-SIM 구매","1/16(토) 10:00 · D-7"]]},
+ {g:"📄 예약 원본 확인",items:[
+  ["v-missing","예약 확인서 원본 찾기: 캉파닐 · TGV 9711 · 호스탈 산스 · 코마루가","지메일에서 못 찾음 · 다른 메일함·앱 확인"],
+  ["v-air","항공사 예약번호와 터미널 확인","인천 T1 · 파리 T1 · 바르셀로나 T2 · 번호는 e-티켓 원본에서 확인"],
+  ["v-car","렌터카 수령 터미널 확인 (T1 / T2B)","R2 Nord 열차는 T2 도착"],
+  ["v-bags","호스탈 산스 1/28 오전 짐 보관 되는지 확인",""],
+  ["v-209","호텔 르 209 새벽 체크아웃(05:30~06:00) 되는지 확인",""],
+  ["v-coma","코마루가 호텔 번지수 확인 (115 / 125)","바우처 원본 기준"]]},
+ {g:"🔎 현지 영업·날씨 확인",items:[
+  ["c-market","시장 여는 시간: 사라고사 중앙시장(1/29 공휴일) · 그라나다 산 아구스틴(2/3·2/4)","확인 필요 · 타파스 좌판 시간 포함"],
+  ["c-tapas","타파스 바 영업: 엘 투보(1/28 저녁) · 그라나다(2/2·2/3)","확인 필요"],
+  ["c-road","산길 날씨: 그라살레마 · 사하라 데 라 시에라","확인 필요 · 안개·비·결빙"],
+  ["c-sunday","2/7(일) 프리오랏 경유할 때만: 식당·와이너리 영업, 칼솟타다 도착 시각","확인 필요 · 보류 중인 B안"],
+  ["c-menu","그라나다 호텔 조식 포함 여부 · 평일 메뉴 델 디아 식당","확인 필요"]]},
  {g:"🎟️ 입장권",items:[
   ["tk-sagrada-app","사그라다 공식 앱 설치 & 예약 불러오기","예매 완료(1/28 09:30) · 티켓·오디오가이드는 앱에서 받음"],
   ["tk-alhambra","알함브라 티켓 2매 휴대폰 Wallet에 추가","예매 완료(2/3 나스르 궁전 10:00) · 각자 휴대폰에 본인 티켓"]]},
@@ -483,8 +538,8 @@ const RULES = [
   fix:"숙소(Barceló Granada Congress)는 구시가지 밖이지만, 렌터카 번호를 호텔에 미리 알려 ZBE 등록·주차 방법을 확인 · 차는 호텔 주차장에 두고 알함브라·알바이신은 택시나 미니버스 이용"},
  {t:"2/5(금) 알테아 주차",p:"구시가지(Casco Antiguo) 언덕 골목은 좁고 차량 진입이 어렵습니다.",
   fix:"언덕 아래 공영 주차장(Palau Altea 주변 등)에 주차 후 도보 이동 · 숙소는 주차 가능 여부 먼저 확인 (주차장 위치·요금은 현지 확인)"},
- {t:"2/6(토) 데니아 실내 시장 (Mercat Municipal de Dénia)",p:"월~토 오전 영업(약 08:00~15:00, 출처에 따라 07:30 개장) · 일요일 휴무.",
-  fix:"<b>토요일 오전</b>에 들러 아점 해결 · 늦어도 13시 전 도착 권장"},
+ {t:"2/6(토) 데니아 실내 시장 (Mercat Municipal de Dénia)",p:"월~토 오전 영업(07:30~15:00, 일부 안내는 14:00 마감) · 일요일 휴무.",
+  fix:"<b>토요일 오전</b>에 들러 아점 해결 · 11:30 전 도착 권장"},
  {t:"해안 운전 (AP-7 · 해안 도로)",p:"겨울에도 결빙 걱정은 적지만, 해안 절벽 도로는 좁고 커브가 많습니다.",
   fix:"하비아·카보 데 가타 전망 도로는 해 지기 전에 통과 · 무인 톨게이트·통행료는 카드 결제 준비"},
  {t:"렌터카 반납 (Record go)",p:"Full-to-Full 규정 · 계기판이 가득이어도 영수증이 없으면 벌금이 붙을 수 있습니다.",
@@ -499,6 +554,22 @@ const RULES = [
  {t:"마드리드 저공해구역(ZBE)",p:"렌터카(하이브리드)는 보통 ECO 라벨이 붙어 있어 공영 지하주차장 이용 가능 (추정).",
   fix:"수령 시 앞유리 DGT 환경 라벨 확인 · 스페인 광장 지하주차장에 바로 주차"},
  {t:"출국 전 출력물",p:"",list:["항공권 E-티켓","TGV 9711 승차권","Record go 바우처·QR","여권 원본 + 한국 면허증 + 국제운전면허증 + 운전자 명의 신용카드"]}
+];
+
+/* 로컬 루틴 — 일정 카드의 rt 칩과 연결 */
+const RT={menu:"🍽️ 메뉴 델 디아",bar:"☕ 동네 바 아침",paseo:"🚶 저녁 산책"};
+const ROUTINES=[
+ ["🍽️ 평일 점심 메뉴 델 디아 (Menú del Día)","2/1(월) 세테닐·론다 · 2/2(화) 네르하 · 2/3(수) 그라나다 · 2/4(목) 카보 데 가타 · 2/5(금) 카르타헤나","주말(1/30~31 · 2/6~7)은 대체로 없음 · 2/7은 칼솟타다 점심","비수기 제공 여부 · 가격 · 시작 시각"],
+ ["☕ 동네 바 아침 (토스타다·커피·추로스)","1/29 사라고사 · 1/30 톨레도 · 1/31~2/1 세비야 · 2/2 론다 · 2/4 그라나다","숙소 조식이 포함인지 먼저 확인 · 1/29는 공휴일","1~2월 여는 시각"],
+ ["🚶 저녁 산책 (Paseo)","1/30~31 세비야 · 2/3 그라나다 강변(Paseo del Salón) · 2/4 산 호세 · 2/5 알테아 · 2/6 페니스코라 (17:30~18:30)","2/2는 산 니콜라스 전망대 노을과 겹쳐 제외 · 2/7은 카니발이라 코마루가 낮 산책으로 대체","해 진 뒤 기온·바람"]
+];
+/* 검토 후 제외·보류 — 지도·일정에는 넣지 않음 */
+const HELD=[
+ ["시에라 네바다 설경 드라이브","b-none","제외 권장","2/3~2/4 일정이 빽빽하고 적설·결빙·체인 위험 → 2/4 A-92 고속도로에서 차창 설경으로 대체","렌터카 보험의 눈길 조건"],
+ ["몬세라트 산 위 트레일","b-none","제외 권장","수도원 일정 제외 결정과 충돌 · 2/7 동선에서 벗어남","강풍·결빙·푸니쿨라 겨울 운행"],
+ ["프리오랏 와인 마을 (시우라나 등)","b-hold","보류 (B안)","운전 약 50분 추가(추정) · 운전자는 시음 불가 · 칼솟타다 점심과 시간이 빠듯함 → 일찍 출발해 마을 풍경만 볼 때 검토","일요일 영업·산길 결빙"],
+ ["쿠엔카 우에카르 협곡 산책로","b-none","제외 유지","해안 경로 확정으로 제외 · 봄·가을 여행 때 다시 검토",""],
+ ["알바라신 로데노 소나무숲","b-none","제외 유지","해안 경로 확정으로 제외 · 고지대 결빙·비수기 휴무",""]
 ];
 
 /* 파리 교통·파업 정보 링크 — key: [이름, 설명, URL] */
@@ -561,7 +632,7 @@ const PLACES = [
  {n:"카르타헤나",ll:[37.6000,-0.9860],t:"sight",c:"es",sub:"2/5(금) 점심·골목 산책 경유",go:"day14"},
  {n:"알테아",ll:[38.5990,-0.0510],t:"flex",c:"es",lb:"1",sub:"2/5(금) · 1박 · 당일·전날 예약 · 하얀 언덕 마을",go:"day14"},
  {n:"하비아 해안",ll:[38.7900,0.1660],t:"sight",c:"es",sub:"2/6(토) 해안 절벽 드라이브 경유",go:"day15"},
- {n:"데니아 실내 시장",o:[62,-26],ic:"🦐",ll:[38.8400,0.1060],t:"sight",c:"es",sub:"2/6(토) 아점 · 월~토 오전 영업 (~15:00)",go:"day15"},
+ {n:"데니아 실내 시장",o:[62,-26],ic:"🦐",ll:[38.8400,0.1060],t:"sight",c:"es",sub:"2/6(토) 아점 · 월~토 (~15:00, 일부 안내 14:00)",go:"day15"},
  {n:"페니스코라",ll:[40.3590,0.4070],t:"flex",c:"es",lb:"1",sub:"2/6(토) · 1박 · 당일·전날 예약",go:"day15"},
  {n:"칼솟타다 마시아 (발스 주변 · 예정)",o:[-64,6],ic:"🧅",ll:[41.2860,1.2500],t:"sight",c:"es",sub:"2/7(일) 점심 · 사전 예약 필수",go:"day16"},
  {n:"Hotel Comarruga Platja",ll:[41.1825,1.5213],t:"ok",c:"es",lb:"1",sub:"2/7–2/8 · 1박 · 확정 (아고다)",go:"bk-comaruga"},
@@ -630,19 +701,25 @@ function renderDays(){
         <div class="dmeta">
           <div class="ddate">${md} ${lbl}${isToday?' · <b style="color:var(--terra)">오늘</b>':''}</div>
           <div class="dtitle">${x.title}</div>
-          <div class="dtags"><span class="badge ${bc}">${bl}</span>${x.km?`<span class="km">🚗 ${x.km}</span>`:''}${x.warn?'<span class="badge" style="background:var(--warnbg);color:var(--flex)">⚠ 검토</span>':''}</div>
+          <div class="dtags"><span class="badge ${bc}">${bl}</span>${x.km?`<span class="km">🚗 ${x.km}</span>`:''}${x.warn?'<span class="badge b-chk">⚠ 검토</span>':''}${x.wk?'<span class="badge b-pre">📅 사전 예약 검토</span>':''}${(x.rt||[]).map(k=>`<span class="badge b-rt">${RT[k]}</span>`).join("")}</div>
         </div>
         <div class="chev">▼</div>
       </div>
       <div class="db">
         <ul class="tl">${x.items.map(i=>`<li><span class="t">${i[0]}</span><span>${i[1]}</span></li>`).join("")}</ul>
         <div class="stay">🛏️ <b>${x.stay.n}</b> <span class="badge ${bc}">${bl}</span></div>
+        ${x.wk?`<div class="wk"><b>📅 ${x.wk[0]}</b>${x.wk[1]}</div>`:''}
+        ${x.ab?`<div class="sub2"><b>🔀 ${x.ab.t}</b><div class="ab"><button type="button" class="on" data-ab="a" aria-pressed="true">${x.ab.a[0]}</button><button type="button" data-ab="b" aria-pressed="false">${x.ab.b[0]}</button></div><div class="abp on" data-p="a">${x.ab.a[1]}</div><div class="abp" data-p="b">${x.ab.b[1]}</div>${x.ab.n?`<p style="margin-top:6px">※ ${x.ab.n}</p>`:''}</div>`:''}
+        ${x.sub?`<div class="sub2">${x.sub}</div>`:''}
         ${x.warn?`<div class="warn"><b>⚠ 검토 필요</b>${x.warn}</div>`:''}
         ${x.tr?`<div class="trbox"><b>🚦 오늘 교통 확인</b> <small>(파업·운행 정보 · 전날 저녁 확인)</small><div class="links">${x.tr.map(k=>`<a class="lk" href="${TR[k][2]}" target="_blank" rel="noopener">${TR[k][0]}</a>`).join("")}<a class="lk" href="#" data-trgo="1">📋 파업 대안 보기</a></div></div>`:''}
         ${x.maps?`<div class="links">${x.maps.map(m=>`<a class="lk" href="${gm(m)}" target="_blank" rel="noopener">📍 ${m}</a>`).join("")}</div>`:''}
       </div></article>`;
   }).join("");
   document.querySelectorAll(".dh").forEach(h=>h.onclick=()=>h.parentElement.classList.toggle("open"));
+  document.querySelectorAll("[data-ab]").forEach(b=>b.onclick=()=>{const w=b.closest(".sub2");
+    w.querySelectorAll("[data-ab]").forEach(y=>{y.classList.toggle("on",y===b);y.setAttribute("aria-pressed",y===b)});
+    w.querySelectorAll(".abp").forEach(p=>p.classList.toggle("on",p.dataset.p===b.dataset.ab))});
   document.querySelectorAll("[data-trgo]").forEach(a=>a.onclick=e=>{e.preventDefault();showSec("rule",true);const el=document.getElementById("tr-box");setTimeout(()=>{el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")},60)});
   const td=document.querySelector(".day.today");
   if(td) setTimeout(()=>td.scrollIntoView({behavior:"smooth",block:"start"}),300);
@@ -662,7 +739,7 @@ document.querySelectorAll(".stop").forEach((s,i)=>s.onclick=()=>{
 });
 
 // bookings
-$("#books").innerHTML=BOOKINGS.map(b=>`<div class="bk" id="bk-${b.id}"><div class="top"><h3>${b.t}</h3><span class="badge b-ok">확정</span></div>
+$("#books").innerHTML=BOOKINGS.map(b=>`<div class="bk" id="bk-${b.id}"><div class="top"><h3>${b.t}</h3><span style="text-align:right"><span class="badge b-ok">확정</span>${b.tag?` <span class="badge ${b.tag[0]}">${b.tag[1]}</span>`:''}</span></div>
   <div class="big">${b.big}</div>${b.sub?`<div style="font-size:12.5px;color:var(--sub)">${b.sub}</div>`:''}
   <dl class="kv">${b.kv.map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join("")}</dl>
   ${b.map?`<div class="links"><a class="lk" href="${gm(b.map)}" target="_blank" rel="noopener">📍 지도에서 보기</a></div>`:''}</div>`).join("");
@@ -676,6 +753,7 @@ $("#stays").innerHTML=STAYS.map(b=>`<div class="bk" id="bk-${b.id}"><div class="
 
 // todos
 const KEY="trip2027-todo";let done=store.get(KEY)||{};
+TODOS.forEach(g=>g.items.forEach(i=>{if(i[3]&&done[i[0]]===undefined)done[i[0]]=true})); // 이미 끝난 일은 처음부터 체크
 function renderTodos(){
   let all=0,ck=0;
   $("#todos").innerHTML=TODOS.map(g=>`<div class="cl"><h4>${g.g}</h4>${g.items.map(i=>{all++;if(done[i[0]])ck++;
@@ -695,6 +773,10 @@ $("#rules").innerHTML=`<div class="trc" id="tr-box"><h3>🇫🇷 파리 교통·
   <p class="note" style="margin:8px 0 0">※ Roissybus(공항 리무진)는 2026년 3월 운행 종료. 택시 정액 요금은 2026년 공식 고시 기준(공항 → 센강 북쪽 €56 / 남쪽 €65), 2027년 요금은 바뀔 수 있음.</p>
 </div>`+RULES.map(r=>`<div class="rule"><h3>${r.t}</h3>${r.p?`<p>${r.p}</p>`:''}${r.list?`<ul>${r.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}${r.fix?`<div class="fix">👉 ${r.fix}</div>`:''}</div>`).join("");
 
+// routines + held
+$("#rules").insertAdjacentHTML("beforeend",`<details class="ac"><summary>🌿 전 일정 로컬 루틴</summary>${ROUTINES.map(x=>`<div class="rt"><h4>${x[0]}</h4><p><b>좋은 날</b> ${x[1]}</p><p><b>주의</b> ${x[2]}</p><p><span class="badge b-chk">확인 필요</span> ${x[3]}</p></div>`).join("")}</details>
+<details class="ac"><summary>🗂️ 검토 후 제외·보류한 곳</summary>${HELD.map(x=>`<div class="rt"><h4>${x[0]} <span class="badge ${x[1]}">${x[2]}</span></h4><p>${x[3]}</p>${x[4]?`<p><span class="badge b-chk">확인 필요</span> ${x[4]}</p>`:''}</div>`).join("")}<div class="rt"><h4>👟 대신 걸을 곳</h4><p>론다 Camino de los Molinos (2/1) · 카보 데 가타 Playa de los Genoveses (2/4)</p></div></details>`);
+
 // photo counter
 document.querySelectorAll(".ph.multi").forEach(g=>g.addEventListener("scroll",()=>{
   const i=Math.round(g.scrollLeft/g.clientWidth)+1;g.querySelector(".cnt").textContent=`${i} / ${g.querySelectorAll("figure").length}`;},{passive:true}));
@@ -704,7 +786,7 @@ $("#rules").insertAdjacentHTML("beforeend",`<details class="cr"><summary>📷 �
   Object.values(PHOTOS).map(p=>`${p[1]} — ${p[2]}, <a href="${p[4]}" target="_blank" rel="noopener">${p[3]}</a>`).join("<br>")}<br>※ Flickr 사진은 크기를 줄이거나 가장자리를 잘라 사용</div></details>`);
 
 // offline (PWA)
-const BUILD="2026-12-20 v3.2 (그라나다 숙소 확정)";
+const BUILD="2026-12-22 v3.3 (일정 점검·주말 숙소 권고)";
 function netState(){$("#offl").classList.toggle("on",!navigator.onLine)}
 addEventListener("online",netState);addEventListener("offline",netState);netState();
 if(navigator.onLine)store.set("trip2027-saved",new Date().toISOString());
