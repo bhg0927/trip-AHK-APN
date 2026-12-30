@@ -85,6 +85,7 @@ h2{font-size:17px;font-weight:800;margin:16px 0 10px;letter-spacing:-.01em}
 .abp{display:none}.abp.on{display:block}
 .wk{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--prebg);color:var(--ink);font-size:13px}
 .wk b{display:block;color:var(--pre)}
+.wk.flex{background:var(--flexbg)} .wk.flex b{color:var(--flex)}
 details.ac{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 details.ac summary{font-size:14.5px;font-weight:800;cursor:pointer}
 .rt{border-top:1px solid var(--line);padding:10px 0;font-size:13px;overflow-wrap:anywhere}
@@ -327,7 +328,7 @@ nav button.on .ic{filter:none;opacity:1}
     <h2>확정 예약</h2>
     <div id="books"></div>
     <h2>스페인 로드트립 숙소 현황 (11박)</h2>
-    <div class="legend"><span class="badge b-ok">확정 4박 (사라고사 1 · 그라나다 2 · 코마루가 1 · 위 확정 예약 참고)</span><span class="badge b-pre">우선 예약 5박</span><span class="badge b-flex">당일·전날 2박</span></div>
+    <div class="legend"><span class="badge b-ok">확정 4박 (사라고사 1 · 그라나다 2 · 코마루가 1 · 위 확정 예약 참고)</span><span class="badge b-pre">우선 예약 2박 (세비야)</span><span class="badge b-flex">당일·전날 5박 (유연하게)</span></div>
     <div id="stays"></div>
     <h2>예산</h2>
     <div id="budget"></div>
@@ -351,7 +352,7 @@ nav button.on .ic{filter:none;opacity:1}
   </section>
 
   <div class="foot" id="savedAt"></div>
-  <div class="foot">v3.7 (2026-12-30 · 예약 서류 확보 반영) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
+  <div class="foot">v3.9 (2026-12-30 · 예산 금액 추가·환율 고정) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
 </main>
 
 <nav id="nav">
@@ -398,8 +399,8 @@ const DAYS = [
   maps:["Sagrada Familia","Hostal Cumbre Zaragoza","Basílica del Pilar Zaragoza"]},
  {d:7,ph:"granvia,toledo",date:"2027-01-29",c:"car",title:"마드리드 점심 맛보기 → 중세 수도 톨레도",km:"315km + 75km",
   rt:["bar"],items:[["07:45–08:30","동네 바에서 아침 (커피·토스타다) · 공휴일 영업 여부 <span class='badge b-chk'>확인 필요</span>"],["08:30–12:10","사라고사 → 마드리드 운전 (휴식 제외 약 3시간 35분 · 추정)"],["12:10–14:30","스페인 광장 지하주차장 → 그란비아 산책 → 엘 코르테 인글레스(Callao) 9층 전망 → 산 미겔 시장 타파스"],["14:30–15:30","톨레도로 운전 (약 1시간)"],["16:00–18:00","알카사르 · 중세 골목 산책"],["18:15~","파라도르 · 미라도르 델 바예(Mirador del Valle) 전망대 일몰·야경"]],
-  stay:{n:"톨레도 외곽 (강 건너편, 무료 주차 가능)",s:"pre"},
-  wk:["금요일 밤 · 사전 예약 검토","주말이 끼어 있어 당일에는 빈방이 적거나 비쌀 수 있어요. 무료 취소 되는 숙소로 사전 예약을 검토하세요."],
+  stay:{n:"톨레도 외곽 (강 건너편, 무료 주차 가능)",s:"flex"},
+  wk:["유연하게 남겨 둔 숙소","미리 예약하지 않고 그때 일정·컨디션에 맞춰 당일·전날에 정합니다. 금요일 밤이라 빈방이 적으면 외곽 숙소까지 넓혀 찾기."],
   sub:"<b>🧺 선택: 사라고사 중앙시장 (Mercado Central)</b> <span class='badge b-chk'>확인 필요</span><ul><li>1/29는 사라고사 지역 공휴일(산 발레로)이라 시장이 쉴 수 있어요. 문 여는 것을 확인했을 때만 들르세요.</li><li>10:00에 출발하면 운전만 약 3시간 36분이라 마드리드 도착이 13:30을 넘고 톨레도 일몰(약 18:30)이 빠듯해집니다. 08:30 출발이 기본입니다.</li></ul>",
   maps:["Parking Plaza de España Madrid","Mercado de San Miguel","Mirador del Parador Toledo"]},
  {d:8,ph:"consuegra,plaza",date:"2027-01-30",c:"car",title:"콘수에그라 풍차 → 세비야",km:"65km + 415km",
@@ -439,14 +440,14 @@ const DAYS = [
   maps:["Faro de Cabo de Gata","Arrecife de las Sirenas","San José Almería"]},
  {d:14,ph:"cartagena,altea,altea2",date:"2027-02-05",c:"car",title:"항구 도시 카르타헤나 → 하얀 예술가 마을 알테아",km:"약 185km + 175km",
   items:[["09:00–11:30","산 호세 → 카르타헤나 운전 (약 2시간 30분)"],["11:30–14:00","Calle Mayor 아르누보 거리 산책 · 마리네라(Marinera) 타파스 & 아시아티코(Café Asiático) 점심"],["14:00–16:15","알테아로 운전 (약 2시간 5분)"],["16:30~","언덕 아래 공영 주차 → 구시가지(Casco Antiguo) 골목 · 파란 돔 성당 노을·야경"]],
-  rt:["menu","paseo"],stay:{n:"알테아",s:"pre"},
-  wk:["금요일 밤 · 사전 예약 검토","주말이 끼어 있어 주차 되는 숙소가 먼저 찰 수 있어요. 무료 취소 되는 숙소로 사전 예약을 검토하세요."],
+  rt:["menu","paseo"],stay:{n:"알테아",s:"flex"},
+  wk:["유연하게 남겨 둔 숙소","미리 예약하지 않고 그때 일정·컨디션에 맞춰 당일·전날에 정합니다. 금요일 밤이라 주차 되는 숙소가 없으면 주변 마을까지 넓혀 찾기."],
   sub:"<b>🧺 선택: 카르타헤나 산타 플로렌티나 시장</b> (Mercado Santa Florentina) <span class='badge b-chk'>확인 필요</span><ul><li>점심 전에 시장 구경을 더하는 B안 · 영업 시간 확인 후 결정</li></ul>",
   maps:["Calle Mayor Cartagena","Iglesia de Nuestra Señora del Consuelo Altea"]},
  {d:15,ph:"nao,denia,peniscola",date:"2027-02-06",c:"car",title:"하비아 해안 → 데니아 시장 아점 → 바다 성채 페니스코라",km:"약 40km + 10km + 260km",
   items:[["09:00–10:00","알테아 → 하비아(Xàbia) 해안 절벽 드라이브 (약 45분)"],["10:00–10:45","데니아로 이동 (약 20분)"],["10:45–12:45","데니아 실내 시장(Mercat Municipal) 붉은 새우(Gamba Roja)·해산물 타파스 아점 (⚠️ 15:00 마감 · 일부 안내는 14:00 · 11:30 전 도착 권장)"],["13:00–16:00","AP-7 북상 → 페니스코라 (약 3시간)"],["16:00~","바다 위 성채 · 구시가지 성벽 산책 · 지중해 노을"]],
-  rt:["paseo"],stay:{n:"페니스코라",s:"pre"},
-  wk:["토요일 밤 · 사전 예약 검토","주말이고 겨울 비수기라 문 연 숙소 자체가 적을 수 있어요(추정). 무료 취소 되는 숙소로 사전 예약을 검토하세요."],
+  rt:["paseo"],stay:{n:"페니스코라",s:"flex"},
+  wk:["유연하게 남겨 둔 숙소","미리 예약하지 않고 그때 일정·컨디션에 맞춰 당일·전날에 정합니다. 토요일 밤이고 겨울에 쉬는 숙소가 있을 수 있어(추정) 전날 저녁에는 빈방 확인하기."],
   maps:["Cap de la Nau Xàbia","Mercat Municipal de Dénia","Castillo de Peñíscola"]},
  {tr:["rodalies"],d:16,ph:"calcotada,sitges",date:"2027-02-07",c:"car",title:"칼솟타다 점심 → 코마루가 → 시체스 카니발 맛보기",km:"약 185km + 🚆 R2 Sud 왕복",
   items:[["09:30–12:30","페니스코라 → 카탈루냐 남부 운전 (AP-7)"],["13:00–15:30","마시아(Masia, 전통 농가 식당)에서 칼솟타다(Calçotada) 점심 (⚠️ 사전 예약 필수)"],["16:00","Hotel Comarruga Platja 체크인 (✅ 예약 완료 · 결제 남음 · 14:00부터 · 주차 자리 <span class='badge b-chk'>확인 필요</span>) · 오후 휴식"],["18:30","Sant Vicenç de Calders역 → R2 Sud → Sitges역 (기차 사전 예약 불필요 · 현장 탑승)"],["19:30–20:30","Rua de la Disbauxa 야간 퍼레이드 · 초입 Cap de la Vila에서 약 1시간 관람"],["20:30–21:00","조기 귀가 · R2 Sud로 Sant Vicenç de Calders 복귀"],["귀가 후","숙소에서 티웨이 TW408 온라인 체크인 (20:30부터 가능 · 서두를 필요 없음)"]],
@@ -531,19 +532,16 @@ const BOOKINGS = [
 
 /* 스페인 로드트립 자율 예약 숙소 — s: flex(당일·전날) */
 const STAYS = [
- {id:"open",t:"🛏️ 미예약 숙소 · 7박",s:"pre",st:"우선 예약 5박",big:"6곳 · 7박",
-  kv:[["1/29(금)","톨레도 (강 건너 외곽) · <b>⚠️ 주말, 사전 예약 검토</b>"],["1/30–2/1","세비야 2박 · <b>⚠️ 주말, 사전 예약 검토</b>"],["2/1(월)","론다"],["2/4(목)","산 호세 (카보 데 가타) · 겨울 영업 확인"],["2/5(금)","알테아 · 주차 가능한 숙소 · <b>⚠️ 주말, 사전 예약 검토</b>"],["2/6(토)","페니스코라 · <b>⚠️ 주말, 사전 예약 검토</b>"]]}
+ {id:"open",t:"🛏️ 미예약 숙소 · 7박",s:"pre",st:"우선 예약 2박 · 유연 5박",big:"6곳 · 7박",
+  kv:[["1/29(금)","톨레도 (강 건너 외곽) · 유연하게 · 당일·전날 결정"],["1/30–2/1","세비야 2박 · <b>⚠️ 주말, 사전 예약 검토</b>"],["2/1(월)","론다"],["2/4(목)","산 호세 (카보 데 가타) · 겨울 영업 확인"],["2/5(금)","알테아 · 주차 가능한 숙소 · 유연하게 · 당일·전날 결정"],["2/6(토)","페니스코라 · 유연하게 · 당일·전날 결정 (겨울 영업 확인)"]]}
 ];
 
 /* 할 일 항목: [id, 제목, 설명, 완료 표시]
    완료 표시 1: 처음부터 체크 · 날짜(SEED…): 예전에 체크를 풀어 둔 기기에서도 한 번은 완료로 바꿈 (그 뒤 직접 바꾼 것은 유지) */
 const SEED1230="2026-12-30";
 const TODOS = [
- {g:"🛏️ 미예약 숙소 · 사전 예약 검토 (주말·공휴일)",items:[
-  ["s-toledo","톨레도 1/29(금) 1박 예약 검토","금요일 밤 · 주말이 끼어 사전 예약 권장"],
-  ["s-sevilla","세비야 1/30(토)~2/1(월) 2박 예약 검토","토·일 연박 · 주말이 끼어 사전 예약 권장"],
-  ["s-altea","알테아 2/5(금) 1박 예약 검토","금요일 밤 · 주차 가능한 숙소로"],
-  ["s-peniscola","페니스코라 2/6(토) 1박 예약 검토","토요일 밤 · 겨울 영업 숙소 확인"]]},
+ {g:"🛏️ 미예약 숙소 · 사전 예약 검토 (주말)",items:[
+  ["s-sevilla","세비야 1/30(토)~2/1(월) 2박 예약 검토","토·일 연박 · 주말이 끼어 사전 예약 권장"]]},
  {g:"🗓️ 날짜 정해 두고 할 일",items:[
   ["d-idp-pay","국제운전면허 발급 결제","2026-11-23 결제 완료",1],
   ["d-idp-get","국제운전면허증 실물 수령 확인","영문 이름이 여권과 같은지 · 여행 기간에 유효한지"],
@@ -702,7 +700,7 @@ const SUN = [
 
 /* 할 일 마감일 — id: 날짜 (보험·e-SIM·사라고사 결제일·코마루가 외에는 권장 날짜) */
 const DUE = {
- "h-zaragoza":"2027-01-21","h-zaragoza-pay":"2027-01-28","s-toledo":"2026-12-28","s-sevilla":"2026-12-28","s-altea":"2026-12-28","s-peniscola":"2026-12-28",
+ "h-zaragoza":"2027-01-21","h-zaragoza-pay":"2027-01-28","s-sevilla":"2026-12-28",
  "f-calcotada":"2027-01-04","r-cancel-inland":"2027-01-04","r-cancel":"2027-01-04","d-idp-get":"2027-01-08","v-air":"2027-01-08","v-car":"2027-01-08","v-bags":"2027-01-08","v-209":"2027-01-08","v-coma":"2027-01-08","h-granada-park":"2027-01-08",
  "d-insure":"2027-01-09","t-strike-2w":"2027-01-09","d-esim":"2027-01-16","t-apps":"2027-01-16","tk-sagrada-app":"2027-01-16","tk-alhambra":"2027-01-16","e-etias":"2027-01-16","o-home":"2027-01-16",
  "p-flight":"2027-01-20","p-tgv":"2027-01-20","p-car":"2027-01-20","p-sagrada":"2027-01-20","p-alhambra":"2027-01-20","p-hotel":"2027-01-20","p-docs":"2027-01-20","e-sos":"2027-01-20",
@@ -730,10 +728,12 @@ const PHRASES = [
 ];
 
 /* 예산 — [항목, 메모, 통화(KRW/EUR/USD), 금액] · 금액이 null이면 화면에서 직접 입력 (이 기기에만 저장) */
+/* 고정 환율 (원) — 바꾸려면 여기 숫자만 수정 */
+const FX={EUR:1420,USD:1332,date:"2026-12-29"};
 const BUDGET = [
- ["✅ 결제 완료",[["왕복 항공","마이리얼트립","KRW",2709800],["호텔 르 209 파리 베르시","1박","KRW",156196],["Barceló Granada Congress","2박","KRW",179209],["사그라다 파밀리아","2매","EUR",52],["알함브라 궁전","2매 · 수수료 포함","EUR",44.16],["TGV 9711","페이지에 금액 기록 없음","EUR",null,"tgv"],["렌터카 Record go","페이지에 금액 기록 없음","EUR",null,"car"]]],
- ["🕒 결제 예정 · 금액 확인",[["Hostal Cumbre","1박 · 체크인 때 현장 결제","EUR",80],["Hotel Comarruga Platja","1박 · 결제 예정","USD",58.95],["캉파닐 프라임 몽파르나스","3박 · 금액·결제 여부 기록 없음","EUR",null,"campanile"],["호스탈 산스","1박 · 금액·결제 여부 기록 없음","EUR",null,"sans"]]],
- ["🧾 현지 지출 (예상액 입력)",[["미예약 숙소 7박","","EUR",null,"stay"],["식비","","EUR",null,"food"],["주유·통행료·주차","약 2,700km","EUR",null,"fuel"],["대중교통·택시·입장료","","EUR",null,"etc"]]]
+ ["✅ 결제 완료",[["왕복 항공","마이리얼트립","KRW",2709800],["호텔 르 209 파리 베르시","1박","KRW",156196],["Barceló Granada Congress","2박","KRW",179209],["사그라다 파밀리아","2매","EUR",52],["알함브라 궁전","2매 · 수수료 포함","EUR",44.16],["TGV 9711","2매 · 1인 €69","EUR",138],["렌터카 Record go","11일 · 완전면책 포함 · 기름값 별도","EUR",388.17],["국제운전면허 발급","결제 완료 · 금액 기록 없음","KRW",null,"idp"]]],
+ ["🕒 결제 예정 · 금액 확인",[["Hostal Cumbre","1박 · 체크인 때 현장 결제","EUR",80],["Hotel Comarruga Platja","1박 · 결제 예정","USD",58.95],["Hotel Comarruga Platja 세금·봉사료","숙소에서 별도 결제","KRW",2836],["캉파닐 프라임 몽파르나스","3박 · 금액·결제 여부 기록 없음","EUR",null,"campanile"],["호스탈 산스","1박 · 금액·결제 여부 기록 없음","EUR",null,"sans"],["여행자보험","1/9 가입 예정","KRW",null,"insure"],["유럽 e-SIM","1/16 구매 예정","KRW",null,"esim"]]],
+ ["🧾 현지 지출 (예상액 입력)",[["미예약 숙소 7박","","EUR",null,"stay"],["식비","","EUR",null,"food"],["숙소 주차 (추정)","사라고사 €12 · 그라나다 €18×2 · 코마루가 €15 · 자리·요금 확인 필요","EUR",63],["주유·통행료·그 외 주차","약 2,700km · 기름값은 차 받을 때 먼저 내고 반납 때 환급","EUR",null,"fuel"],["대중교통·택시·입장료","","EUR",null,"etc"]]]
 ];
 
 /* 지도 위치 — t: ok/pre/flex(숙소) · sight(명소) · move(공항·역)
@@ -754,7 +754,7 @@ const PLACES = [
  {n:"바르셀로나 공항 (렌터카)",o:[0,46],ic:"✈️",ll:[41.2974,2.0833],t:"move",c:"es",sub:"1/28 16:00 수령 · 2/8 16:00 반납 · 2/8 20:30 출국",go:"bk-car"},
  {n:"Hostal Cumbre (사라고사)",q:"Hostal Cumbre, Avenida Cataluña 24, Zaragoza",ll:[41.6599,-0.8702],t:"ok",c:"es",lb:"1",sub:"1/28–1/29 · 1박 · 확정 (아고다)",go:"bk-zaragoza"},
  {n:"마드리드 (점심 경유)",ll:[40.4233,-3.7120],t:"sight",c:"es",sub:"1/29(금) 스페인 광장 지하주차",go:"day7"},
- {n:"톨레도",ll:[39.8560,-4.0220],t:"pre",c:"es",lb:"1",sub:"1/29(금) · 1박 · 강 건너 외곽",go:"day7"},
+ {n:"톨레도",ll:[39.8560,-4.0220],t:"flex",c:"es",lb:"1",sub:"1/29(금) · 1박 · 유연하게 (당일·전날 결정) · 강 건너 외곽",go:"day7"},
  {n:"콘수에그라 풍차",ll:[39.4535,-3.6087],t:"sight",c:"es",sub:"1/30(토) 경유",go:"day8"},
  {n:"세비야",ll:[37.3772,-5.9869],t:"pre",c:"es",lb:"2",sub:"1/30–2/1 · 2박 · 우선 예약",go:"day8"},
  {n:"세테닐 데 라스 보데가스",ll:[36.8625,-5.1810],t:"sight",c:"es",sub:"2/1(월) 경유",go:"day10"},
@@ -765,10 +765,10 @@ const PLACES = [
  {n:"카보 데 가타 (세이렌 암초)",o:[46,46],ic:"🌋",ll:[36.7220,-2.1930],t:"sight",c:"es",sub:"2/4(목) 화산 해안 자연공원 드라이브",go:"day13"},
  {n:"산 호세 (카보 데 가타)",ll:[36.7650,-2.1060],t:"flex",c:"es",lb:"1",sub:"2/4(목) · 1박 · 당일·전날 예약 · 겨울 영업 확인",go:"day13"},
  {n:"카르타헤나",ll:[37.6000,-0.9860],t:"sight",c:"es",sub:"2/5(금) 점심·골목 산책 경유",go:"day14"},
- {n:"알테아",ll:[38.5990,-0.0510],t:"pre",c:"es",lb:"1",sub:"2/5(금) · 1박 · 우선 예약 · 하얀 언덕 마을",go:"day14"},
+ {n:"알테아",ll:[38.5990,-0.0510],t:"flex",c:"es",lb:"1",sub:"2/5(금) · 1박 · 유연하게 (당일·전날 결정) · 하얀 언덕 마을",go:"day14"},
  {n:"하비아 해안",ll:[38.7900,0.1660],t:"sight",c:"es",sub:"2/6(토) 해안 절벽 드라이브 경유",go:"day15"},
  {n:"데니아 실내 시장",o:[62,-26],ic:"🦐",ll:[38.8400,0.1060],t:"sight",c:"es",sub:"2/6(토) 아점 · 월~토 (~15:00, 일부 안내 14:00)",go:"day15"},
- {n:"페니스코라",ll:[40.3590,0.4070],t:"pre",c:"es",lb:"1",sub:"2/6(토) · 1박 · 우선 예약",go:"day15"},
+ {n:"페니스코라",ll:[40.3590,0.4070],t:"flex",c:"es",lb:"1",sub:"2/6(토) · 1박 · 유연하게 (당일·전날 결정)",go:"day15"},
  {n:"칼솟타다 마시아 (발스 주변 · 예정)",o:[-64,6],ic:"🧅",ll:[41.2860,1.2500],t:"sight",c:"es",sub:"2/7(일) 점심 · 사전 예약 필수",go:"day16"},
  {n:"Hotel Comarruga Platja",ll:[41.1825,1.5213],t:"ok",c:"es",lb:"1",sub:"2/7–2/8 · 1박 · 확정 (아고다)",go:"bk-comaruga"},
  {n:"Sant Vicenç de Calders역",o:[0,-46],ic:"🚆",ll:[41.1890,1.5370],t:"move",c:"es",sub:"2/7 R2 Sud 탑승 (사전 예약 불필요)",go:"day16"},
@@ -847,7 +847,7 @@ function renderDays(){
         <ul class="tl">${x.items.map(i=>`<li><span class="t">${i[0]}</span><span>${i[1]}</span></li>`).join("")}</ul>
         ${sunLine(x)}
         <div class="stay">🛏️ <b>${x.stay.n}</b> <span class="badge ${bc}">${bl}</span></div>
-        ${x.wk?`<div class="wk"><b>📅 ${x.wk[0]}</b>${x.wk[1]}</div>`:''}
+        ${x.wk?`<div class="wk${x.stay.s==="flex"?" flex":""}"><b>📅 ${x.wk[0]}</b>${x.wk[1]}</div>`:''}
         ${x.ab?`<div class="sub2"><b>🔀 ${x.ab.t}</b><div class="ab"><button type="button" class="on" data-ab="a" aria-pressed="true">${x.ab.a[0]}</button><button type="button" data-ab="b" aria-pressed="false">${x.ab.b[0]}</button></div><div class="abp on" data-p="a">${x.ab.a[1]}</div><div class="abp" data-p="b">${x.ab.b[1]}</div>${x.ab.n?`<p style="margin-top:6px">※ ${x.ab.n}</p>`:''}</div>`:''}
         ${x.sub?`<div class="sub2">${x.sub}</div>`:''}
         ${x.warn?`<div class="warn"><b>⚠ 검토 필요</b>${x.warn}</div>`:''}
@@ -933,12 +933,11 @@ $("#pack").onchange=e=>{packed[e.target.dataset.p]=e.target.checked;store.set("t
 // 예산
 const bud=store.get("trip2027-budget")||{};const SYM={KRW:"₩",EUR:"€",USD:"$"};
 $("#budget").innerHTML=`<div class="bk"><table class="bud">${BUDGET.map(g=>`<tr class="h"><td colspan="2">${g[0]}</td></tr>`+g[1].map(b=>`<tr><td>${b[0]}${b[1]?`<small>${b[1]}</small>`:''}</td><td>${SYM[b[2]]} ${b[3]!==null?b[3].toLocaleString():`<input type="number" inputmode="decimal" min="0" data-b="${b[4]}" value="${+bud[b[4]]||''}" aria-label="${b[0]} 금액" placeholder="입력">`}</td></tr>`).join("")).join("")}
-  <tr class="h"><td colspan="2">💱 환율 (직접 입력)</td></tr><tr><td>1유로</td><td>₩ <input type="number" inputmode="decimal" min="0" data-b="rEUR" value="${+bud.rEUR||''}" aria-label="유로 환율" placeholder="입력"></td></tr><tr><td>1달러</td><td>₩ <input type="number" inputmode="decimal" min="0" data-b="rUSD" value="${+bud.rUSD||''}" aria-label="달러 환율" placeholder="입력"></td></tr></table>
+  <tr class="h"><td colspan="2">💱 환율 (${FX.date} 기준 고정)</td></tr><tr><td>1유로</td><td>₩ ${FX.EUR.toLocaleString()}</td></tr><tr><td>1달러</td><td>₩ ${FX.USD.toLocaleString()}</td></tr></table>
   <div class="stay" id="budSum"></div><p class="note" style="margin:8px 0 0">※ 입력한 금액은 이 기기에만 저장되고 페이지에 공개되지 않습니다.</p></div>`;
 function budSum(){const t={KRW:0,EUR:0,USD:0};let miss=0;
   BUDGET.forEach(g=>g[1].forEach(b=>{const v=b[3]!==null?b[3]:+bud[b[4]]||0;if(!v)miss++;t[b[2]]+=v}));
-  const e=+bud.rEUR,u=+bud.rUSD,f=n=>n.toLocaleString(undefined,{maximumFractionDigits:2});
-  $("#budSum").innerHTML=(e&&u?`<b>합계 약 ₩${Math.round(t.KRW+t.EUR*e+t.USD*u).toLocaleString()}</b>`:`<b>합계 ₩${f(t.KRW)} + €${f(t.EUR)} + $${f(t.USD)}</b><small>환율을 넣으면 원화로 합산</small>`)+(miss?`<small>· 금액 미입력 ${miss}건</small>`:"")}
+  $("#budSum").innerHTML=`<b>합계 약 ₩${Math.round(t.KRW+t.EUR*FX.EUR+t.USD*FX.USD).toLocaleString()}</b>`+(miss?`<small>· 금액 미입력 ${miss}건</small>`:"")}
 $("#budget").oninput=e=>{bud[e.target.dataset.b]=e.target.value;store.set("trip2027-budget",bud);budSum()};budSum();
 
 // 오늘 요약
@@ -991,7 +990,7 @@ $("#rules").insertAdjacentHTML("beforeend",`<details class="cr"><summary>📷 �
   Object.values(PHOTOS).map(p=>`${p[1]} — ${p[2]}, <a href="${p[4]}" target="_blank" rel="noopener">${p[3]}</a>`).join("<br>")}<br>※ Flickr 사진은 크기를 줄이거나 가장자리를 잘라 사용</div></details>`);
 
 // offline (PWA)
-const BUILD="2026-12-30 v3.7 (예약 서류 확보 반영)";
+const BUILD="2026-12-30 v3.9 (예산 금액 추가·환율 고정)";
 function netState(){$("#offl").classList.toggle("on",!navigator.onLine)}
 addEventListener("online",netState);addEventListener("offline",netState);netState();
 if(navigator.onLine)store.set("trip2027-saved",new Date().toISOString());
