@@ -352,7 +352,7 @@ nav button.on .ic{filter:none;opacity:1}
   </section>
 
   <div class="foot" id="savedAt"></div>
-  <div class="foot">v3.8 (2026-12-30 · 톨레도·알테아·페니스코라 숙소 유연하게) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
+  <div class="foot">v3.9 (2026-12-30 · 예산 금액 추가·환율 고정) · 지도 © OpenStreetMap contributors · Leaflet (BSD-2) · 거리·시간은 계획 당시 추정치</div>
 </main>
 
 <nav id="nav">
@@ -728,10 +728,12 @@ const PHRASES = [
 ];
 
 /* 예산 — [항목, 메모, 통화(KRW/EUR/USD), 금액] · 금액이 null이면 화면에서 직접 입력 (이 기기에만 저장) */
+/* 고정 환율 (원) — 바꾸려면 여기 숫자만 수정 */
+const FX={EUR:1420,USD:1332,date:"2026-12-29"};
 const BUDGET = [
- ["✅ 결제 완료",[["왕복 항공","마이리얼트립","KRW",2709800],["호텔 르 209 파리 베르시","1박","KRW",156196],["Barceló Granada Congress","2박","KRW",179209],["사그라다 파밀리아","2매","EUR",52],["알함브라 궁전","2매 · 수수료 포함","EUR",44.16],["TGV 9711","페이지에 금액 기록 없음","EUR",null,"tgv"],["렌터카 Record go","페이지에 금액 기록 없음","EUR",null,"car"]]],
- ["🕒 결제 예정 · 금액 확인",[["Hostal Cumbre","1박 · 체크인 때 현장 결제","EUR",80],["Hotel Comarruga Platja","1박 · 결제 예정","USD",58.95],["캉파닐 프라임 몽파르나스","3박 · 금액·결제 여부 기록 없음","EUR",null,"campanile"],["호스탈 산스","1박 · 금액·결제 여부 기록 없음","EUR",null,"sans"]]],
- ["🧾 현지 지출 (예상액 입력)",[["미예약 숙소 7박","","EUR",null,"stay"],["식비","","EUR",null,"food"],["주유·통행료·주차","약 2,700km","EUR",null,"fuel"],["대중교통·택시·입장료","","EUR",null,"etc"]]]
+ ["✅ 결제 완료",[["왕복 항공","마이리얼트립","KRW",2709800],["호텔 르 209 파리 베르시","1박","KRW",156196],["Barceló Granada Congress","2박","KRW",179209],["사그라다 파밀리아","2매","EUR",52],["알함브라 궁전","2매 · 수수료 포함","EUR",44.16],["TGV 9711","2매 · 1인 €69","EUR",138],["렌터카 Record go","11일 · 완전면책 포함 · 기름값 별도","EUR",388.17],["국제운전면허 발급","결제 완료 · 금액 기록 없음","KRW",null,"idp"]]],
+ ["🕒 결제 예정 · 금액 확인",[["Hostal Cumbre","1박 · 체크인 때 현장 결제","EUR",80],["Hotel Comarruga Platja","1박 · 결제 예정","USD",58.95],["Hotel Comarruga Platja 세금·봉사료","숙소에서 별도 결제","KRW",2836],["캉파닐 프라임 몽파르나스","3박 · 금액·결제 여부 기록 없음","EUR",null,"campanile"],["호스탈 산스","1박 · 금액·결제 여부 기록 없음","EUR",null,"sans"],["여행자보험","1/9 가입 예정","KRW",null,"insure"],["유럽 e-SIM","1/16 구매 예정","KRW",null,"esim"]]],
+ ["🧾 현지 지출 (예상액 입력)",[["미예약 숙소 7박","","EUR",null,"stay"],["식비","","EUR",null,"food"],["숙소 주차 (추정)","사라고사 €12 · 그라나다 €18×2 · 코마루가 €15 · 자리·요금 확인 필요","EUR",63],["주유·통행료·그 외 주차","약 2,700km · 기름값은 차 받을 때 먼저 내고 반납 때 환급","EUR",null,"fuel"],["대중교통·택시·입장료","","EUR",null,"etc"]]]
 ];
 
 /* 지도 위치 — t: ok/pre/flex(숙소) · sight(명소) · move(공항·역)
@@ -931,12 +933,11 @@ $("#pack").onchange=e=>{packed[e.target.dataset.p]=e.target.checked;store.set("t
 // 예산
 const bud=store.get("trip2027-budget")||{};const SYM={KRW:"₩",EUR:"€",USD:"$"};
 $("#budget").innerHTML=`<div class="bk"><table class="bud">${BUDGET.map(g=>`<tr class="h"><td colspan="2">${g[0]}</td></tr>`+g[1].map(b=>`<tr><td>${b[0]}${b[1]?`<small>${b[1]}</small>`:''}</td><td>${SYM[b[2]]} ${b[3]!==null?b[3].toLocaleString():`<input type="number" inputmode="decimal" min="0" data-b="${b[4]}" value="${+bud[b[4]]||''}" aria-label="${b[0]} 금액" placeholder="입력">`}</td></tr>`).join("")).join("")}
-  <tr class="h"><td colspan="2">💱 환율 (직접 입력)</td></tr><tr><td>1유로</td><td>₩ <input type="number" inputmode="decimal" min="0" data-b="rEUR" value="${+bud.rEUR||''}" aria-label="유로 환율" placeholder="입력"></td></tr><tr><td>1달러</td><td>₩ <input type="number" inputmode="decimal" min="0" data-b="rUSD" value="${+bud.rUSD||''}" aria-label="달러 환율" placeholder="입력"></td></tr></table>
+  <tr class="h"><td colspan="2">💱 환율 (${FX.date} 기준 고정)</td></tr><tr><td>1유로</td><td>₩ ${FX.EUR.toLocaleString()}</td></tr><tr><td>1달러</td><td>₩ ${FX.USD.toLocaleString()}</td></tr></table>
   <div class="stay" id="budSum"></div><p class="note" style="margin:8px 0 0">※ 입력한 금액은 이 기기에만 저장되고 페이지에 공개되지 않습니다.</p></div>`;
 function budSum(){const t={KRW:0,EUR:0,USD:0};let miss=0;
   BUDGET.forEach(g=>g[1].forEach(b=>{const v=b[3]!==null?b[3]:+bud[b[4]]||0;if(!v)miss++;t[b[2]]+=v}));
-  const e=+bud.rEUR,u=+bud.rUSD,f=n=>n.toLocaleString(undefined,{maximumFractionDigits:2});
-  $("#budSum").innerHTML=(e&&u?`<b>합계 약 ₩${Math.round(t.KRW+t.EUR*e+t.USD*u).toLocaleString()}</b>`:`<b>합계 ₩${f(t.KRW)} + €${f(t.EUR)} + $${f(t.USD)}</b><small>환율을 넣으면 원화로 합산</small>`)+(miss?`<small>· 금액 미입력 ${miss}건</small>`:"")}
+  $("#budSum").innerHTML=`<b>합계 약 ₩${Math.round(t.KRW+t.EUR*FX.EUR+t.USD*FX.USD).toLocaleString()}</b>`+(miss?`<small>· 금액 미입력 ${miss}건</small>`:"")}
 $("#budget").oninput=e=>{bud[e.target.dataset.b]=e.target.value;store.set("trip2027-budget",bud);budSum()};budSum();
 
 // 오늘 요약
@@ -989,7 +990,7 @@ $("#rules").insertAdjacentHTML("beforeend",`<details class="cr"><summary>📷 �
   Object.values(PHOTOS).map(p=>`${p[1]} — ${p[2]}, <a href="${p[4]}" target="_blank" rel="noopener">${p[3]}</a>`).join("<br>")}<br>※ Flickr 사진은 크기를 줄이거나 가장자리를 잘라 사용</div></details>`);
 
 // offline (PWA)
-const BUILD="2026-12-30 v3.8 (톨레도·알테아·페니스코라 숙소 유연하게)";
+const BUILD="2026-12-30 v3.9 (예산 금액 추가·환율 고정)";
 function netState(){$("#offl").classList.toggle("on",!navigator.onLine)}
 addEventListener("online",netState);addEventListener("offline",netState);netState();
 if(navigator.onLine)store.set("trip2027-saved",new Date().toISOString());
